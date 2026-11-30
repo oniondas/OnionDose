@@ -9,8 +9,8 @@
     "falseAlarmsOnSafeLists": "0/8",
     "fullyRight": "52/53",
     "latencyMs": {
-      "p50": 1.774,
-      "p95": 5.898
+      "p50": 1.699,
+      "p95": 5.744
     },
     "costPerCheckINR": 0,
     "stopMissed": "0/19",

@@ -8,6 +8,8 @@
 })(typeof self !== 'undefined' ? self : this, function (DATA) {
   'use strict';
   const { SALTS, BRANDS, RULES, TIMING } = DATA;
+  // Optional DDInter index built by tools/build-ddinter.js (window.DoseDDI in the browser).
+  const DDI = (typeof module === 'object' && module.exports) ? (() => { try { return require('./ddinter.js'); } catch (e) { return null; } })() : (typeof self !== 'undefined' ? self.DoseDDI : null);
 
   /* ---------- text normalisation ---------- */
   const DIGITS = { '०': '0', '१': '1', '२': '2', '३': '3', '४': '4', '५': '5', '६': '6', '७': '7', '८': '8', '९': '9',
@@ -325,6 +327,17 @@
         }
       }
     });
+    // 3c. Pairs no OnionDose rule covers: if the DDInter database rates them Major, say so (with its source).
+    if (DDI && DDI.pairs) {
+      const dr = RULES.find(x => x.id === 'ddinter_major');
+      const real = items.filter(i => !i.virtual);
+      for (let i = 0; i < real.length; i++) for (let j = i + 1; j < real.length; j++) {
+        const A = real[i], Bi = real[j];
+        if (findings.some(f => f.items.includes(A.name) && f.items.includes(Bi.name))) continue;
+        const major = A.salts.some(x => Bi.salts.some(y => x.id !== y.id && DDI.pairs[[x.id, y.id].sort().join('|')] === 'Major'));
+        if (major) { findings.push(finding(dr, lang, { a: A.name, b: Bi.name }, [A.name, Bi.name])); fired.add(dr.id); }
+      }
+    }
     // 4. High-risk medicines: a pair no rule has checked is never called safe. It is marked "not verified".
     const hr = RULES.find(x => x.id === 'high_risk_unchecked');
     if (hr) {
