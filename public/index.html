@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OnionDose</title>
+<meta name="description" content="Say every medicine in the house. OnionDose reads the salt inside each Indian brand and catches dangerous mixes, in Hindi, Bengali or English.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Anek+Devanagari:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-level="none">
+<header class="bar">
+  <a class="mark" href="./" aria-label="OnionDose">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="13" width="30" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 13v14" stroke="currentColor" stroke-width="2.4"/><path d="M5.8 20h14.2v-7H12a7 7 0 0 0-6.2 7z" fill="currentColor"/></svg>
+    <span>Onion<b>Dose</b></span>
+  </a>
+  <div class="langs" role="radiogroup" aria-label="Language">
+    <button type="button" role="radio" data-lang="hi">हिंदी</button>
+    <button type="button" role="radio" data-lang="bn">বাংলা</button>
+    <button type="button" role="radio" data-lang="en">English</button>
+  </div>
+</header>
+
+<main>
+  <section class="ask">
+    <h1 data-t="lead"></h1>
+    <p class="sub" data-t="sub"></p>
+    <form id="form">
+      <label class="sr" for="say" data-t="wispr"></label>
+      <textarea id="say" rows="4" spellcheck="false" data-tp="ph"></textarea>
+      <div class="row">
+        <p class="wispr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="wispr"></span></p>
+        <div class="btns">
+          <button type="button" class="btn ghost" id="clear" data-t="clear"></button>
+          <button type="submit" class="btn" data-t="check"></button>
+        </div>
+      </div>
+      <p class="examples"><span data-t="tryit"></span>
+        <button type="button" class="chip" data-ex="0" data-t="ex1"></button>
+        <button type="button" class="chip" data-ex="1" data-t="ex2"></button>
+        <button type="button" class="chip" data-ex="2" data-t="ex3"></button>
+      </p>
+    </form>
+  </section>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <div class="verdict">
+      <span class="sev-ico" id="vIco" aria-hidden="true"></span>
+      <div>
+        <h2 id="vHead"></h2>
+        <p id="vFor"></p>
+      </div>
+      <div class="vact">
+        <button type="button" class="btn ghost" id="read" data-t="read"></button>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="col-heard">
+        <h3 data-t="understood"></h3>
+        <ol class="heard" id="heard"></ol>
+      </div>
+      <div class="col-find">
+        <h3 data-t="findings" id="findHead"></h3>
+        <ol class="finds" id="finds"></ol>
+      </div>
+    </div>
+
+    <div class="day">
+      <h3 data-t="schedule"></h3>
+      <ol class="slots" id="slots"></ol>
+    </div>
+
+    <div class="out">
+      <a class="btn" id="share" target="_blank" rel="noopener" data-t="share"></a>
+      <button type="button" class="btn ghost" id="print" data-t="print"></button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p data-t="footer"></p>
+  <p id="stats"></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="dose.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
