@@ -2,6 +2,14 @@
 
 **Say every medicine in the house. OnionDose finds the clashes.**
 
+Voice-first medicine safety for Indian homes. Speak the shelf in Hinglish, Hindi or Bengali with Wispr Flow; get the hidden duplicates and dangerous mixes, a safer day, and a large-text screen the elder can ask by voice. No account, no key, ₹0 per check.
+
+![OnionDose finds three paracetamols in Papa's list](docs/img/check.jpg)
+
+`docker compose up` → http://localhost:3000 · 19 tests · 83 brands · 73 salts · 20 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
+
+## The problem
+
 An Indian family's medicine shelf is a pile of brand names: Dolo, Combiflam, Telma, Ecosprin, Thyronorm, Shelcal. Nobody at home knows that Dolo, Combiflam and Crocin are all paracetamol, or that a knee-pain tablet plus BP tablet plus water pill can suddenly hurt an older person's kidneys. The chemist knows the *salt*. The family only knows the *brand*.
 
 OnionDose closes that gap by voice. You speak the list the way you'd tell a chemist, in Hinglish, Hindi or Bengali, using **Wispr Flow** to dictate straight into the box:
@@ -17,6 +25,34 @@ OnionDose then:
 5. **Builds a safer day**: thyroid tablet on waking, calcium moved 4 hours away, risky medicines marked *hold: ask the doctor first*.
 6. **Reads it aloud**, sends it to family on WhatsApp, or prints a sheet for the doctor.
 
+## How it works
+
+![Voice to engine to the elder's screen](docs/img/flow.svg)
+
+```mermaid
+flowchart LR
+  A["Family speaks the shelf<br/>Hinglish / हिंदी / বাংলা"] --> B["Wispr Flow<br/>types into the box"]
+  F["Tap to speak / type<br/>(fallback)"] -.-> C
+  B --> C["Normalise<br/>scripts, digits, 1-0-1"]
+  C --> D["Find brands<br/>exact → sound skeleton → 1 edit"]
+  D --> E["Brand → salt → class<br/>strength, how often, when, looks"]
+  E --> R{"20 clash rules<br/>NHS / FDA sourced"}
+  R --> W["Warnings<br/>one action each, in your language"]
+  R --> S["Safer daily schedule<br/>hold: ask the doctor"]
+  S --> T["Today screen<br/>for the elder"]
+  W --> O["Read aloud · WhatsApp · Print"]
+```
+
+| Piece | File |
+|---|---|
+| Brand → salt table, salt classes, clash rules with sources, timing advice | `public/data.js` |
+| Engine: normalise → find medicines → frequency and time slots → rules → schedule | `public/dose.js` |
+| Today: which tablet now, 4-point check, spoken answers, log, danger words, calendar file | `public/today.js` |
+| UI in Hindi, Bengali, English; read aloud; WhatsApp; print; Help | `public/app.js`, `public/i18n*.js`, `public/app.css` |
+| Zero-dependency static server | `server.js` |
+
+Deterministic: same words in, same answer out. No model, no network calls, no keys. Nothing you say leaves the browser. Cost per check: ₹0.
+
 ### Today: the elder's screen
 
 Tap **Use this list for daily doses** and the check becomes a large-text, one-big-button day for the elder (or for the son or daughter managing it from another city):
@@ -29,7 +65,53 @@ Tap **Use this list for daily doses** and the check becomes a large-text, one-bi
 
 Nothing here needs an account, a server or a key: the plan, log and contacts live in the phone's own storage.
 
-Built for the Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2 (theme: **Healthcare access**).
+![Today, which tablet, 4-point check, Help (Hindi)](docs/img/today.png)
+
+### The 4-point check
+
+```mermaid
+flowchart TD
+  T["Elder taps Taken: Telma 40"] --> P{{"1. Is this Papa's tablet?<br/>say haan / nahi"}}
+  P -- nahi --> X["Not logged"]
+  P -- haan --> C{{"2. Right time? (clock)"}}
+  C -- late --> L{{"One more yes"}}
+  C -- yes --> S
+  L --> S{{"3. Read the strip aloud"}}
+  S -- "only haan" --> S
+  S -- "Ecosprin 75" --> X2["Stop: the strip says Ecosprin 75, not Telma 40"]
+  S -- "TELMA 40" --> D{{"4. Already taken today? (log)"}}
+  D -- yes --> X3["Refused: no second dose"]
+  D -- no --> H{{"On hold by a rule?"}}
+  H -- yes --> X4["Refused: ask the doctor first"]
+  H -- no --> OK["Logged with the time<br/>one tap sends the log to family"]
+```
+
+## The 20 rules
+
+Written by hand from the linked pages. Every warning in the app shows its rule ID and source.
+
+| Rule | Level | What it catches | Source |
+|---|---|---|---|
+| `dup_salt` | caution | Same salt in two brands (Dolo + Crocin) | [NHS](https://www.nhs.uk/medicines/paracetamol-for-adults/) |
+| `paracetamol_max` | stop | Paracetamol over 4 g a day across all brands | [NHS](https://www.nhs.uk/medicines/paracetamol-for-adults/) |
+| `nsaid_nsaid` | stop | Two painkillers of the NSAID kind together | [NHS](https://www.nhs.uk/medicines/ibuprofen-for-adults/) |
+| `ibuprofen_aspirin` | caution | Ibuprofen with low-dose aspirin | [NHS](https://www.nhs.uk/medicines/low-dose-aspirin/) |
+| `nsaid_bleed` | stop | NSAID with a blood thinner | [NHS](https://www.nhs.uk/medicines/warfarin/) |
+| `nsaid_raas_diuretic` | stop | NSAID + BP tablet + water pill ("triple whammy") | [NHS](https://www.nhs.uk/medicines/losartan/) |
+| `nsaid_raas` | caution | NSAID with an ARB / ACE-inhibitor BP tablet | [NHS](https://www.nhs.uk/medicines/losartan/) |
+| `nsaid_steroid` | caution | NSAID with a steroid | [NHS](https://www.nhs.uk/medicines/prednisolone/) |
+| `nitrate_pde5` | stop | Sildenafil / tadalafil with a nitrate | [NHS](https://www.nhs.uk/medicines/sildenafil-viagra/) |
+| `tramadol_serotonin` | stop | Tramadol with an SSRI antidepressant | [dailymed.nlm.nih.gov](https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=tramadol) |
+| `benzo_opioid` | stop | Sleeping tablet with an opioid | [NHS](https://www.nhs.uk/medicines/diazepam/) |
+| `metronidazole_alcohol` | stop | Metronidazole with alcohol | [dailymed.nlm.nih.gov](https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=metronidazole) |
+| `cipro_theo` | stop | Ciprofloxacin with theophylline | [dailymed.nlm.nih.gov](https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=ciprofloxacin) |
+| `clarithro_statin` | stop | Clarithromycin with atorvastatin / simvastatin | [NHS](https://www.nhs.uk/medicines/atorvastatin/) |
+| `clopidogrel_ppi` | caution | Clopidogrel with omeprazole | [dailymed.nlm.nih.gov](https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=clopidogrel) |
+| `k_raas` | caution | Potassium-sparing pill with an ARB / ACE inhibitor | [NHS](https://www.nhs.uk/medicines/losartan/) |
+| `levo_cation` | timing | Thyroid tablet near calcium, iron or antacid | [NHS](https://www.nhs.uk/medicines/levothyroxine/) |
+| `quinolone_cation` | timing | Ciprofloxacin near calcium or iron | [NHS](https://www.nhs.uk/medicines/ciprofloxacin/) |
+| `sedating_alcohol` | caution | Sedating antihistamine with alcohol | [dailymed.nlm.nih.gov](https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=levocetirizine) |
+| `paracetamol_alcohol` | caution | Paracetamol with regular alcohol | [NHS](https://www.nhs.uk/medicines/paracetamol-for-adults/) |
 
 ## Why voice is the right interface here
 
@@ -38,17 +120,6 @@ The person who knows what Papa takes is often not the person holding a phone key
 
 **How voice gets in.** OnionDose has no microphone code and no speech model of its own: Wispr Flow does the listening and types into the box, on a laptop (hold the Flow key, Fn on Mac) or on a phone with the Flow keyboard for iPhone and Android. If Flow is not installed, a **Tap to speak** button uses the phone browser's own voice typing to fill the same box (it appears only where the browser supports it), and typing still works. Answers, the 4-point check questions and confirmations are spoken back aloud.
 
-## How it works
-
-| Piece | File |
-|---|---|
-| Brand → salt table, salt classes, clash rules with sources, timing advice | `public/data.js` |
-| Engine: normalise → find medicines (exact / sound-alike skeleton / 1-edit spelling) → frequency and time slots → rules → schedule | `public/dose.js` |
-| UI in Hindi, Bengali, English; read aloud; WhatsApp share; print | `public/app.js`, `public/i18n.js`, `public/app.css` |
-| Zero-dependency static server | `server.js` |
-
-Deterministic: same words in, same answer out. No model, no network calls, no keys. Nothing you say leaves your browser. Cost per check: ₹0.
-
 ## Run it
 
 ```bash
@@ -56,15 +127,17 @@ docker compose up --build
 # open http://localhost:3000
 ```
 
-No keys and no `.env` needed (`.env.example` lists the one optional setting). Without Docker: `node server.js` (Node 18+, no dependencies).
+No keys and no `.env` needed (`.env.example` lists the one optional setting, `PORT`). Without Docker: `node server.js` (Node 18+, no dependencies).
+
+Try it: pick a language, tap an example or dictate with Wispr Flow, press **Check**, then **Use this list for daily doses**.
 
 ## Tests
 
 ```bash
-npm test
+npm test   # 19 tests, node:test, no dependencies
 ```
 
-Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages. The Today tests cover reading looks and food words, "which tablet" narrowing (and refusing to guess), the 4-point check refusing a second dose or a held tablet, danger words in three scripts, and the calendar file.
+Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages. The Today tests cover reading looks and food words, "which tablet" narrowing (and refusing to guess), the 4-point check refusing a second dose or a held tablet, spoken answers ("haan" is not enough for the strip), danger words in three scripts, and the calendar file.
 
 ## Limits, honestly
 
@@ -74,5 +147,18 @@ Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplic
 - The which-tablet helper only knows how a tablet looks if the family said so; it is a prompt to read the strip, not a pill identifier. A photo-based check of the strip and the prescription is on the roadmap; it needs an AI vision key, and this build runs with none.
 - Reminders come from the phone calendar; the app itself cannot ring when closed.
 - When "how often" isn't said, the paracetamol total counts one dose a day for that medicine and says so, so the total is a floor.
+
+## Roadmap
+
+1. **Pharmacist review** of the 20 rules and the top 500 brands (the table is data, `public/data.js`, so this needs no code change).
+2. **Family sharing**: the son in Bengaluru sees Papa's taken log live, not only by WhatsApp.
+3. **Photo check** of the strip and the prescription (needs a vision model; opt-in, with a key).
+4. **Chemist-counter and ASHA home-visit mode**: one tablet, many households, the same 20 rules.
+
+## Demo film
+
+![A frame from the demo film](docs/img/film.jpg)
+
+The 3-minute demo is built the same way as the app: deterministic. Every frame is a pure function of time, the real app is recorded inside it, and the score and sound effects are synthesised in code.
 
 MIT licence. Team OnionCore.

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="1200" height="520" fill="#FFFFFF"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111317"/></marker>
+  </defs>
+  <style>
+    .t{font-size:15px;fill:#111317;font-weight:700}
+    .s{font-size:13px;fill:#3E434B}
+    .m{font-size:12px;fill:#6E747D;letter-spacing:.06em}
+    .box{fill:#FFFFFF;stroke:#111317;stroke-width:2}
+    .soft{fill:#EEF0F2;stroke:none}
+    .ln{stroke:#111317;stroke-width:2;fill:none;marker-end:url(#a)}
+    .dash{stroke:#6E747D;stroke-width:1.5;fill:none;stroke-dasharray:5 5}
+  </style>
+
+  <text x="40" y="44" class="m">SPOKEN</text>
+  <text x="300" y="44" class="m">IN THE BROWSER, NO SERVER, NO KEY</text>
+  <text x="1000" y="44" class="m">OUT</text>
+  <rect x="280" y="58" width="690" height="430" rx="18" class="dash"/>
+
+  <!-- voice -->
+  <rect x="40" y="80" width="200" height="104" rx="14" class="box"/>
+  <text x="58" y="110" class="t">Family member speaks</text>
+  <text x="58" y="134" class="s">"Papa raat ko Telma 40,</text>
+  <text x="58" y="152" class="s">Ecosprin 75, Dolo 650</text>
+  <text x="58" y="170" class="s">har 6 ghante..."</text>
+
+  <rect x="40" y="226" width="200" height="86" rx="14" fill="#111317"/>
+  <text x="58" y="256" class="t" fill="#fff" style="fill:#fff">Wispr Flow</text>
+  <text x="58" y="280" class="s" style="fill:#DADDE1">types Hinglish, Hindi,</text>
+  <text x="58" y="298" class="s" style="fill:#DADDE1">Bengali into the box</text>
+
+  <rect x="40" y="352" width="200" height="70" rx="14" class="soft"/>
+  <text x="58" y="380" class="t">Fallback</text>
+  <text x="58" y="402" class="s">Tap to speak, or type</text>
+
+  <path d="M140 184 V222" class="ln"/>
+  <path d="M240 269 H316" class="ln"/>
+  <path d="M240 387 H290 V290 H316" class="ln"/>
+
+  <!-- engine -->
+  <rect x="320" y="80" width="300" height="384" rx="14" class="box"/>
+  <text x="340" y="110" class="t">dose.js engine</text>
+  <text x="340" y="130" class="s">deterministic, same words in, same answer out</text>
+  <rect x="340" y="148" width="260" height="56" rx="10" class="soft"/>
+  <text x="356" y="172" class="t" style="font-size:14px">1  Normalise</text>
+  <text x="356" y="192" class="s">scripts, digits, "1-0-1", "har 6 ghante"</text>
+  <rect x="340" y="214" width="260" height="56" rx="10" class="soft"/>
+  <text x="356" y="238" class="t" style="font-size:14px">2  Find brands (83)</text>
+  <text x="356" y="258" class="s">exact, sound skeleton, 1-letter slack</text>
+  <rect x="340" y="280" width="260" height="56" rx="10" class="soft"/>
+  <text x="356" y="304" class="t" style="font-size:14px">3  Brand to salt (73)</text>
+  <text x="356" y="324" class="s">strength, how often, when, looks</text>
+  <rect x="340" y="346" width="260" height="56" rx="10" class="soft"/>
+  <text x="356" y="370" class="t" style="font-size:14px">4  20 clash rules</text>
+  <text x="356" y="390" class="s">each with an NHS or FDA source</text>
+  <rect x="340" y="412" width="260" height="40" rx="10" class="soft"/>
+  <text x="356" y="437" class="t" style="font-size:14px">5  Safer daily schedule</text>
+
+  <!-- today -->
+  <path d="M620 270 H676" class="ln"/>
+  <rect x="680" y="80" width="270" height="384" rx="14" class="box"/>
+  <text x="700" y="110" class="t">today.js, the elder's screen</text>
+  <text x="700" y="140" class="s">Doses by time, how each one looks</text>
+  <text x="700" y="164" class="s">"Raat wali safed goli?" narrows,</text>
+  <text x="700" y="182" class="s">never guesses</text>
+  <rect x="700" y="200" width="230" height="122" rx="10" class="soft"/>
+  <text x="716" y="224" class="t" style="font-size:14px">4-point check</text>
+  <text x="716" y="246" class="s">1 right person   (asked)</text>
+  <text x="716" y="266" class="s">2 right time   (clock)</text>
+  <text x="716" y="286" class="s">3 name on strip   (read aloud)</text>
+  <text x="716" y="306" class="s">4 not taken twice   (log)</text>
+  <text x="700" y="350" class="s">Taken log, calendar reminders</text>
+  <text x="700" y="374" class="s">Danger words open Help:</text>
+  <text x="700" y="392" class="s">"chakkar", "saans", "सीने में दर्द"</text>
+  <text x="700" y="430" class="m">PHONE STORAGE ONLY</text>
+
+  <!-- out -->
+  <path d="M950 140 H996" class="ln"/>
+  <path d="M950 270 H996" class="ln"/>
+  <path d="M950 400 H996" class="ln"/>
+  <rect x="1000" y="104" width="160" height="72" rx="14" class="box"/>
+  <text x="1016" y="134" class="t">Warnings</text>
+  <text x="1016" y="156" class="s">one action, source</text>
+  <rect x="1000" y="234" width="160" height="72" rx="14" class="box"/>
+  <text x="1016" y="264" class="t">Read aloud</text>
+  <text x="1016" y="286" class="s">WhatsApp, print</text>
+  <rect x="1000" y="364" width="160" height="72" rx="14" fill="#C0281F"/>
+  <text x="1016" y="394" class="t" style="fill:#fff">Help</text>
+  <text x="1016" y="416" class="s" style="fill:#fff">112, 108, family</text>
+</svg>
