@@ -2,6 +2,9 @@
 (function () {
   const L = {
     en: {
+      mic: 'No Flow? Tap to speak', listening: 'Listening… speak now', vf_say_ph: 'Say "haan", or read the name on the strip aloud', vf_answer: 'Answer',
+      vf_need_name: n => `Read the name on the strip aloud. It must say ${n}.`, vf_mismatch: (r, n) => `The strip says ${r}, not ${n}. Do not take it. Put it back.`,
+      vf_heard: x => `Heard: "${x}"`,
       tab_check: 'Check', tab_today: 'Today', tab_help: 'Help',
       save_today: 'Use this list for daily doses', saved: 'Saved. Open Today.',
       today_h: p => p ? `${p}'s doses today` : 'Doses today', now_is: s => `Now: ${s}`,
@@ -35,6 +38,9 @@
       danger_msg: 'You said something that may need help right now.'
     },
     hi: {
+      mic: 'Flow नहीं है? दबाकर बोलिए', listening: 'सुन रहे हैं… अब बोलिए', vf_say_ph: '"हाँ" बोलिए, या पत्ते पर लिखा नाम पढ़कर बोलिए', vf_answer: 'जवाब दें',
+      vf_need_name: n => `पत्ते पर लिखा नाम पढ़कर बोलिए। उस पर ${n} लिखा होना चाहिए।`, vf_mismatch: (r, n) => `पत्ते पर ${r} लिखा है, ${n} नहीं। मत लीजिए, वापस रख दीजिए।`,
+      vf_heard: x => `सुना: "${x}"`,
       tab_check: 'जाँच', tab_today: 'आज', tab_help: 'मदद',
       save_today: 'इसी लिस्ट से रोज़ की दवा', saved: 'सेव हो गया। "आज" खोलिए।',
       today_h: p => p ? `${p} की आज की दवाएँ` : 'आज की दवाएँ', now_is: s => `अभी: ${s}`,
@@ -68,6 +74,9 @@
       danger_msg: 'आपने कुछ ऐसा कहा जिसमें अभी मदद चाहिए हो सकती है।'
     },
     bn: {
+      mic: 'Flow নেই? চেপে বলুন', listening: 'শুনছি… এবার বলুন', vf_say_ph: '"হ্যাঁ" বলুন, বা পাতায় লেখা নামটা পড়ে বলুন', vf_answer: 'উত্তর দিন',
+      vf_need_name: n => `পাতায় লেখা নামটা পড়ে বলুন। তাতে ${n} লেখা থাকতে হবে।`, vf_mismatch: (r, n) => `পাতায় ${r} লেখা, ${n} নয়। খাবেন না, রেখে দিন।`,
+      vf_heard: x => `শুনলাম: "${x}"`,
       tab_check: 'যাচাই', tab_today: 'আজ', tab_help: 'সাহায্য',
       save_today: 'এই তালিকা দিয়ে রোজকার ওষুধ', saved: 'সেভ হয়েছে। "আজ" খুলুন।',
       today_h: p => p ? `${p}-এর আজকের ওষুধ` : 'আজকের ওষুধ', now_is: s => `এখন: ${s}`,

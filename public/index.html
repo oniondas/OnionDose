@@ -37,6 +37,7 @@
     <form id="form">
       <label class="sr" for="say" data-t="wispr"></label>
       <textarea id="say" rows="4" spellcheck="false" data-tp="ph"></textarea>
+      <button type="button" class="mic" data-for="say" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="mic"></span></button>
       <div class="row">
         <p class="wispr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="wispr"></span></p>
         <div class="btns">
@@ -99,6 +100,7 @@
     <form id="askForm" class="askbox">
       <h2 data-t="ask_h"></h2>
       <textarea id="askSay" rows="2" spellcheck="false" data-tp="ask_ph"></textarea>
+      <button type="button" class="mic" data-for="askSay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="mic"></span></button>
       <div class="row">
         <p class="wispr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="wispr"></span></p>
         <button type="submit" class="btn big" data-t="ask_btn"></button>
@@ -145,6 +147,11 @@
   <form method="dialog">
     <h2 id="vfHead"></h2>
     <ol id="vfList"></ol>
+    <div class="vfvoice">
+      <textarea id="vfSay" rows="1" spellcheck="false" data-tp="vf_say_ph"></textarea>
+      <div class="row"><button type="button" class="mic" data-for="vfSay" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="mic"></span></button><button type="button" class="btn" id="vfAnswer" data-t="vf_answer"></button></div>
+      <p class="heard-note" id="vfHeard" hidden></p>
+    </div>
     <p class="stopmsg" id="vfStop" hidden></p>
     <div class="row">
       <button value="cancel" class="btn ghost big" data-t="cancel"></button>

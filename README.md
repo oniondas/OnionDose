@@ -23,7 +23,7 @@ Tap **Use this list for daily doses** and the check becomes a large-text, one-bi
 
 - **Doses by time.** The current time's tablets come first, each with how it looks and before/after food, taken from the same dictation ("Telma 40 *safed lambi goli, khane ke baad*").
 - **"Which one is the night white tablet?"** Ask by voice with Wispr Flow: *"वो रात वाली सफ़ेद गोली कौन सी है?"*. OnionDose narrows the night tablets by colour, shape and size. When more than one fits, it does **not** guess: it lists them and asks the elder to read the name on the strip. A look nobody recorded never rules a tablet out.
-- **A 4-point check before a dose is logged.** (1) Is this Papa's tablet? (2) Is it the right time? (3) Read the strip: does it say TELMA 40? (4) Not already taken today. A second dose of the same tablet and any tablet on *hold* are refused outright; a late dose needs one more yes.
+- **A 4-point check before a dose is logged.** (1) Is this Papa's tablet? (2) Is it the right time? (3) Read the strip: does it say TELMA 40? (4) Not already taken today. Each can be answered by voice: "haan" for the person, and for the strip the elder reads the name aloud. A different brand name stops the dose ("The strip says Ecosprin 75, not Telma 40"). A second dose of the same tablet and any tablet on *hold* are refused outright; a late dose needs one more yes.
 - **Taken log** with times, sent to family on WhatsApp, and **daily reminders** added to the phone's own calendar (an .ics file), so the phone rings even when the app is closed.
 - **Help.** Big buttons to call the family member, the doctor, 112 or 108, and to send the current location on WhatsApp. Danger words in anything dictated ("chakkar", "saans", "सीने में दर्द", "বুকে ব্যথা", "galti se do baar le li") bring the help screen up. Nothing is called or sent without a tap, and numbers stay on the phone.
 
@@ -36,7 +36,7 @@ Built for the Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2 (the
 The person who knows what Papa takes is often not the person holding a phone keyboard, and brand names are spoken far more easily than they are typed, in any script. Wispr Flow turns the spoken list into text in whatever language the speaker uses; OnionDose is built to read that messy, mixed-script text.
 
 
-**How voice gets in.** OnionDose has no microphone code and no speech model of its own: Wispr Flow does the listening and types into the box, on a laptop (hold the Flow key, Fn on Mac) or on a phone with the Flow keyboard for iPhone and Android. If Flow is not installed, the same box takes Gboard or iPhone voice typing, or plain typing, so nothing breaks.
+**How voice gets in.** OnionDose has no microphone code and no speech model of its own: Wispr Flow does the listening and types into the box, on a laptop (hold the Flow key, Fn on Mac) or on a phone with the Flow keyboard for iPhone and Android. If Flow is not installed, a **Tap to speak** button uses the phone browser's own voice typing to fill the same box (it appears only where the browser supports it), and typing still works. Answers, the 4-point check questions and confirmations are spoken back aloud.
 
 ## How it works
 

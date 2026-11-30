@@ -130,5 +130,28 @@
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OnionDose//EN'].concat(ev, ['END:VCALENDAR']).join('\r\n');
   }
 
-  return { SLOT_TIME, SLOTS, slotAt, danger, planFrom, whichPill, verify, canLog, logDose, takenToday, ics, dayKey };
+
+  /* Spoken answers inside the 4-point check: "haan" / "nahi", or the elder reads the strip name aloud. */
+  const YES = ['haan', 'han', 'haa', 'ha ji', 'haan ji', 'ji', 'ji haan', 'yes', 'yeah', 'sahi', 'theek', 'thik', 'हाँ', 'हां', 'जी', 'जी हाँ', 'सही', 'ঠিক', 'হ্যাঁ', 'হ্যা', 'হুম'];
+  const NO = ['nahi', 'nahin', 'na', 'no', 'galat', 'नहीं', 'नही', 'ना', 'गलत', 'না', 'ভুল'];
+  function spokenAnswer(text, dose, answers) {
+    const n = norm(text);
+    const named = D.parse(text).items.map(i => i.name);
+    const base = s => s.split(' ')[0].toLowerCase();
+    const out = {};
+    if (named.length) {
+      // Reading the strip aloud is the strongest check: the name must be this dose's brand.
+      const ok = named.some(nm => nm === dose.name || base(nm) === base(dose.name));
+      out.strip = ok; out.read = named[0];
+      return out;
+    }
+    const yes = has(n, YES), no = has(n, NO);
+    if (yes === no) return out;  // nothing clear: ask again
+    const next = answers.person === undefined ? 'person' : 'strip';
+    if (next === 'strip' && yes) return { needName: true };  // a bare "haan" is not enough for the strip: read the name
+    out[next] = yes;
+    return out;
+  }
+
+  return { spokenAnswer, SLOT_TIME, SLOTS, slotAt, danger, planFrom, whichPill, verify, canLog, logDose, takenToday, ics, dayKey };
 });

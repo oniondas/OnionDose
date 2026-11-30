@@ -130,6 +130,41 @@
   $('#print').addEventListener('click', () => window.print());
 
 
+
+  /* ---------- voice in and out, beyond Wispr Flow ---------- */
+  // Speak a short line aloud in the current language (used for answers and the check questions).
+  function sayAloud(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/\bmg\b/g, lang === 'en' ? 'milligrams' : 'mg'));
+      u.lang = VOICE[lang]; const v = voiceFor(lang); if (v) u.voice = v; u.rate = 0.92;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  // Wispr Flow is the main way in. When it is not installed, the phone browser's own voice typing fills the same box.
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, recBtn = null;
+  document.querySelectorAll('.mic').forEach(btn => {
+    if (!SR) return;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      if (rec) { rec.stop(); return; }
+      const box = document.getElementById(btn.dataset.for);
+      rec = new SR(); recBtn = btn;
+      rec.lang = VOICE[lang]; rec.interimResults = true; rec.continuous = false;
+      const start = box.value ? box.value.replace(/\s*$/, ' ') : '';
+      btn.classList.add('on'); btn.querySelector('span').textContent = t('listening');
+      rec.onresult = e => { box.value = start + Array.from(e.results).map(r => r[0].transcript).join(' '); box.dispatchEvent(new Event('input')); };
+      rec.onend = rec.onerror = () => {
+        btn.classList.remove('on'); btn.querySelector('span').textContent = t('mic'); rec = null;
+        if (btn.dataset.for === 'vfSay' && box.value.trim()) $('#vfAnswer').click();
+        if (btn.dataset.for === 'askSay' && box.value.trim()) $('#askForm').requestSubmit();
+      };
+      try { rec.start(); } catch (e) { rec = null; btn.classList.remove('on'); }
+    });
+  });
+
   /* ---------- views ---------- */
   const TD = window.OnionToday;
   const store = {
@@ -195,7 +230,7 @@
   /* ---------- the 4-point check ---------- */
   let vDose = null, vAns = {}, vLate = false;
   function openVerify(d) {
-    vDose = d; vAns = {}; vLate = false;
+    vDose = d; vAns = {}; vLate = false; vMsg = ''; vSpoken = ''; $('#vfSay').value = ''; $('#vfHeard').hidden = true;
     drawVerify();
     const dlg = $('#verify'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
@@ -220,12 +255,31 @@
     $('#vfOk').disabled = !res.ok;
     const refused = vAns.person === false || vAns.strip === false;
     const stop = refused ? t('no_answer') : res.why === 'twice' ? t('c_twice_bad', checks.find(c => c.id === 'twice').at) : res.why === 'hold' ? t('c_hold') : '';
-    $('#vfStop').hidden = !stop; $('#vfStop').textContent = stop;
+    const finalStop = vMsg || stop;
+    $('#vfStop').hidden = !finalStop; $('#vfStop').textContent = finalStop;
+    // Say the next open question aloud, once.
+    const nextQ = res.ok ? '' : vAns.person === undefined ? t('c_person', plan.person) : vAns.strip === undefined ? t('c_strip', vDose.name) : '';
+    if (nextQ && nextQ !== vSpoken && !finalStop) { vSpoken = nextQ; sayAloud(nextQ); }
   }
+  let vMsg = '', vSpoken = '';
+  $('#vfAnswer').addEventListener('click', () => {
+    const txt = $('#vfSay').value.trim(); if (!txt) return;
+    const a = TD.spokenAnswer(txt, vDose, vAns);
+    $('#vfHeard').hidden = false; $('#vfHeard').textContent = t('vf_heard', txt);
+    vMsg = '';
+    if (a.needName) { vMsg = t('vf_need_name', vDose.name.toUpperCase()); sayAloud(vMsg); }
+    if (a.person !== undefined) vAns.person = a.person;
+    if (a.strip !== undefined) { if (vAns.person === undefined) vAns.person = true; vAns.strip = a.strip; if (!a.strip) { vMsg = t('vf_mismatch', a.read, vDose.name); sayAloud(vMsg); } }
+    $('#vfSay').value = '';
+    drawVerify();
+    if (vMsg && a.strip === undefined) { $('#vfStop').hidden = false; $('#vfStop').textContent = vMsg; }
+  });
+  $('#vfSay').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#vfAnswer').click(); } });
   $('#vfOk').addEventListener('click', () => {
     const res = TD.canLog(TD.verify(vDose, plan, log, new Date()), vAns, vLate);
     if (!res.ok) return;
     log = TD.logDose(log, vDose, new Date()); store.set('dose-log', log);
+    sayAloud(vDose.name + '. ' + t('taken_at', log[log.length - 1].at));
     $('#verify').close ? $('#verify').close() : $('#verify').removeAttribute('open');
     renderToday();
   });
@@ -250,6 +304,7 @@
     const one = w.kind === 'one' || w.kind === 'maybe' ? w.matches[0] : w.kind === 'named' && !w.taken && !w.dose.hold ? w.dose : null;
     if (one) html += '<button type="button" class="btn big" id="ansTake">' + esc(t('taken_btn')) + ': ' + esc(one.name) + '</button>';
     $('#answer').innerHTML = html; $('#answer').hidden = false;
+    sayAloud($('#answer').querySelector('p') ? Array.from($('#answer').querySelectorAll('p,li b')).map(e => e.textContent).join('. ') : '');
     if (one) $('#ansTake').addEventListener('click', () => openVerify(one));
   });
   // Danger words while dictating the list: show a help link at once, but never jump away mid-sentence.

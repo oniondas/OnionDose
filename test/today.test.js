@@ -64,3 +64,12 @@ test('calendar reminders: one daily event per dose time', () => {
   assert.strictEqual((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
   assert.ok(ics.includes('RRULE:FREQ=DAILY'));
 });
+
+test('4-point check by voice: "haan" answers the person, the strip needs its name read aloud', () => {
+  const telma = { name: 'Telma 40', slot: 'night' };
+  assert.deepStrictEqual(T.spokenAnswer('हाँ जी', telma, {}), { person: true });
+  assert.deepStrictEqual(T.spokenAnswer('haan', telma, { person: true }), { needName: true });
+  assert.deepStrictEqual(T.spokenAnswer('टेल्मा 40', telma, { person: true }), { strip: true, read: 'Telma 40' });
+  assert.deepStrictEqual(T.spokenAnswer('Ecosprin 75', telma, { person: true }), { strip: false, read: 'Ecosprin 75' });
+  assert.deepStrictEqual(T.spokenAnswer('নিশ্চয়ই', telma, {}), {});
+});
