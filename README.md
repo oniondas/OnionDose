@@ -35,6 +35,9 @@ Built for the Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2 (the
 
 The person who knows what Papa takes is often not the person holding a phone keyboard, and brand names are spoken far more easily than they are typed, in any script. Wispr Flow turns the spoken list into text in whatever language the speaker uses; OnionDose is built to read that messy, mixed-script text.
 
+
+**How voice gets in.** OnionDose has no microphone code and no speech model of its own: Wispr Flow does the listening and types into the box, on a laptop (hold the Flow key, Fn on Mac) or on a phone with the Flow keyboard for iPhone and Android. If Flow is not installed, the same box takes Gboard or iPhone voice typing, or plain typing, so nothing breaks.
+
 ## How it works
 
 | Piece | File |
