@@ -6,7 +6,7 @@ Voice-first medicine safety for Indian homes. Speak the shelf in Hinglish, Hindi
 
 ![OnionDose finds three paracetamols in Papa's list](docs/img/check.jpg)
 
-`docker compose up` → http://localhost:3000 · 21 tests · 42-list benchmark · 83 brands · 73 salts · 20 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
+`docker compose up` → http://localhost:3000 · 21 tests · 53-list benchmark · 91 brands · 81 salts · 27 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
 
 ## The problem
 
@@ -110,9 +110,19 @@ flowchart TD
   H -- no --> OK["Logged with the time<br/>one tap sends the log to family"]
 ```
 
+## v2: class rules, high-risk medicines, vague tablets
+
+Built after a real test: "Papa Warfarin 2 mg daily... Metronidazole 400, 3 times" was called clear in v1.
+
+- **Class and enzyme rules.** Each salt carries effect tags (`warfarin_booster`, `pgp_inhib`, `qt`, `folate_antag`, ...), so one cited rule covers many pairs: warfarin with metronidazole, fluconazole, co-trimoxazole, clarithromycin, erythromycin or amiodarone; digoxin with amiodarone or macrolides; lithium with NSAIDs, BP tablets or water pills; methotrexate with co-trimoxazole or NSAIDs; two QT-prolonging medicines; warfarin with aspirin or clopidogrel.
+- **High-risk medicines are never cleared unchecked.** With warfarin, digoxin, lithium, methotrexate, insulin, theophylline or amiodarone, any pair no rule has checked is shown as "Not verified, not cleared. Ask the pharmacist", never "no clashes".
+- **Vague tablets.** "Khoon patla karne wali goli", "BP ki goli", "dard ki goli": OnionDose lists what it could be from the brand table, asks the family to read the strip, and can raise a *possible* clash with the rest of the list. It never clears one.
+- **Dosing talk.** "3 times", "TDS", "daily", "roz" and how-often said in the next clause ("Metronidazole 400, 3 times") are read.
+- **On semantic models:** the understanding layer stays deterministic. An in-browser embedding model would add a download of tens of MB, change answers between versions, and could map a description to the wrong drug with confidence; for a safety check every match must be explainable. It is on the roadmap as an opt-in suggester that only proposes candidates for the family to confirm from the strip.
+
 ## Benchmark
 
-42 dictated medicine lists, each hand-labelled with the brands said and the clash rules a pharmacist would want raised: Hinglish, Devanagari Hindi, Bengali, misspellings ("ecospirin", "combiflem"), noisy talk with fillers and self-corrections, and safe lists that must stay quiet. Run it yourself:
+53 dictated medicine lists, each hand-labelled with the brands said and the clash rules a pharmacist would want raised: Hinglish, Devanagari Hindi, Bengali, misspellings ("ecospirin", "combiflem"), noisy talk with fillers and self-corrections, and safe lists that must stay quiet. Run it yourself:
 
 ```bash
 npm run bench   # node bench/run.js --md, writes bench/RESULTS.md
@@ -120,16 +130,17 @@ npm run bench   # node bench/run.js --md, writes bench/RESULTS.md
 
 | Set | Lists | Brand recall | Brand precision | Brand → salt | Clash recall | Clash precision | Fully right |
 |---|---|---|---|---|---|---|---|
-| hinglish | 18 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 18/18 |
+| hinglish | 19 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 19/19 |
 | hindi | 5 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 5/5 |
 | bengali | 3 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 3/3 |
 | misspelled | 5 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 5/5 |
 | noisy | 3 | 100.0% | 90.0% | 100.0% | 100.0% | 66.7% | 2/3 |
+| high-risk | 10 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 10/10 |
 | safe | 8 | 100.0% | 100.0% | 100.0% | n/a | n/a | 8/8 |
-| **All** | 42 | 100.0% | 99.0% | 100.0% | 100.0% | 96.9% | 41/42 |
+| **All** | 53 | 100.0% | 99.2% | 100.0% | 100.0% | 97.7% | 52/53 |
 
 - **False alarms on safe lists:** 0 of 8 (no stop or caution warning on a safe list, including everyday words like "pan masala" and "do glass paani").
-- **Speed:** about 1.5 ms per check (median, Node 22, 2,100 runs); 95th percentile under 4 ms.
+- **Speed:** about 1.7 ms per check (median, Node 22, 2,650 runs); 95th percentile under 6 ms.
 - **Cost per check:** ₹0. No API call, no model, no server work beyond serving the page.
 - **What it still gets wrong:** self-corrections. "Telma 40, no no sorry Telma H" is read as both tablets, so it raises a duplicate-salt warning. That errs toward warning, not silence; a correction rule is on the roadmap.
 - **Found by the benchmark and fixed:** a filler before a brand ("uh Telma 40") was heard as a different Telma. Filler words now never start a brand name, with a regression test.
@@ -183,7 +194,7 @@ Try it: pick a language, tap an example or dictate with Wispr Flow, press **Chec
 ## Tests
 
 ```bash
-npm test   # 21 tests, node:test, no dependencies
+npm test   # 24 tests, node:test, no dependencies
 ```
 
 Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages. The Today tests cover reading looks and food words, "which tablet" narrowing (and refusing to guess), the 4-point check refusing a second dose or a held tablet, spoken answers ("haan" is not enough for the strip), hands-free commands (a list is never a command), danger words in three scripts, and the calendar file.

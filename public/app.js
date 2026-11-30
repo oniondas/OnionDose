@@ -74,7 +74,7 @@
         '<b class="brand">' + esc(i.name) + '</b><span class="salts">' + salts + '</span></li>';
     });
     if (r.alcohol) heard.push('<li data-sev="note"><span class="said">' + esc(t('alcohol')) + '</span><b class="brand">' + esc(DATA.SALTS.alcohol[lang] || 'Alcohol') + '</b><span class="salts"></span></li>');
-    r.unresolved.forEach(u => heard.push('<li data-sev="vague"><span class="said">“' + esc(u.said) + '”</span><b class="brand">' + esc(t('vague', u.kind)) + '?</b><span class="salts"><span class="hint">' + esc(t('vague_hint')) + '</span></span></li>'));
+    r.unresolved.forEach(u => heard.push('<li data-sev="vague"><span class="said">“' + esc(u.said) + '”</span><b class="brand">' + esc(t('vague', u.kind)) + '?</b><span class="salts"><span class="hint">' + esc(t('vague_hint')) + (u.candidates && u.candidates.length ? ' ' + esc(t('vague_maybe', u.candidates.join(', '))) : '') + '</span></span></li>'));
     $('#heard').innerHTML = heard.join('') || '<li class="none">' + esc(t('v_empty')) + '</li>';
 
     // Findings

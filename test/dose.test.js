@@ -90,3 +90,23 @@ test('warfarin with metronidazole is a stop', () => {
   const r = D.analyse('पापा Warfarin 2 mg tablet daily लेते हैं। Doctor ने Metronidazole 400, 3 times करके prescribe किया है।', 'hi');
   assert.ok(r.findings.some(f => f.rule === 'warfarin_boost' && f.severity === 'stop'));
 });
+
+test('v2 class rules: one rule covers many pairs, and high-risk medicines are never cleared unchecked', () => {
+  const rules = x => D.analyse(x, 'en').findings.map(f => f.rule);
+  assert.ok(rules('Warf 5 roz, Forcan 150 ek baar').includes('warfarin_boost'));
+  assert.ok(rules('Lanoxin 0.25 aur Cordarone 200').includes('digoxin_raise'));
+  assert.ok(rules('Licab 300 aur Brufen 400').includes('lithium_raise'));
+  assert.ok(rules('Folitrax 7.5 aur Septran DS').includes('methotrexate_tox'));
+  const r = D.analyse('Warf 5 raat ko aur Pan 40 subah', 'en');
+  assert.notStrictEqual(r.level, 'clear');
+  assert.ok(r.findings.some(f => f.rule === 'high_risk_unchecked'));
+  assert.strictEqual(D.analyse('Metrogyl 400, 3 times', 'en').items[0].perDay, 3);
+  assert.strictEqual(D.analyse('Pan 40 daily', 'en').items[0].perDay, 1);
+});
+
+test('a described tablet lists candidates to confirm and can only raise a possible clash, never clear one', () => {
+  const r = D.analyse('Papa khoon patla karne wali goli lete hain, aur dard me Brufen 400', 'en');
+  assert.ok(r.unresolved[0].candidates.includes('Warf 5'));
+  const f = r.findings.find(x => x.rule === 'nsaid_bleed');
+  assert.ok(f && f.possible && f.severity === 'caution' && /^Possible: /.test(f.text));
+});

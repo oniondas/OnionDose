@@ -38,7 +38,18 @@
   {"id": "sf03", "cat": "safe", "lang": "en", "text": "Bukhar me Dolo 650 teen baar, do glass paani zyada, aur pan masala band", "brands": ["Dolo 650"], "rules": [], "allow": []},
   {"id": "sf04", "cat": "safe", "lang": "en", "text": "Cetzine raat ko aur Azithral 500 teen din", "brands": ["Cetzine", "Azithral 500"], "rules": [], "allow": []},
   {"id": "sf05", "cat": "safe", "lang": "en", "text": "Ecosprin 75 aur Atorva 10 raat ko, Losar 50 subah", "brands": ["Ecosprin 75", "Atorva 10", "Losar 50"], "rules": [], "allow": []},
-  {"id": "sf06", "cat": "safe", "lang": "en", "text": "Mox 500 teen baar, Ondem 4 ulti ke liye, Pan D subah", "brands": ["Mox 500", "Ondem 4", "Pan D"], "rules": [], "allow": []},
+  {"id": "sf06", "cat": "hinglish", "lang": "en", "text": "Mox 500 teen baar, Ondem 4 ulti ke liye, Pan D subah", "brands": ["Mox 500", "Ondem 4", "Pan D"], "rules": ["qt_stack"], "allow": [], "note": "v2: was labelled safe; ondansetron + domperidone both prolong QT (MHRA 2014 advises against domperidone with QT-prolonging drugs), so a caution is correct"},
   {"id": "sf07", "cat": "safe", "lang": "en", "text": "Janumet 50/500 do baar aur Rosuvas 10 raat ko", "brands": ["Janumet 50/500", "Rosuvas 10"], "rules": [], "allow": []},
-  {"id": "sf08", "cat": "safe", "lang": "en", "text": "Aaj market gaye the, sabzi li, phir chai pi aur ghar aa gaye", "brands": [], "rules": [], "allow": []}
+  {"id": "sf08", "cat": "safe", "lang": "en", "text": "Aaj market gaye the, sabzi li, phir chai pi aur ghar aa gaye", "brands": [], "rules": [], "allow": []},
+  {"id": "sf09", "cat": "safe", "lang": "en", "text": "Pan 40 subah khali pet, Shelcal 500 dopahar, Atorva 10 raat ko", "brands": ["Pan 40", "Shelcal 500", "Atorva 10"], "rules": [], "allow": []},
+  {"id": "hr01", "cat": "high-risk", "lang": "hi", "text": "पापा Warfarin 2 mg tablet daily लेते हैं। उनको 2 दिन पहले diarrhea हो गया था। Doctor ने Metronidazole 400, 3 times करके prescribe किया है। क्या ये ले सकते हैं?", "brands": ["Warfarin 2", "Metronidazole 400"], "rules": ["warfarin_boost"], "allow": []},
+  {"id": "hr02", "cat": "high-risk", "lang": "en", "text": "Papa Warf 5 roz, aur fungal infection ke liye Forcan 150 ek baar", "brands": ["Warf 5", "Forcan 150"], "rules": ["warfarin_boost"], "allow": []},
+  {"id": "hr03", "cat": "high-risk", "lang": "en", "text": "Dadi Lanoxin 0.25 subah aur dil ke liye Cordarone 200", "brands": ["Lanoxin 0.25", "Cordarone 200"], "rules": ["digoxin_raise"], "allow": []},
+  {"id": "hr04", "cat": "high-risk", "lang": "en", "text": "Mama Licab 300 do baar leti hain aur ghutne ke dard me Brufen 400", "brands": ["Licab 300", "Brufen 400"], "rules": ["lithium_raise"], "allow": []},
+  {"id": "hr05", "cat": "high-risk", "lang": "en", "text": "Folitrax 7.5 hafte me ek baar, aur UTI ke liye Septran DS do baar", "brands": ["Folitrax 7.5", "Septran DS"], "rules": ["methotrexate_tox"], "allow": []},
+  {"id": "hr06", "cat": "high-risk", "lang": "en", "text": "Warf 5 raat ko aur gas ke liye Pan 40 subah", "brands": ["Warf 5", "Pan 40"], "rules": ["high_risk_unchecked"], "allow": []},
+  {"id": "hr07", "cat": "high-risk", "lang": "en", "text": "Ulti ke liye Ondem 4 aur Nexito 10 raat ko", "brands": ["Ondem 4", "Nexito 10"], "rules": ["qt_stack"], "allow": []},
+  {"id": "hr08", "cat": "high-risk", "lang": "en", "text": "Nana ji Warf 5 aur Ecosprin 75 dono lete hain", "brands": ["Warf 5", "Ecosprin 75"], "rules": ["warfarin_antiplatelet"], "allow": []},
+  {"id": "hr09", "cat": "high-risk", "lang": "en", "text": "Papa Lantus raat ko aur Glycomet 500 do baar", "brands": ["Lantus", "Glycomet 500"], "rules": ["high_risk_unchecked"], "allow": []},
+  {"id": "hr10", "cat": "high-risk", "lang": "bn", "text": "বাবা ওয়ারফারিন রোজ খান, আর ডাক্তার মেট্রোজিল 400 দিনে তিনবার দিয়েছেন", "brands": ["Warfarin", "Metrogyl 400"], "rules": ["warfarin_boost"], "allow": []}
 ]

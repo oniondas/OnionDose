@@ -104,7 +104,7 @@
     [4, ['char baar', 'chaar baar', '4 baar', 'four times', 'चार बार', 'চারবার', 'চার বার', 'har 6 ghante', 'every 6 hours', 'हर 6 घंटे', 'qid']],
     [3, ['teen baar', 'tin baar', '3 baar', '3 times', '3 time', 'teen times', 'तीन टाइम', '3 टाइम', 'three times', 'thrice', 'तीन बार', 'তিনবার', 'তিন বার', 'har 8 ghante', 'every 8 hours', 'हर 8 घंटे', 'tds', 'tid']],
     [2, ['do baar', '2 baar', 'twice', 'two times', 'दो बार', 'দুবার', 'দু বার', 'দুই বার', 'subah shaam', 'subah aur shaam', 'subah aur raat', 'सुबह शाम', 'सुबह और शाम', 'सुबह और रात', 'morning and night', 'morning and evening', 'সকাল বিকেল', 'সকালে আর রাতে', 'bd', 'bid']],
-    [1, ['ek baar', 'once', 'एक बार', 'একবার', 'od', 'roz ek']]
+    [1, ['ek baar', 'once', 'एक बार', 'একবার', 'od', 'roz ek', 'daily', 'once daily', 'once a day', 'every day', 'roz', 'rozana', 'रोज़', 'रोज', 'रोजाना', 'प्रतिदिन', 'রোজ', 'প্রতিদিন']]
   ];
   const PRN_WORDS = ['jab dard', 'jab zarurat', 'sos', 'if needed', 'when needed', 'as needed', 'जब दर्द', 'जरूरत पड़ने', 'দরকার হলে', 'ব্যথা হলে'];
   const VAGUE = [
@@ -114,8 +114,18 @@
     ['sleep', ['neend ki goli', 'नींद की गोली', 'ঘুমের ওষুধ', 'sleeping pill']],
     ['pain', ['dard ki goli', 'dard ki dawai', 'दर्द की गोली', 'দর্দের ওষুধ', 'ব্যথার ওষুধ', 'painkiller']],
     ['heart', ['dil ki goli', 'heart ki goli', 'दिल की गोली', 'হার্টের ওষুধ']],
-    ['thyroid', ['thyroid ki goli', 'थायरॉइड की गोली', 'থাইরয়েডের ওষুধ']]
+    ['thyroid', ['thyroid ki goli', 'थायरॉइड की गोली', 'থাইরয়েডের ওষুধ']],
+    ['thinner', ['khoon patla', 'khoon patla karne', 'blood thinner', 'खून पतला', 'ख़ून पतला', 'রক্ত পাতলা']]
   ];
+  /* The understanding layer for vague names: what a described tablet could be. Used only to (a) list candidates
+     for the family to confirm from the strip and (b) warn "possible clash" with what else was said. Never to clear. */
+  const KIND_CLS = { bp: ['raas', 'diuretic', 'ccb'], sugar: ['sulfonylurea', 'metformin', 'insulin'], gas: ['ppi', 'cation'], sleep: ['benzo'],
+    pain: ['nsaid', 'analgesic'], heart: ['antiplatelet', 'nitrate', 'digoxin', 'antiarrhythmic', 'anticoagulant'], thyroid: ['thyroid'], thinner: ['anticoagulant', 'antiplatelet'] };
+  const KIND_LABEL = { bp: 'BP tablet', sugar: 'sugar tablet', gas: 'gas tablet', sleep: 'sleeping tablet', pain: 'painkiller', heart: 'heart tablet', thyroid: 'thyroid tablet', thinner: 'blood thinner' };
+  function candidates(kind) {
+    const cls = KIND_CLS[kind] || [];
+    return BRANDS.filter(b => b.salts.some(([id]) => SALTS[id] && SALTS[id].cls.some(c => cls.includes(c)))).map(b => b.name);
+  }
   const PEOPLE = [['Papa', ['papa', 'पापा', 'বাবা', 'পাপা', 'baba', 'father', 'dad']], ['Maa', ['mummy', 'mumma', 'maa', 'mom', 'mother', 'मम्मी', 'माँ', 'মা']], ['Dadi', ['dadi', 'दादी', 'ঠাকুমা']],
     ['Dada', ['dadaji', 'दादा', 'দাদু']], ['Nani', ['nani', 'नानी', 'দিদিমা']]];
 
@@ -194,13 +204,17 @@
         i += m.w + (strength ? 1 : 0);
       }
       const cl = clauseOf[si];
-      const freq = segmentFreq(seg) || segmentFreq(cl), slots = segmentSlots(seg).length ? segmentSlots(seg) : segmentSlots(cl);
+      // "Metronidazole 400, 3 times": how often can come in the next clause when that clause names no medicine.
+      const nx = segs[si + 1], tail = nx && !medIn(nx) ? nx : '';
+      const freq = segmentFreq(seg) || segmentFreq(cl) || (tail ? segmentFreq(tail) : null);
+      let slots = segmentSlots(seg).length ? segmentSlots(seg) : segmentSlots(cl);
+      if (!slots.length && tail) slots = segmentSlots(tail);
       const pills = pillsPerDose(seg), prn = has(seg, PRN_WORDS) || has(cl, PRN_WORDS);
       for (const f of found) {
         if (f.m.l.item.type === 'salt' && f.m.l.item.ref === 'alcohol') { alcohol = true; continue; }
         items.push(Object.assign(makeItem(f, { freq, slots, pills, prn, seg: si }), { looks: looksOf(seg) }));
       }
-      if (!found.length) for (const [kind, words] of VAGUE) if (has(seg, words)) unresolved.push({ kind, said: seg });
+      if (!found.length) for (const [kind, words] of VAGUE) if (has(seg, words)) unresolved.push({ kind, said: seg, candidates: candidates(kind).slice(0, 6) });
     });
     // The same product said twice ("Dolo subah ... Dolo raat") is one product taken more often.
     const merged = [];
@@ -211,6 +225,8 @@
     }
     return { items: merged, unresolved, person, alcohol, normalised: n };
   }
+
+  function medIn(seg) { const t = seg.split(' '); for (let i = 0; i < t.length; i++) if (matchAt(t, i)) return true; return false; }
 
   function makeItem(f, ctx) {
     const { item } = f.m.l;
@@ -291,6 +307,35 @@
           fired.add(r.id);
           break;
         }
+      }
+    }
+    // 3b. A vague tablet ("khoon patla karne wali goli") could be any of its kind: flag a possible clash, never a clear.
+    (parsed.unresolved || []).forEach(u => {
+      const cls = KIND_CLS[u.kind]; if (!cls) return;
+      const vit = { name: (KIND_LABEL[u.kind] || u.kind) + ' (name not said)', virtual: true, salts: [] };
+      const vu = cls.map(c => ({ it: vit, salt: null, tags: new Set([c]) }));
+      for (const r of RULES) {
+        if (!r.when || fired.has(r.id) || r.severity === 'timing') continue;
+        for (const pat of r.when) {
+          const hit = assign(pat, units.concat(vu));
+          if (hit && hit.some(h => h.it === vit)) {
+            const f = finding(r, lang, { a: hit[0].it.name, b: hit[1].it.name, c: hit[2] ? hit[2].it.name : '' }, hit.map(h => h.it.name));
+            f.possible = true; f.severity = 'caution'; f.text = ({ en: 'Possible: ', hi: 'संभव: ', bn: 'সম্ভাব্য: ' }[lang] || 'Possible: ') + f.text; findings.push(f); fired.add(r.id); break;
+          }
+        }
+      }
+    });
+    // 4. High-risk medicines: a pair no rule has checked is never called safe. It is marked "not verified".
+    const hr = RULES.find(x => x.id === 'high_risk_unchecked');
+    if (hr) {
+      const real = items.filter(i => !i.virtual);
+      for (const h of real) {
+        if (!h.salts.some(x => SALTS[x.id] && SALTS[x.id].cls.includes('high_risk'))) continue;
+        const open = real.filter(o => o !== h && !findings.some(f => f.items.includes(h.name) && f.items.includes(o.name)));
+        if (!open.length) continue;
+        const hs = h.salts.find(x => SALTS[x.id] && SALTS[x.id].cls.includes('high_risk'));
+        findings.push(finding(hr, lang, { a: saltName(hs.id, lang), b: open.map(o => o.name).join(', ') }, [h.name].concat(open.map(o => o.name)), hs.id, { a: saltName(hs.id, 'en') }));
+        fired.add(hr.id);
       }
     }
     // Same-salt NSAID pairs are already the duplicate warning; drop the generic NSAID+NSAID copy then.

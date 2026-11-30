@@ -6,10 +6,15 @@
 const fs = require('fs');
 const path = require('path');
 const D = require('../public/dose.js');
-const { BRANDS } = require('../public/data.js');
+const { BRANDS, SALTS } = require('../public/data.js');
 
 const cases = JSON.parse(fs.readFileSync(path.join(__dirname, 'cases.json'), 'utf8'));
-const saltsOf = name => { const b = BRANDS.find(x => x.name === name); return b ? b.salts.map(s => s[0]).sort().join('+') : null; };
+const saltsOf = name => {
+  const b = BRANDS.find(x => x.name === name); if (b) return b.salts.map(s => s[0]).sort().join('+');
+  // A generic said by name ("Warfarin 2"): the salt of that name.
+  const base = name.replace(/\s[\d.]+$/, '').toLowerCase();
+  const id = Object.keys(SALTS).find(k => SALTS[k].name.toLowerCase() === base); return id || null;
+};
 
 const cats = {};
 const all = { cases: 0, bTP: 0, bFP: 0, bFN: 0, saltOK: 0, saltN: 0, rTP: 0, rFP: 0, rFN: 0, safe: 0, safeAlarm: 0, exact: 0 };
@@ -49,7 +54,7 @@ const pct = p => times[Math.min(times.length - 1, Math.floor(p * times.length))]
 
 const P = (a, b) => b ? (100 * a / b).toFixed(1) + '%' : 'n/a';
 const row = (name, o) => `| ${name} | ${o.cases} | ${P(o.bTP, o.bTP + o.bFN)} | ${P(o.bTP, o.bTP + o.bFP)} | ${P(o.saltOK, o.saltN)} | ${P(o.rTP, o.rTP + o.rFN)} | ${P(o.rTP, o.rTP + o.rFP)} | ${o.exact}/${o.cases} |`;
-const order = ['hinglish', 'hindi', 'bengali', 'misspelled', 'noisy', 'safe'];
+const order = ['hinglish', 'hindi', 'bengali', 'misspelled', 'noisy', 'high-risk', 'safe'];
 const lines = [
   '| Set | Lists | Brand recall | Brand precision | Brand → salt | Clash recall | Clash precision | Fully right |',
   '|---|---|---|---|---|---|---|---|',

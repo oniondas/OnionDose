@@ -1,16 +1,16 @@
 {
   "summary": {
-    "cases": 42,
+    "cases": 53,
     "brandRecall": "100.0%",
-    "brandPrecision": "99.0%",
+    "brandPrecision": "99.2%",
     "saltAccuracy": "100.0%",
     "clashRecall": "100.0%",
-    "clashPrecision": "96.9%",
+    "clashPrecision": "97.7%",
     "falseAlarmsOnSafeLists": "0/8",
-    "fullyRight": "41/42",
+    "fullyRight": "52/53",
     "latencyMs": {
-      "p50": 1.594,
-      "p95": 4.154
+      "p50": 1.631,
+      "p95": 5.382
     },
     "costPerCheckINR": 0,
     "node": "v22.23.5"
