@@ -132,6 +132,39 @@
     return m ? (/\d/.test(m[1]) ? +m[1] : 2) : 1;
   }
 
+
+  /* ---------- how a tablet looks and when to take it with food (said by the family) ---------- */
+  const LOOK_WORDS = {
+    colour: [
+      ['white', ['white', 'safed', 'safeed', 'safaid', 'सफेद', 'সাদা']],
+      ['yellow', ['yellow', 'peeli', 'peela', 'pili', 'पीली', 'पीला', 'হলুদ']],
+      ['pink', ['pink', 'gulabi', 'गुलाबी', 'গোলাপি']],
+      ['orange', ['orange', 'narangi', 'नारंगी', 'কমলা']],
+      ['red', ['red', 'laal', 'lal', 'लाल', 'লাল']],
+      ['blue', ['blue', 'neeli', 'nili', 'नीली', 'নীল']],
+      ['green', ['green', 'hari', 'हरी', 'সবুজ']],
+      ['brown', ['brown', 'bhuri', 'भूरी', 'বাদামি']]
+    ],
+    shape: [
+      ['round', ['round', 'gol', 'गोल', 'গোল']],
+      ['long', ['long', 'oval', 'lambi', 'lamba', 'लंबी', 'लम्बी', 'লম্বা']],
+      ['capsule', ['capsule', 'kapsul', 'कैप्सूल', 'ক্যাপসুল']]
+    ],
+    size: [
+      ['small', ['small', 'chhoti', 'choti', 'chota', 'छोटी', 'छोटा', 'ছোট']],
+      ['big', ['big', 'badi', 'bada', 'बड़ी', 'बड़ा', 'बडी', 'বড়']]
+    ],
+    food: [
+      ['before', ['khane se pehle', 'khane se pahle', 'before food', 'before meal', 'before meals', 'खाने से पहले', 'খাবার আগে', 'খাওয়ার আগে', 'ভাতের আগে']],
+      ['after', ['khane ke baad', 'khane ke bad', 'after food', 'after meal', 'after meals', 'खाने के बाद', 'খাবার পরে', 'খাওয়ার পরে', 'ভাতের পরে']]
+    ]
+  };
+  function looksOf(seg) {
+    const out = {};
+    for (const k of Object.keys(LOOK_WORDS)) for (const [v, words] of LOOK_WORDS[k]) if (has(seg, words)) { out[k] = v; break; }
+    return out;
+  }
+
   /* ---------- parse ---------- */
   function parse(text) {
     const n = norm(text);
@@ -164,7 +197,7 @@
       const pills = pillsPerDose(seg), prn = has(seg, PRN_WORDS) || has(cl, PRN_WORDS);
       for (const f of found) {
         if (f.m.l.item.type === 'salt' && f.m.l.item.ref === 'alcohol') { alcohol = true; continue; }
-        items.push(makeItem(f, { freq, slots, pills, prn, seg: si }));
+        items.push(Object.assign(makeItem(f, { freq, slots, pills, prn, seg: si }), { looks: looksOf(seg) }));
       }
       if (!found.length) for (const [kind, words] of VAGUE) if (has(seg, words)) unresolved.push({ kind, said: seg });
     });
@@ -172,7 +205,7 @@
     const merged = [];
     for (const it of items) {
       const prev = merged.find(m => m.key === it.key);
-      if (prev) { prev.slots = Array.from(new Set(prev.slots.concat(it.slots))); prev.perDay = Math.max(prev.perDay || 0, it.perDay || 0, prev.slots.length) || null; prev.said += ' · ' + it.said; }
+      if (prev) { prev.slots = Array.from(new Set(prev.slots.concat(it.slots))); prev.perDay = Math.max(prev.perDay || 0, it.perDay || 0, prev.slots.length) || null; prev.said += ' · ' + it.said; prev.looks = Object.assign({}, it.looks, prev.looks); }
       else merged.push(it);
     }
     return { items: merged, unresolved, person, alcohol, normalised: n };
@@ -356,5 +389,5 @@
     return /\b(hai|hain|lete|leti|subah|raat|aur|ki|goli|diya|dawai)\b/i.test(s) ? 'hi' : 'en';
   }
 
-  return { analyse, parse, check, schedule, detectLang, skeleton, norm, SLOT_LABEL };
+  return { analyse, parse, check, schedule, detectLang, skeleton, norm, has, looksOf, LOOK_WORDS, SLOT_LABEL };
 });

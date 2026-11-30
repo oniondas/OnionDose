@@ -125,8 +125,88 @@ h3{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:12px;letter-sp
 .foot{color:var(--mute);font-size:15px;padding-top:48px;padding-bottom:40px;display:grid;gap:6px;max-width:1120px}
 .foot p:first-child{color:var(--ink2);max-width:70ch}
 
+/* tabs */
+.tabs{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;gap:6px}
+@media (min-width:760px){.tabs{padding:0 40px}}
+.tabs a{flex:0 0 auto;padding:10px 20px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink2);background:var(--foil)}
+.tabs a[aria-current="true"]{background:var(--ink);color:#fff}
+.tabs a.tab-help{margin-left:auto;background:var(--stop);color:#fff}
+.dangerlink{display:block;margin-top:12px;padding:14px 18px;border-radius:12px;background:var(--stop);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+.dangerlink[hidden]{display:none}
+
+/* today: built for an elder's eyes and thumbs */
+.today,.help{padding:24px 0 8px}
+.today h1,.help h1{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.now{font-size:22px;font-weight:600;color:var(--timing);margin-top:6px}
+.empty{font-size:21px;color:var(--ink2);margin-top:18px;max-width:40ch}
+.doses{list-style:none;display:grid;gap:14px;margin-top:24px}
+@media (min-width:760px){.doses{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+.dose{border:2px solid var(--foil2);border-radius:18px;padding:18px 20px;display:grid;gap:4px;align-content:start}
+.dose.now{border:3px solid var(--ink)}
+.dose.done{background:var(--foil);border-color:var(--foil)}
+.dose .when{font-size:17px;font-weight:700;color:var(--mute)}
+.dose.now .when{color:var(--timing)}
+.dname{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.dose.hold .dname{color:var(--stop);text-decoration:line-through;text-decoration-thickness:3px}
+.looks{font-size:19px;color:var(--ink2)}
+.holdtxt{font-size:19px;font-weight:700;color:var(--stop);margin-top:6px}
+.donetxt{font-size:21px;font-weight:700;color:var(--ok);margin-top:6px}
+.btn.big{height:64px;font-size:22px;padding:0 28px;border-radius:14px}
+.dose .take{margin-top:10px;width:100%}
+.askbox{margin-top:36px;padding-top:24px;border-top:2px solid var(--ink)}
+.askbox h2{font-size:28px;font-weight:800;margin-bottom:12px}
+.askbox textarea{min-height:96px;font-size:23px}
+.answer{margin-top:16px;padding:18px 20px;border-radius:16px;background:var(--foil);display:grid;gap:12px}
+.answer[hidden]{display:none}
+.answer p{font-size:23px;line-height:1.35;font-weight:600}
+.cands{list-style:none;display:grid;gap:8px}
+.cands li{font-size:22px;background:#fff;border-radius:12px;padding:10px 14px}
+.cands b{font-size:26px;letter-spacing:.02em}
+.cands small{color:var(--mute);font-size:18px;margin-left:6px}
+.stopmsg{color:var(--stop)}
+.tip{color:var(--mute);font-size:16px;margin-top:12px;max-width:70ch}
+.log{margin-top:36px}
+.log ol{list-style:none;display:grid;gap:6px}
+.log li{font-size:20px}.log li b{margin-right:8px}.log li small{color:var(--mute);font-size:16px;margin-left:6px}
+.log .none{color:var(--mute)}
+
+/* help */
+.danger{background:var(--stop);color:#fff;font-weight:700;font-size:21px;padding:14px 18px;border-radius:12px;margin-bottom:18px}
+.danger[hidden]{display:none}
+.help .sub{font-size:19px;color:var(--ink2);margin-top:8px}
+.calls{display:grid;gap:12px;margin-top:22px;max-width:560px}
+.call{display:flex;align-items:center;justify-content:center;min-height:76px;border-radius:18px;background:var(--ink);color:#fff;font-size:25px;font-weight:800;text-decoration:none;text-align:center;padding:0 18px}
+.call.c1{background:var(--stop);min-height:92px;font-size:29px}
+.call.c2{background:#fff;color:var(--stop);border:3px solid var(--stop)}
+.call.off{opacity:.45}
+.note{color:var(--mute);font-size:16px;margin-top:10px}
+.note[hidden]{display:none}
+.contacts{margin-top:34px;display:grid;gap:12px;max-width:560px}
+.contacts label{display:grid;gap:4px;font-weight:600;font-size:16px;color:var(--ink2)}
+.contacts input{font:inherit;font-size:21px;padding:12px 14px;border-radius:12px;border:2px solid var(--foil2)}
+.contacts input:focus{outline:0;border-color:var(--ink)}
+
+/* the 4-point check */
+.verify{border:0;border-radius:22px;padding:0;max-width:min(620px,calc(100vw - 24px));width:100%;margin:auto}
+.verify::backdrop{background:rgba(17,19,23,.55)}
+.verify form{padding:24px 22px;display:grid;gap:16px}
+.verify h2{font-size:28px;font-weight:800;line-height:1.15}
+.verify ol{list-style:none;display:grid;gap:10px}
+.verify li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:12px;border-radius:14px;background:var(--foil)}
+.verify li p{font-size:20px;line-height:1.35;font-weight:600}
+.verify .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#fff;color:var(--ink)}
+.verify li.ok .num{background:var(--ok);color:#fff}
+.verify li.bad{background:#FBE9E7}.verify li.bad .num{background:var(--stop);color:#fff}
+.yn{display:flex;gap:8px;margin-top:8px}.yn .btn{height:52px;min-width:96px;font-size:19px}
+.late{display:flex;gap:8px;align-items:center;font-size:17px;margin-top:6px}
+.late input{width:22px;height:22px}
+.verify .row{justify-content:flex-end}
+.verify .btn[disabled]{opacity:.35;cursor:not-allowed}
+.stopmsg[hidden]{display:none}
+.verify .stopmsg{font-size:21px;font-weight:700}
+
 @media print{
-  .bar .langs,.ask,.out,.vact{display:none}
+  .bar .langs,.ask,.out,.vact,.tabs{display:none}
   .result{border:0;margin:0;padding:0}
   body{font-size:13pt}
 }

@@ -17,6 +17,8 @@
     document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === lang)));
     $('#stats').textContent = t('stats', DATA.BRANDS.length, DATA.RULES.length);
     if (last) run(false);
+    if (typeof view !== 'undefined' && view === 'today') renderToday();
+    if (typeof view !== 'undefined' && view === 'help') renderHelp();
   }
   document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang; try { localStorage.setItem('dose-lang', lang); } catch {}
@@ -127,6 +129,166 @@
   $('#read').addEventListener('click', speak);
   $('#print').addEventListener('click', () => window.print());
 
+
+  /* ---------- views ---------- */
+  const TD = window.OnionToday;
+  const store = {
+    get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  let plan = store.get('dose-plan', null), log = store.get('dose-log', []);
+  let view = 'check';
+  function show(v) {
+    view = ['check', 'today', 'help'].includes(v) ? v : 'check';
+    $('#vCheck').hidden = view !== 'check'; $('#vToday').hidden = view !== 'today'; $('#vHelp').hidden = view !== 'help';
+    document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', String(a.dataset.view === view)));
+    if (view === 'today') renderToday();
+    if (view === 'help') renderHelp();
+  }
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+  $('#saveToday').addEventListener('click', () => {
+    if (!last) return;
+    plan = TD.planFrom(last); plan.text = $('#say').value.trim(); store.set('dose-plan', plan);
+    $('#saveToday').textContent = t('saved');
+    setTimeout(() => { location.hash = 'today'; }, 600);
+  });
+
+  /* ---------- today ---------- */
+  const slotName = s => (D.SLOT_LABEL[s] && (D.SLOT_LABEL[s][lang] || D.SLOT_LABEL[s].en)) || s;
+  function looksText(l) {
+    const T2 = T[lang] || T.en;
+    return [l.size && T2.size[l.size], l.colour && T2.colour[l.colour], l.shape && T2.shape[l.shape]].filter(Boolean).join(' ') +
+      (l.food ? (l.size || l.colour || l.shape ? ' · ' : '') + T2.food[l.food] : '');
+  }
+  function refreshPlan() {
+    // Re-read the saved list in the current language so slot notes and holds stay in step with the checker.
+    if (plan && plan.text) { const r = D.analyse(plan.text, lang); const p = TD.planFrom(r); p.text = plan.text; plan = p; }
+  }
+  function renderToday() {
+    refreshPlan();
+    const now = new Date(), nowSlot = TD.slotAt(now);
+    $('#tHead').textContent = t('today_h', plan && plan.person);
+    $('#tNow').textContent = t('now_is', slotName(nowSlot));
+    $('#tEmpty').hidden = !!(plan && plan.doses.length);
+    const order = ['wake', 'morning', 'afternoon', 'evening', 'night', 'as_needed'];
+    const doses = plan ? plan.doses.slice().sort((a, b) => (a.slot === nowSlot ? -1 : 0) - (b.slot === nowSlot ? -1 : 0) || order.indexOf(a.slot) - order.indexOf(b.slot)) : [];
+    $('#doses').innerHTML = doses.map((d, i) => {
+      const done = TD.takenToday(log, d.name, d.slot, now);
+      const lk = looksText(d.looks);
+      return '<li class="dose' + (d.slot === nowSlot ? ' now' : '') + (done ? ' done' : '') + (d.hold ? ' hold' : '') + '">' +
+        '<p class="when">' + esc(slotName(d.slot)) + '</p><b class="dname">' + esc(d.name) + '</b>' +
+        (lk ? '<p class="looks">' + esc(lk) + '</p>' : '') +
+        (d.hold ? '<p class="holdtxt">' + esc(t('held')) + '</p>' : done ? '<p class="donetxt">✓ ' + esc(t('taken_at', done.at)) + '</p>' :
+          '<button type="button" class="btn big take" data-i="' + i + '">' + esc(t('taken_btn')) + '</button>') + '</li>';
+    }).join('');
+    $('#doses').querySelectorAll('.take').forEach(b => b.addEventListener('click', () => openVerify(doses[+b.dataset.i])));
+    renderLog();
+  }
+  function renderLog() {
+    const k = TD.dayKey(new Date());
+    const mine = log.filter(e => e.day === k);
+    $('#logList').innerHTML = mine.length ? mine.map(e => '<li><b>' + esc(e.at) + '</b> ' + esc(e.name) + ' <small>' + esc(slotName(e.slot)) + '</small></li>').join('') : '<li class="none">' + esc(t('log_none')) + '</li>';
+    $('#logShare').href = 'https://wa.me/?text=' + encodeURIComponent(t('log_msg', plan && plan.person, mine.map(e => e.at + '  ' + e.name)));
+  }
+
+  /* ---------- the 4-point check ---------- */
+  let vDose = null, vAns = {}, vLate = false;
+  function openVerify(d) {
+    vDose = d; vAns = {}; vLate = false;
+    drawVerify();
+    const dlg = $('#verify'); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function drawVerify() {
+    const now = new Date(), checks = TD.verify(vDose, plan, log, now);
+    const nowTxt = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    $('#vfHead').textContent = t('v_h', vDose.name);
+    const yn = id => '<span class="yn"><button type="button" class="btn ' + (vAns[id] === true ? '' : 'ghost') + '" data-a="' + id + '" data-v="1">' + esc(t('yes')) + '</button>' +
+      '<button type="button" class="btn ' + (vAns[id] === false ? '' : 'ghost') + '" data-a="' + id + '" data-v="0">' + esc(t('no')) + '</button></span>';
+    $('#vfList').innerHTML = checks.filter(c => !c.hidden).map((c, i) => {
+      let txt = '', st = c.ok === null ? (vAns[c.id] === true ? 'ok' : vAns[c.id] === false ? 'bad' : 'ask') : c.ok ? 'ok' : 'bad', extra = '';
+      if (c.id === 'person') { txt = t('c_person', c.person); extra = yn('person'); }
+      if (c.id === 'time') { txt = c.ok ? t('c_time_ok', slotName(c.slot)) : t('c_time_bad', slotName(c.slot), nowTxt); if (!c.ok) { extra = '<label class="late"><input type="checkbox" id="late"' + (vLate ? ' checked' : '') + '> ' + esc(t('late_ok')) + '</label>'; if (vLate) st = 'ok'; } }
+      if (c.id === 'strip') { txt = t('c_strip', c.name.toUpperCase()); extra = yn('strip'); }
+      if (c.id === 'twice') txt = c.ok ? t('c_twice_ok') : t('c_twice_bad', c.at);
+      if (c.id === 'hold') txt = t('c_hold');
+      return '<li class="' + st + '"><span class="num">' + (i + 1) + '</span><div><p>' + esc(txt) + '</p>' + extra + '</div></li>';
+    }).join('');
+    $('#vfList').querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { vAns[b.dataset.a] = b.dataset.v === '1'; drawVerify(); }));
+    const late = $('#late'); if (late) late.addEventListener('change', () => { vLate = late.checked; drawVerify(); });
+    const res = TD.canLog(checks, vAns, vLate);
+    $('#vfOk').disabled = !res.ok;
+    const refused = vAns.person === false || vAns.strip === false;
+    const stop = refused ? t('no_answer') : res.why === 'twice' ? t('c_twice_bad', checks.find(c => c.id === 'twice').at) : res.why === 'hold' ? t('c_hold') : '';
+    $('#vfStop').hidden = !stop; $('#vfStop').textContent = stop;
+  }
+  $('#vfOk').addEventListener('click', () => {
+    const res = TD.canLog(TD.verify(vDose, plan, log, new Date()), vAns, vLate);
+    if (!res.ok) return;
+    log = TD.logDose(log, vDose, new Date()); store.set('dose-log', log);
+    $('#verify').close ? $('#verify').close() : $('#verify').removeAttribute('open');
+    renderToday();
+  });
+
+  /* ---------- which tablet? ---------- */
+  $('#askForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = $('#askSay').value.trim(); if (!q) return;
+    if (TD.danger(q).length) { location.hash = 'help'; show('help'); $('#dangerMsg').hidden = false; return; }
+    if (!plan) { $('#answer').hidden = false; $('#answer').textContent = t('empty_today'); return; }
+    refreshPlan();
+    const w = TD.whichPill(q, plan, log, new Date());
+    let html = '';
+    const list = ds => '<ol class="cands">' + ds.map(d => '<li><b>' + esc(d.name.toUpperCase()) + '</b>' + (looksText(d.looks) ? ' <small>' + esc(looksText(d.looks)) + '</small>' : '') + '</li>').join('') + '</ol>';
+    if (w.kind === 'one') html = '<p>' + esc(t('a_one', w.matches[0].name)) + '</p>';
+    else if (w.kind === 'maybe') html = '<p>' + esc(t('a_maybe', w.matches[0].name)) + '</p>';
+    else if (w.kind === 'many') html = '<p>' + esc(t('a_many', w.matches.length)) + '</p>' + list(w.matches);
+    else if (w.kind === 'all_taken') html = '<p class="stopmsg">' + esc(t('a_all_taken')) + '</p>';
+    else if (w.kind === 'named') html = w.taken ? '<p class="stopmsg">' + esc(t('a_named_taken', w.dose.name, w.taken.at)) + '</p>' : w.dose.hold ? '<p class="stopmsg">' + esc(w.dose.name + ': ' + t('held')) + '</p>' : '<p>' + esc(t('a_named', w.dose.name, slotName(w.dose.slot))) + '</p>';
+    else if (w.kind === 'not_in_plan') html = '<p class="stopmsg">' + esc(t('a_not_in_plan', w.name)) + '</p>';
+    else html = '<p class="stopmsg">' + esc(t('a_none')) + '</p>';
+    const one = w.kind === 'one' || w.kind === 'maybe' ? w.matches[0] : w.kind === 'named' && !w.taken && !w.dose.hold ? w.dose : null;
+    if (one) html += '<button type="button" class="btn big" id="ansTake">' + esc(t('taken_btn')) + ': ' + esc(one.name) + '</button>';
+    $('#answer').innerHTML = html; $('#answer').hidden = false;
+    if (one) $('#ansTake').addEventListener('click', () => openVerify(one));
+  });
+  // Danger words while dictating the list: show a help link at once, but never jump away mid-sentence.
+  $('#say').addEventListener('input', () => { $('#dangerCheck').hidden = !TD.danger($('#say').value).length; });
+
+  $('#cal').addEventListener('click', () => {
+    if (!plan) return;
+    const blob = new Blob([TD.ics(plan, 'OnionDose' + (plan.person ? ' · ' + plan.person : ''))], { type: 'text/calendar' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'oniondose-reminders.ics'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  /* ---------- help ---------- */
+  let contacts = store.get('dose-contacts', { gName: '', gPhone: '', dPhone: '' });
+  const telOf = p => 'tel:' + String(p || '').replace(/[^\d+]/g, '');
+  const waOf = p => String(p || '').replace(/\D/g, '').replace(/^0+/, '').replace(/^(\d{10})$/, '91$1');
+  function renderHelp() {
+    $('#gName').value = contacts.gName; $('#gPhone').value = contacts.gPhone; $('#dPhone').value = contacts.dPhone;
+    $('#callG').textContent = t('call_guardian', contacts.gName);
+    $('#callG').href = contacts.gPhone ? telOf(contacts.gPhone) : '#help';
+    $('#callD').href = contacts.dPhone ? telOf(contacts.dPhone) : '#help';
+    $('#callG').classList.toggle('off', !contacts.gPhone); $('#callD').classList.toggle('off', !contacts.dPhone);
+  }
+  $('#contacts').addEventListener('submit', e => {
+    e.preventDefault();
+    contacts = { gName: $('#gName').value.trim(), gPhone: $('#gPhone').value.trim(), dPhone: $('#dPhone').value.trim() };
+    store.set('dose-contacts', contacts); $('#cSaved').hidden = false; renderHelp();
+  });
+  $('#sendLoc').addEventListener('click', () => {
+    const who = plan && plan.person;
+    const go = url => { location.href = 'https://wa.me/' + waOf(contacts.gPhone) + '?text=' + encodeURIComponent(t('loc_msg', who, url)); };
+    if (!navigator.geolocation) { $('#locNote').hidden = false; $('#locNote').textContent = t('loc_fail'); return go(''); }
+    navigator.geolocation.getCurrentPosition(
+      p => go('https://maps.google.com/?q=' + p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5)),
+      () => { $('#locNote').hidden = false; $('#locNote').textContent = t('loc_fail'); go(''); },
+      { enableHighAccuracy: true, timeout: 8000 });
+  });
+
   applyLang();
-  window.OnionDoseApp = { run, setLang: l => { lang = l; applyLang(); } };
+  show(location.hash.slice(1));
+  window.OnionDoseApp = { run, show, setLang: l => { lang = l; applyLang(); }, savePlan: () => $('#saveToday').click(), today: () => ({ plan, log }), setLog: l => { log = l; store.set('dose-log', log); } };
 })();

@@ -17,6 +17,18 @@ OnionDose then:
 5. **Builds a safer day**: thyroid tablet on waking, calcium moved 4 hours away, risky medicines marked *hold: ask the doctor first*.
 6. **Reads it aloud**, sends it to family on WhatsApp, or prints a sheet for the doctor.
 
+### Today: the elder's screen
+
+Tap **Use this list for daily doses** and the check becomes a large-text, one-big-button day for the elder (or for the son or daughter managing it from another city):
+
+- **Doses by time.** The current time's tablets come first, each with how it looks and before/after food, taken from the same dictation ("Telma 40 *safed lambi goli, khane ke baad*").
+- **"Which one is the night white tablet?"** Ask by voice with Wispr Flow: *"वो रात वाली सफ़ेद गोली कौन सी है?"*. OnionDose narrows the night tablets by colour, shape and size. When more than one fits, it does **not** guess: it lists them and asks the elder to read the name on the strip. A look nobody recorded never rules a tablet out.
+- **A 4-point check before a dose is logged.** (1) Is this Papa's tablet? (2) Is it the right time? (3) Read the strip: does it say TELMA 40? (4) Not already taken today. A second dose of the same tablet and any tablet on *hold* are refused outright; a late dose needs one more yes.
+- **Taken log** with times, sent to family on WhatsApp, and **daily reminders** added to the phone's own calendar (an .ics file), so the phone rings even when the app is closed.
+- **Help.** Big buttons to call the family member, the doctor, 112 or 108, and to send the current location on WhatsApp. Danger words in anything dictated ("chakkar", "saans", "सीने में दर्द", "বুকে ব্যথা", "galti se do baar le li") bring the help screen up. Nothing is called or sent without a tap, and numbers stay on the phone.
+
+Nothing here needs an account, a server or a key: the plan, log and contacts live in the phone's own storage.
+
 Built for the Scaler × Wispr Flow hackathon *India Runs on Voice*, Round 2 (theme: **Healthcare access**).
 
 ## Why voice is the right interface here
@@ -49,13 +61,15 @@ No keys and no `.env` needed (`.env.example` lists the one optional setting). Wi
 npm test
 ```
 
-Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages.
+Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages. The Today tests cover reading looks and food words, "which tablet" narrowing (and refusing to guess), the 4-point check refusing a second dose or a held tablet, danger words in three scripts, and the calendar file.
 
 ## Limits, honestly
 
 - **It is a safety check, not a prescription.** It never tells anyone to stop a medicine; it says what to ask the doctor or chemist.
 - The brand table covers common brands, not all of India's tens of thousands. Unknown names are shown as "not recognised", never guessed.
 - Rules were written by hand from the cited NHS and FDA pages and have not yet been reviewed by an Indian pharmacist. That review is step one of the launch plan.
+- The which-tablet helper only knows how a tablet looks if the family said so; it is a prompt to read the strip, not a pill identifier. A photo-based check of the strip and the prescription is on the roadmap; it needs an AI vision key, and this build runs with none.
+- Reminders come from the phone calendar; the app itself cannot ring when closed.
 - When "how often" isn't said, the paracetamol total counts one dose a day for that medicine and says so, so the total is a floor.
 
 MIT licence. Team OnionCore.

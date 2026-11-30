@@ -24,8 +24,13 @@
     <button type="button" role="radio" data-lang="en">English</button>
   </div>
 </header>
+<nav class="tabs" aria-label="Screens">
+  <a href="#check" data-view="check" data-t="tab_check"></a>
+  <a href="#today" data-view="today" data-t="tab_today"></a>
+  <a href="#help" data-view="help" class="tab-help" data-t="tab_help"></a>
+</nav>
 
-<main>
+<main id="vCheck">
   <section class="ask">
     <h1 data-t="lead"></h1>
     <p class="sub" data-t="sub"></p>
@@ -39,6 +44,7 @@
           <button type="submit" class="btn" data-t="check"></button>
         </div>
       </div>
+      <a class="dangerlink" id="dangerCheck" href="#help" hidden data-t="danger_msg"></a>
       <p class="examples"><span data-t="tryit"></span>
         <button type="button" class="chip" data-ex="0" data-t="ex1"></button>
         <button type="button" class="chip" data-ex="1" data-t="ex2"></button>
@@ -78,9 +84,74 @@
     <div class="out">
       <a class="btn" id="share" target="_blank" rel="noopener" data-t="share"></a>
       <button type="button" class="btn ghost" id="print" data-t="print"></button>
+      <button type="button" class="btn ghost" id="saveToday" data-t="save_today"></button>
     </div>
   </section>
 </main>
+
+<main id="vToday" hidden>
+  <section class="today">
+    <h1 id="tHead"></h1>
+    <p class="now" id="tNow"></p>
+    <p class="empty" id="tEmpty" data-t="empty_today" hidden></p>
+    <ol class="doses" id="doses"></ol>
+
+    <form id="askForm" class="askbox">
+      <h2 data-t="ask_h"></h2>
+      <textarea id="askSay" rows="2" spellcheck="false" data-tp="ask_ph"></textarea>
+      <div class="row">
+        <p class="wispr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-t="wispr"></span></p>
+        <button type="submit" class="btn big" data-t="ask_btn"></button>
+      </div>
+      <div id="answer" class="answer" aria-live="polite" hidden></div>
+    </form>
+    <p class="tip" data-t="looks_tip"></p>
+
+    <div class="log">
+      <h3 data-t="log_h"></h3>
+      <ol id="logList"></ol>
+      <div class="out">
+        <a class="btn" id="logShare" target="_blank" rel="noopener" data-t="log_share"></a>
+        <button type="button" class="btn ghost" id="cal" data-t="cal_btn"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="vHelp" hidden>
+  <section class="help">
+    <p class="danger" id="dangerMsg" data-t="danger_msg" hidden></p>
+    <h1 data-t="help_h"></h1>
+    <p class="sub" data-t="help_sub"></p>
+    <div class="calls">
+      <a class="call c1" id="callG"></a>
+      <a class="call" id="callD" data-t="call_doctor"></a>
+      <button type="button" class="call" id="sendLoc" data-t="send_loc"></button>
+      <a class="call c2" href="tel:112" data-t="call_112"></a>
+      <a class="call c2" href="tel:108" data-t="call_108"></a>
+    </div>
+    <p class="note" id="locNote" hidden></p>
+    <form id="contacts" class="contacts">
+      <h3 data-t="contacts_h"></h3>
+      <label><span data-t="g_name"></span><input id="gName" autocomplete="off"></label>
+      <label><span data-t="g_phone"></span><input id="gPhone" type="tel" inputmode="tel" autocomplete="off"></label>
+      <label><span data-t="d_phone"></span><input id="dPhone" type="tel" inputmode="tel" autocomplete="off"></label>
+      <button type="submit" class="btn" data-t="save"></button> <span id="cSaved" class="note" hidden data-t="saved_c"></span>
+    </form>
+  </section>
+</main>
+
+<dialog id="verify" class="verify">
+  <form method="dialog">
+    <h2 id="vfHead"></h2>
+    <ol id="vfList"></ol>
+    <p class="stopmsg" id="vfStop" hidden></p>
+    <div class="row">
+      <button value="cancel" class="btn ghost big" data-t="cancel"></button>
+      <button type="button" id="vfOk" class="btn big" data-t="confirm" disabled></button>
+    </div>
+  </form>
+</dialog>
 
 <footer class="foot">
   <p data-t="footer"></p>
@@ -90,6 +161,8 @@
 <script src="data.js"></script>
 <script src="dose.js"></script>
 <script src="i18n.js"></script>
+<script src="i18n-today.js"></script>
+<script src="today.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
