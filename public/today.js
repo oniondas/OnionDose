@@ -153,5 +153,38 @@
     return out;
   }
 
-  return { spokenAnswer, SLOT_TIME, SLOTS, slotAt, danger, planFrom, whichPill, verify, canLog, logDose, takenToday, ics, dayKey };
+  /* Hands-free voice commands. Only a short utterance can be a command, so a dictated medicine list is never mistaken for one. */
+  const COMMANDS = [
+    ['lang_en', ['english', 'english mein', 'angrezi', 'इंग्लिश', 'अंग्रेज़ी', 'অংরেজি', 'ইংরেজি', 'ইংলিশ']],
+    ['lang_hi', ['hindi', 'hindi mein', 'हिंदी', 'हिन्दी', 'হিন্দি']],
+    ['lang_bn', ['bangla', 'bengali', 'bangla mein', 'बांग्ला', 'बंगाली', 'বাংলা']],
+    ['check', ['check', 'check karo', 'check it', 'jaanch', 'jaanch karo', 'जाँच', 'जांच', 'जाँच करो', 'চেক', 'চেক করো', 'পরীক্ষা']],
+    ['save', ['use for today', 'use this list', 'save', 'save it', 'save karo', 'roz ke liye', 'सेव', 'सेव करो', 'रोज़ के लिए', 'সেভ', 'সেভ করো']],
+    ['today', ['today', 'aaj', 'aaj ki dawai', 'aaj ki dawaiyan', 'my doses', 'आज', 'आज की दवा', 'आज की दवाएँ', 'আজ', 'আজকের ওষুধ']],
+    ['help_view', ['help screen', 'open help', 'emergency screen', 'मदद स्क्रीन']],
+    ['next', ['next', 'next dose', 'agla', 'agli', 'agli goli', 'abhi ki goli', 'take now', 'अगला', 'अगली', 'अगली गोली', 'পরের', 'পরেরটা']],
+    ['repeat', ['repeat', 'again', 'say again', 'phir se', 'phir se bolo', 'dobara', 'dobara bolo', 'फिर से', 'दोबारा', 'আবার', 'আবার বলো']],
+    ['read', ['read', 'read it', 'read aloud', 'padh ke sunao', 'sunao', 'पढ़ो', 'पढ़ कर सुनाओ', 'सुनाओ', 'পড়ো', 'পড়ে শোনাও', 'শোনাও']],
+    ['share', ['share', 'whatsapp', 'send to family', 'bhejo', 'भेजो', 'शेयर', 'পাঠাও', 'শেয়ার']],
+    ['clear', ['clear', 'start over', 'new list', 'saaf karo', 'naya', 'साफ़ करो', 'नई लिस्ट', 'মুছে দাও', 'নতুন']],
+    ['cancel', ['cancel', 'stop', 'ruko', 'band karo', 'not now', 'abhi nahi', 'रुको', 'बंद करो', 'अभी नहीं', 'থামো', 'বন্ধ করো', 'এখন না']],
+    ['call_family', ['call family', 'call home', 'ghar pe phone karo', 'beta ko phone', 'beti ko phone', 'घर फोन करो', 'বাড়িতে ফোন করো']],
+    ['call_doctor', ['call doctor', 'doctor ko phone', 'doctor ko phone karo', 'डॉक्टर को फोन', 'ডাক্তারকে ফোন']],
+    ['call_112', ['call 112', '112', 'emergency call', 'police', 'इमरजेंसी']],
+    ['call_108', ['call 108', '108', 'ambulance', 'एम्बुलेंस', 'অ্যাম্বুলেন্স']],
+    ['location', ['send location', 'location bhejo', 'meri location', 'लोकेशन भेजो', 'লোকেশন পাঠাও']]
+  ];
+  function command(text) {
+    const n = norm(text).replace(/[.!?।,]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!n || n.split(' ').length > 5) return null;
+    const exact = COMMANDS.find(([, w]) => w.includes(n));
+    if (exact) return exact[0];
+    // A short phrase that contains a command word ("okay check karo", "please read it").
+    const hit = COMMANDS.find(([, w]) => has(n, w));
+    if (!hit) return null;
+    if (D.parse(text).items.length) return null;  // a brand name was said: it is a list or an answer, not a command
+    return hit[0];
+  }
+
+  return { command, spokenAnswer, SLOT_TIME, SLOTS, slotAt, danger, planFrom, whichPill, verify, canLog, logDose, takenToday, ics, dayKey };
 });

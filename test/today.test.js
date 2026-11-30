@@ -73,3 +73,15 @@ test('4-point check by voice: "haan" answers the person, the strip needs its nam
   assert.deepStrictEqual(T.spokenAnswer('Ecosprin 75', telma, { person: true }), { strip: false, read: 'Ecosprin 75' });
   assert.deepStrictEqual(T.spokenAnswer('নিশ্চয়ই', telma, {}), {});
 });
+
+test('hands-free commands: short phrases in three languages; a medicine list is never a command', () => {
+  assert.strictEqual(T.command('Check karo'), 'check');
+  assert.strictEqual(T.command('आज की दवा'), 'today');
+  assert.strictEqual(T.command('আবার বলো'), 'repeat');
+  assert.strictEqual(T.command('okay, use for today'), 'save');
+  assert.strictEqual(T.command('Hindi'), 'lang_hi');
+  assert.strictEqual(T.command('agli goli'), 'next');
+  assert.strictEqual(T.command('Papa subah Telma 40 aur raat ko Ecosprin 75 lete hain'), null);
+  assert.strictEqual(T.command('aaj Dolo 650'), null);
+  assert.strictEqual(T.command('haan'), null);
+});

@@ -19,11 +19,13 @@
     <span>Onion<b>Dose</b></span>
   </a>
   <div class="langs" role="radiogroup" aria-label="Language">
+    <button type="button" role="radio" data-lang="en">English</button>
     <button type="button" role="radio" data-lang="hi">हिंदी</button>
     <button type="button" role="radio" data-lang="bn">বাংলা</button>
-    <button type="button" role="radio" data-lang="en">English</button>
   </div>
+  <button type="button" id="hf" class="hf" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span id="hfTxt"></span></button>
 </header>
+<p id="hfBar" class="hfbar" aria-live="polite" hidden></p>
 <nav class="tabs" aria-label="Screens">
   <a href="#check" data-view="check" data-t="tab_check"></a>
   <a href="#today" data-view="today" data-t="tab_today"></a>
@@ -169,6 +171,7 @@
 <script src="dose.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n-today.js"></script>
+<script src="i18n-handsfree.js"></script>
 <script src="today.js"></script>
 <script src="app.js"></script>
 </body>

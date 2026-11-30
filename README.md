@@ -6,7 +6,7 @@ Voice-first medicine safety for Indian homes. Speak the shelf in Hinglish, Hindi
 
 ![OnionDose finds three paracetamols in Papa's list](docs/img/check.jpg)
 
-`docker compose up` → http://localhost:3000 · 20 tests · 42-list benchmark · 83 brands · 73 salts · 20 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
+`docker compose up` → http://localhost:3000 · 21 tests · 42-list benchmark · 83 brands · 73 salts · 20 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
 
 ## The problem
 
@@ -48,7 +48,7 @@ flowchart LR
 | Brand → salt table, salt classes, clash rules with sources, timing advice | `public/data.js` |
 | Engine: normalise → find medicines → frequency and time slots → rules → schedule | `public/dose.js` |
 | Today: which tablet now, 4-point check, spoken answers, log, danger words, calendar file | `public/today.js` |
-| UI in Hindi, Bengali, English; read aloud; WhatsApp; print; Help | `public/app.js`, `public/i18n*.js`, `public/app.css` |
+| UI in English, Hindi, Bengali; hands-free loop; read aloud; WhatsApp; print; Help | `public/app.js`, `public/i18n*.js`, `public/app.css` |
 | Zero-dependency static server | `server.js` |
 
 Deterministic: same words in, same answer out. No model, no network calls, no keys. Nothing you say leaves the browser. Cost per check: ₹0.
@@ -66,6 +66,30 @@ Tap **Use this list for daily doses** and the check becomes a large-text, one-bi
 Nothing here needs an account, a server or a key: the plan, log and contacts live in the phone's own storage.
 
 ![Today, which tablet, 4-point check, Help (Hindi)](docs/img/today.png)
+
+### Hands-free, end to end
+
+English is the default; हिंदी and বাংলা are one word away ("Hindi", "Bangla"). With **Hands-free on** (the default), nothing needs a tap:
+
+- **With Wispr Flow:** dictate into any box and pause. OnionDose acts on its own: checks the list, answers "which tablet?", or takes the answer in the 4-point check.
+- **Without Flow:** where the phone browser can listen, OnionDose speaks each prompt and then listens for the answer, in a loop. The first tap anywhere only grants the microphone; after that it is voice only.
+- **Commands** (short phrases in all three languages): *check*, *use for today*, *today*, *next* (start the 4-point check for the tablet due now), *haan / nahi*, *read*, *repeat*, *share*, *clear*, *cancel*, *call family*, *call doctor*, *112*, *108* (both ask "yes or no?" first), *send location*, *English / Hindi / Bangla*. A dictated medicine list is never mistaken for a command: only short phrases with no brand name count.
+- When every check passes by voice, the dose is logged and the time is said aloud. Danger words jump to Help from anywhere, even mid-check.
+
+```mermaid
+flowchart LR
+  S["Speak (Wispr Flow or the phone's ear)"] --> R{"What was said?"}
+  R -- "danger word" --> H["Help: call family, 112, 108, location"]
+  R -- "check is open" --> V["4-point check answer<br/>haan / strip name / yes-late"]
+  R -- "short command" --> C["check · today · next · read · repeat · language"]
+  R -- "anything else" --> X["List → Check, or question → which tablet"]
+  V --> L["All 4 pass → logged, time said aloud"]
+  H --> P["Prompt spoken aloud"]
+  C --> P
+  X --> P
+  L --> P
+  P --> S
+```
 
 ### The 4-point check
 
@@ -159,10 +183,10 @@ Try it: pick a language, tap an example or dictate with Wispr Flow, press **Chec
 ## Tests
 
 ```bash
-npm test   # 20 tests, node:test, no dependencies
+npm test   # 21 tests, node:test, no dependencies
 ```
 
-Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages. The Today tests cover reading looks and food words, "which tablet" narrowing (and refusing to guess), the 4-point check refusing a second dose or a held tablet, spoken answers ("haan" is not enough for the strip), danger words in three scripts, and the calendar file.
+Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages. The Today tests cover reading looks and food words, "which tablet" narrowing (and refusing to guess), the 4-point check refusing a second dose or a held tablet, spoken answers ("haan" is not enough for the strip), hands-free commands (a list is never a command), danger words in three scripts, and the calendar file.
 
 ## Limits, honestly
 

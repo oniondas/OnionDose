@@ -6,7 +6,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const VOICE = { hi: 'hi-IN', bn: 'bn-IN', en: 'en-IN' };
 
-  let lang = (() => { try { const l = localStorage.getItem('dose-lang'); if (T[l]) return l; } catch {} return 'hi'; })();
+  let lang = (() => { try { const l = localStorage.getItem('dose-lang'); if (T[l]) return l; } catch {} return 'en'; })();
   let last = null;
   const t = (k, ...a) => { const v = (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : T.en[k]; return typeof v === 'function' ? v(...a) : v; };
 
@@ -19,6 +19,7 @@
     if (last) run(false);
     if (typeof view !== 'undefined' && view === 'today') renderToday();
     if (typeof view !== 'undefined' && view === 'help') renderHelp();
+    try { hfDraw(); } catch (e) {}
   }
   document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang; try { localStorage.setItem('dose-lang', lang); } catch {}
@@ -121,7 +122,7 @@
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p.replace(/\bmg\b/g, lang === 'en' ? 'milligrams' : 'mg'));
       u.lang = VOICE[lang]; const v = voiceFor(lang); if (v) u.voice = v; u.rate = 0.95;
-      if (i === parts.length - 1) u.onend = u.onerror = stopSpeaking;
+      if (i === parts.length - 1) u.onend = u.onerror = () => { stopSpeaking(); if (window.__hfAfter) window.__hfAfter(); };
       speechSynthesis.speak(u);
     });
   }
@@ -139,9 +140,12 @@
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(String(text).replace(/\bmg\b/g, lang === 'en' ? 'milligrams' : 'mg'));
       u.lang = VOICE[lang]; const v = voiceFor(lang); if (v) u.voice = v; u.rate = 0.92;
+      lastSaid = String(text); if (window.__hfShow) window.__hfShow(lastSaid);
+      u.onend = u.onerror = () => { if (window.__hfAfter) window.__hfAfter(); };
       speechSynthesis.speak(u);
     } catch (e) {}
   }
+  let lastSaid = '';
   // Wispr Flow is the main way in. When it is not installed, the phone browser's own voice typing fills the same box.
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let rec = null, recBtn = null;
@@ -150,6 +154,7 @@
     btn.hidden = false;
     btn.addEventListener('click', () => {
       if (rec) { rec.stop(); return; }
+      if (window.__hfPause) window.__hfPause();
       const box = document.getElementById(btn.dataset.for);
       rec = new SR(); recBtn = btn;
       rec.lang = VOICE[lang]; rec.interimResults = true; rec.continuous = false;
@@ -343,7 +348,181 @@
       { enableHighAccuracy: true, timeout: 8000 });
   });
 
+  /* ---------- hands-free ----------
+     Two ways in, no taps after the first:
+     1. Wispr Flow types into any box; when the text stops changing, OnionDose acts on it (check, ask, answer).
+     2. Where the browser can listen, OnionDose listens after every spoken prompt and acts on what it hears.
+     Either way the same router runs: danger words first, then the 4-point check, then commands, then the screen's own question. */
+  let hf = store.get('dose-hf', true), hfRec = null, hfBlocked = false, hfPending = null, hfLate = false, hfTimer = null;
+  const HF_IDLE = 1600;
+  function hfBar(text) { const b = $('#hfBar'); b.hidden = !hf || !text; b.textContent = text || ''; }
+  function hfDraw() {
+    $('#hf').setAttribute('aria-pressed', String(hf));
+    $('#hfTxt').textContent = hf ? t('hf_on') : t('hf_off');
+    $('#hf').classList.toggle('live', !!hfRec);
+    if (!hf) hfBar('');
+  }
+  function hfSay(text) { hfBar(text); sayAloud(text); if (!('speechSynthesis' in window)) hfListen(); }
+  function hfListen() {
+    if (!hf || !SR || hfRec || rec || hfBlocked) { hfDraw(); return; }
+    // Someone is typing or dictating with Wispr Flow into a box: let Flow be the ear, so nothing is heard twice.
+    const ae = document.activeElement; if (ae && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) { hfDraw(); return; }
+    if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) return;
+    const r = new SR(); hfRec = r;
+    r.lang = VOICE[lang]; r.interimResults = false; r.continuous = false; r.maxAlternatives = 1;
+    let got = '';
+    r.onresult = e => { got = Array.from(e.results).map(x => x[0].transcript).join(' ').trim(); };
+    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { hfBlocked = true; hfBar(t('hf_tap')); } };
+    r.onend = () => {
+      hfRec = null; hfDraw();
+      if (got) hfHandle(got);
+      else setTimeout(hfListen, 250);
+    };
+    try { r.start(); hfDraw(); if (!$('#hfBar').textContent) hfBar(t('hf_listening')); } catch (e) { hfRec = null; hfBlocked = true; hfBar(t('hf_tap')); }
+  }
+  function hfStop() { if (hfRec) { try { hfRec.abort(); } catch (e) {} hfRec = null; } hfDraw(); }
+  window.__hfAfter = () => setTimeout(hfListen, 200);
+  document.addEventListener('focusout', () => setTimeout(hfListen, 300));
+  document.addEventListener('focusin', e => { if (/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) hfStop(); });
+  let hfTakeBtn = null;
+  window.__hfPause = hfStop;
+  window.__hfShow = x => { if (hf) hfBar(x); };
+  // The first tap anywhere unlocks the microphone and speech; after that the loop runs on its own.
+  document.addEventListener('pointerdown', () => { if (hfBlocked) { hfBlocked = false; setTimeout(hfListen, 50); } }, true);
+  $('#hf').addEventListener('click', () => {
+    hf = !hf; store.set('dose-hf', hf);
+    if (hf) { hfBlocked = false; hfSay(SR ? t('hf_listening') : t('hf_flow')); } else { hfStop(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+    hfDraw();
+  });
+
+  const yesNo = text => { const a = TD.spokenAnswer(text, { name: '\u0000' }, {}); return a.person; };
+  const dlgOpen = () => $('#verify').open || $('#verify').hasAttribute('open');
+  function closeVerify() { const d = $('#verify'); if (d.close) d.close(); else d.removeAttribute('open'); hfLate = false; }
+
+  function hfHandle(text, from) {
+    text = String(text || '').trim(); if (!text) return hfListen();
+    hfBar(t('hf_heard', text));
+    // 1. Danger words always win.
+    if (TD.danger(text).length) {
+      if (dlgOpen()) closeVerify();
+      location.hash = 'help'; show('help'); $('#dangerMsg').hidden = false;
+      return hfSay(t('danger_msg') + ' ' + t('hf_help_prompt'));
+    }
+    // 2. A question we asked and are waiting on ("Call 112 now?").
+    if (hfPending) {
+      const p = hfPending; hfPending = null; const yes = yesNo(text);
+      if (yes === true) { location.href = p; return; }
+      return hfSay(t('hf_ok'));
+    }
+    const cmd = TD.command(text);
+    // A single tablet was just named in answer to "which one?": "haan" or "next" starts its 4-point check.
+    if (hfTakeBtn && !dlgOpen()) {
+      const b = hfTakeBtn; hfTakeBtn = null;
+      if ((cmd === 'next' || yesNo(text) === true) && document.body.contains(b)) { b.click(); return; }
+    }
+    // 3. Inside the 4-point check.
+    if (dlgOpen()) {
+      if (cmd === 'cancel') { closeVerify(); return hfSay(t('no_answer')); }
+      if (cmd === 'repeat') return hfSay(lastSaid);
+      if (hfLate) {
+        const yes = yesNo(text); hfLate = false;
+        if (yes === true) { vLate = true; drawVerify(); }
+        else { closeVerify(); return hfSay(t('no_answer')); }
+      } else {
+        if (from !== 'vfSay') $('#vfSay').value = text;
+        $('#vfAnswer').click();
+      }
+      const checks = TD.verify(vDose, plan, log, new Date()), res = TD.canLog(checks, vAns, vLate);
+      if (res.ok) { $('#vfOk').click(); return; }
+      if (res.why === 'time' && vAns.person === true && vAns.strip === true) { hfLate = true; return hfSay(t('hf_late_q')); }
+      if (res.why === 'twice' || res.why === 'hold' || vAns.person === false || vAns.strip === false) setTimeout(closeVerify, 2500);
+      if (!('speechSynthesis' in window) || !speechSynthesis.speaking) hfListen();
+      return;
+    }
+    // 4. Commands.
+    if (cmd) return hfDo(cmd);
+    // 5. Otherwise it is what this screen asks for.
+    if (view === 'help') return hfSay(t('hf_help_prompt'));
+    if (view === 'today') {
+      if (from !== 'askSay') $('#askSay').value = text;
+      $('#askForm').requestSubmit();
+      hfTakeBtn = $('#ansTake');  // one clear match: "haan" starts its 4-point check
+      if (!('speechSynthesis' in window)) hfListen();
+      return;
+    }
+    if (from !== 'say') {
+      const box = $('#say'), more = /^(aur|and|also|plus|और|আর)\b/i.test(text);
+      box.value = more && box.value.trim() ? box.value.trim() + ', ' + text : text;
+      $('#dangerCheck').hidden = !TD.danger(box.value).length;
+    }
+    hfCheck();
+  }
+  function hfCheck() {
+    if (!$('#say').value.trim()) return hfSay(t('hf_say_list'));
+    run();
+    const top = last.findings[0];
+    hfSay(verdictText(last) + (top ? ' ' + top.text + ' ' + top.action : '') + ' ' + t('hf_after_check'));
+  }
+  function hfToday() {
+    if (!plan || !plan.doses.length) return hfSay(t('hf_no_list'));
+    const now = new Date(), s = TD.slotAt(now);
+    const open = plan.doses.filter(d => d.slot === s && !d.hold && !TD.takenToday(log, d.name, d.slot, now));
+    hfSay(open.length ? t('hf_today', slotName(s), open.map(d => d.name).join(', ')) : t('hf_today_none', slotName(s)));
+  }
+  function hfDo(cmd) {
+    if (cmd.startsWith('lang_')) {
+      lang = cmd.slice(5); try { localStorage.setItem('dose-lang', lang); } catch {}
+      applyLang(); return hfSay(t('hf_lang'));
+    }
+    if (cmd === 'check') { location.hash = 'check'; show('check'); return hfCheck(); }
+    if (cmd === 'save') {
+      if (!last) return hfSay(t('hf_no_list'));
+      plan = TD.planFrom(last); plan.text = $('#say').value.trim(); store.set('dose-plan', plan);
+      return hfSay(t('hf_saved'));
+    }
+    if (cmd === 'today') { location.hash = 'today'; show('today'); return hfToday(); }
+    if (cmd === 'help_view') { location.hash = 'help'; show('help'); return hfSay(t('hf_help_prompt')); }
+    if (cmd === 'next') {
+      if (!plan || !plan.doses.length) return hfSay(t('hf_no_list'));
+      const now = new Date(), s = TD.slotAt(now);
+      const d = plan.doses.find(x => x.slot === s && !x.hold && !TD.takenToday(log, x.name, x.slot, now));
+      if (!d) return hfSay(t('hf_today_none', slotName(s)));
+      if (view !== 'today') { location.hash = 'today'; show('today'); }
+      return openVerify(d);  // the check asks its first question aloud, and listening follows
+    }
+    if (cmd === 'repeat') return hfSay(lastSaid || t('hf_listening'));
+    if (cmd === 'read') { if (!last) return hfSay(t('hf_no_list')); speaking = false; return speak(); }
+    if (cmd === 'share') { const a = view === 'today' ? $('#logShare') : $('#share'); if (a && a.href) { location.href = a.href; return; } return hfSay(t('hf_no_list')); }
+    if (cmd === 'clear') { $('#clear').click(); $('#say').blur(); location.hash = 'check'; show('check'); return hfSay(t('hf_say_list')); }
+    if (cmd === 'cancel') { if ('speechSynthesis' in window) speechSynthesis.cancel(); return hfSay(t('hf_ok')); }
+    if (cmd === 'call_family' || cmd === 'call_doctor') {
+      const num = cmd === 'call_family' ? contacts.gPhone : contacts.dPhone;
+      if (!num) { location.hash = 'help'; show('help'); return hfSay(t('hf_no_number')); }
+      location.href = telOf(num); return;
+    }
+    if (cmd === 'call_112' || cmd === 'call_108') { const n = cmd.slice(5); hfPending = 'tel:' + n; return hfSay(t('hf_confirm_call', n)); }
+    if (cmd === 'location') { location.hash = 'help'; show('help'); $('#sendLoc').click(); return; }
+    hfListen();
+  }
+
+  // Wispr Flow route: Flow types into a box; when the text has been still for a moment, act on it.
+  [['say', 'say'], ['askSay', 'askSay'], ['vfSay', 'vfSay']].forEach(([id, from]) => {
+    const box = document.getElementById(id); let lastVal = '';
+    box.addEventListener('input', () => {
+      if (!hf || rec) return;
+      clearTimeout(hfTimer);
+      hfTimer = setTimeout(() => {
+        const v = box.value.trim(); if (!v || v === lastVal) return; lastVal = v;
+        const cmd = TD.command(v);
+        if (cmd && !dlgOpen() && !TD.danger(v).length) { box.value = ''; return hfDo(cmd); }
+        hfHandle(v, from);
+        if (from === 'vfSay') box.value = '';
+      }, HF_IDLE);
+    });
+  });
+
   applyLang();
   show(location.hash.slice(1));
-  window.OnionDoseApp = { run, show, setLang: l => { lang = l; applyLang(); }, savePlan: () => $('#saveToday').click(), today: () => ({ plan, log }), setLog: l => { log = l; store.set('dose-log', log); } };
+  hfDraw(); if (hf) { hfBar(SR ? t('hf_listening') : t('hf_flow')); setTimeout(hfListen, 700); }
+  window.OnionDoseApp = { hear: hfHandle, run, show, setLang: l => { lang = l; applyLang(); }, savePlan: () => $('#saveToday').click(), today: () => ({ plan, log }), setLog: l => { log = l; store.set('dose-log', log); } };
 })();
