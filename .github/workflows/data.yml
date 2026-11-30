@@ -1,5 +1,5 @@
 name: Refresh interaction data
-# Weekly: rebuild the DDInter index, run the tests and the benchmark. Commits only when the data changed and everything passes.
+# Weekly: rebuild the DDInter index, re-read the FDA labels, run the tests and the benchmark. Commits only when the data changed and everything passes.
 on:
   schedule:
     - cron: '30 2 * * 1'
@@ -18,11 +18,12 @@ jobs:
       - run: npm test
       - run: node bench/run.js --md
       - run: node tools/audit-ddinter.js
+      - run: node tools/build-fda.js
       - name: Fail if a dangerous clash is now missed
         run: node -e "const r=require('./bench/results.json'); if (!r.summary.stopMissed.startsWith('0/')) { console.error('missed stop-level clashes', r.summary.stopMissed); process.exit(1); }"
       - name: Commit if changed
         run: |
           git config user.name "oniondose-data-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/ddinter.js bench/RESULTS.md bench/results.json bench/DDINTER_AUDIT.md
+          git add public/ddinter.js bench/RESULTS.md bench/results.json bench/DDINTER_AUDIT.md bench/FDA_AUDIT.md bench/fda_labels.json
           git diff --cached --quiet || (git commit -m "Weekly DDInter refresh" && git push)

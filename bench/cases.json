@@ -51,5 +51,10 @@
   {"id": "hr07", "cat": "high-risk", "lang": "en", "text": "Ulti ke liye Ondem 4 aur Nexito 10 raat ko", "brands": ["Ondem 4", "Nexito 10"], "rules": ["qt_stack"], "allow": []},
   {"id": "hr08", "cat": "high-risk", "lang": "en", "text": "Nana ji Warf 5 aur Ecosprin 75 dono lete hain", "brands": ["Warf 5", "Ecosprin 75"], "rules": ["warfarin_antiplatelet"], "allow": []},
   {"id": "hr09", "cat": "high-risk", "lang": "en", "text": "Papa Lantus raat ko aur Glycomet 500 do baar", "brands": ["Lantus", "Glycomet 500"], "rules": ["high_risk_unchecked"], "allow": []},
-  {"id": "hr10", "cat": "high-risk", "lang": "bn", "text": "বাবা ওয়ারফারিন রোজ খান, আর ডাক্তার মেট্রোজিল 400 দিনে তিনবার দিয়েছেন", "brands": ["Warfarin", "Metrogyl 400"], "rules": ["warfarin_boost"], "allow": []}
+  {"id": "hr10", "cat": "high-risk", "lang": "bn", "text": "বাবা ওয়ারফারিন রোজ খান, আর ডাক্তার মেট্রোজিল 400 দিনে তিনবার দিয়েছেন", "brands": ["Warfarin", "Metrogyl 400"], "rules": ["warfarin_boost"], "allow": []},
+  {"id": "fd01", "cat": "hinglish", "lang": "en", "text": "Mummy Serta 50 subah aur Ecosprin 75 lunch ke baad", "brands": ["Serta 50", "Ecosprin 75"], "rules": ["ssri_bleed"], "allow": [], "note": "FDA sertraline label: aspirin raises bleeding risk"},
+  {"id": "fd02", "cat": "hinglish", "lang": "en", "text": "Bhai Montair LC raat ko, aur chheenk ke liye Cetzine bhi le leta hai", "brands": ["Montair LC", "Cetzine"], "rules": ["antihistamine_double"], "allow": [], "note": "levocetirizine is the active half of cetirizine"},
+  {"id": "fd03", "cat": "hinglish", "lang": "en", "text": "Dadi ko Alprax 0.25 raat ko, aur ab Claribid 500 do baar diya hai", "brands": ["Alprax 0.25", "Claribid 500"], "rules": ["cyp3a_raise"], "allow": [], "note": "FDA alprazolam label: clarithromycin raises levels"},
+  {"id": "fd04", "cat": "hinglish", "lang": "en", "text": "Chacha Amaryl 1 subah lete hain aur shaam ko daaru bhi", "brands": ["Amaryl 1"], "rules": ["alcohol_sugar"], "allow": [], "note": "FDA glimepiride label: alcohol"},
+  {"id": "fd05", "cat": "hinglish", "lang": "en", "text": "Papa Amlong 5 roz, aur fungal ke liye Forcan 150", "brands": ["Amlong 5", "Forcan 150"], "rules": ["cyp3a_raise"], "allow": [], "note": "FDA fluconazole label: amlodipine is CYP3A4"}
 ]

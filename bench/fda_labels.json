@@ -1,0 +1,3165 @@
+{
+ "source": "US FDA drug labels via openFDA (api.fda.gov), public domain",
+ "built": "2026-11-30",
+ "labels": {
+  "paracetamol": {
+   "generic": "acetaminophen",
+   "set_id": "00ec6518-b5e3-49d1-a342-139381c3bfd2",
+   "effective": "20231129"
+  },
+  "ibuprofen": {
+   "generic": "ibuprofen",
+   "set_id": "0170876a-d8cd-4a2d-8397-db2acdf72ffb",
+   "effective": "20260217"
+  },
+  "diclofenac": {
+   "generic": "diclofenac sodium",
+   "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+   "effective": "20260113"
+  },
+  "mefenamic": {
+   "generic": "mefenamic acid",
+   "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+   "effective": "20260420"
+  },
+  "naproxen": {
+   "generic": "naproxen",
+   "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+   "effective": "20260129"
+  },
+  "aspirin": {
+   "generic": "aspirin",
+   "set_id": "03774690-662b-1c30-e063-6294a90a3488",
+   "effective": "20261104"
+  },
+  "clopidogrel": {
+   "generic": "clopidogrel",
+   "set_id": "3aef6fd4-7160-4678-9362-ca76174bfd0e",
+   "effective": "20240929"
+  },
+  "warfarin": {
+   "generic": "warfarin sodium",
+   "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+   "effective": "20250617"
+  },
+  "telmisartan": {
+   "generic": "telmisartan",
+   "set_id": "509cd338-24db-41d1-a115-9dc999170717",
+   "effective": "20230918"
+  },
+  "losartan": {
+   "generic": "losartan potassium",
+   "set_id": "1dadbe02-289c-4312-9e65-40f3314dcc31",
+   "effective": "20250702"
+  },
+  "olmesartan": {
+   "generic": "olmesartan medoxomil",
+   "set_id": "1f430fc9-bd4c-4328-a4a2-501ec991029b",
+   "effective": "20250227"
+  },
+  "ramipril": {
+   "generic": "ramipril",
+   "set_id": "62f6aa5a-7587-4349-b61d-b2c235749979",
+   "effective": "20250710"
+  },
+  "enalapril": {
+   "generic": "enalapril maleate",
+   "set_id": "5596ba00-4a1c-4503-99db-3a9617ed17c0",
+   "effective": "20260410"
+  },
+  "amlodipine": {
+   "generic": "amlodipine besylate",
+   "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+   "effective": "20241128"
+  },
+  "hydrochlorothiazide": {
+   "generic": "hydrochlorothiazide",
+   "set_id": "076017ce-8aad-1336-e063-6394a90a76b5",
+   "effective": "20251226"
+  },
+  "chlorthalidone": {
+   "generic": "chlorthalidone",
+   "set_id": "36ef8d83-45f2-4873-b7cb-1be096d14d18",
+   "effective": "20261026"
+  },
+  "furosemide": {
+   "generic": "furosemide",
+   "set_id": "08a44bdd-028d-41af-9d4e-70971b0bcc4e",
+   "effective": "20260109"
+  },
+  "torsemide": {
+   "generic": "torsemide",
+   "set_id": "201e892d-d963-4c6a-b35b-c5780b01f659",
+   "effective": "20221215"
+  },
+  "spironolactone": {
+   "generic": "spironolactone",
+   "set_id": "122558a0-57bb-4195-9adf-d37b049cbfb5",
+   "effective": "20260826"
+  },
+  "isosorbide": {
+   "generic": "isosorbide mononitrate",
+   "set_id": "06839534-85b8-42aa-b0e3-079ed236be44",
+   "effective": "20260327"
+  },
+  "nitroglycerin": {
+   "generic": "nitroglycerin",
+   "set_id": "041f127e-5166-4484-bc1a-0a373d1187ae",
+   "effective": "20241015"
+  },
+  "sildenafil": {
+   "generic": "sildenafil",
+   "set_id": "1883785c-a1a4-48fe-b722-afacf2875ca8",
+   "effective": "20220803"
+  },
+  "tadalafil": {
+   "generic": "tadalafil",
+   "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+   "effective": "20250831"
+  },
+  "tramadol": {
+   "generic": "tramadol hydrochloride",
+   "set_id": "004de5a4-80f8-4040-a6ea-be5e99352a36",
+   "effective": "20251120"
+  },
+  "escitalopram": {
+   "generic": "escitalopram",
+   "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+   "effective": "20230101"
+  },
+  "sertraline": {
+   "generic": "sertraline hydrochloride",
+   "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37",
+   "effective": "20191101"
+  },
+  "fluoxetine": {
+   "generic": "fluoxetine",
+   "set_id": "10293946-5a06-4c21-9f78-941be360b09b",
+   "effective": "20240514"
+  },
+  "alprazolam": {
+   "generic": "alprazolam",
+   "set_id": "29477df1-68aa-44b3-bf9e-80ecff6ce879",
+   "effective": "20240517"
+  },
+  "clonazepam": {
+   "generic": "clonazepam",
+   "set_id": "017534e6-49ff-45f3-b88f-2f34cf0cf8fd",
+   "effective": "20260102"
+  },
+  "atorvastatin": {
+   "generic": "atorvastatin calcium",
+   "set_id": "01eadde8-37f3-4474-995f-22c1a65adf12",
+   "effective": "20230407"
+  },
+  "rosuvastatin": {
+   "generic": "rosuvastatin calcium",
+   "set_id": "0c919fc0-a3d7-4afb-968b-4ef0e447001c",
+   "effective": "20260921"
+  },
+  "clarithromycin": {
+   "generic": "clarithromycin",
+   "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+   "effective": "20240201"
+  },
+  "azithromycin": {
+   "generic": "azithromycin",
+   "set_id": "25bc2e78-9d0d-41c6-a55e-a267d4457967",
+   "effective": "20250401"
+  },
+  "amoxicillin": {
+   "generic": "amoxicillin",
+   "set_id": "0a100e76-513c-98d3-e063-6294a90adf47",
+   "effective": "20250409"
+  },
+  "ciprofloxacin": {
+   "generic": "ciprofloxacin",
+   "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+   "effective": "20220308"
+  },
+  "ofloxacin": {
+   "generic": "ofloxacin",
+   "set_id": "07ac850b-a983-fc21-e063-6394a90a21b2",
+   "effective": "20231023"
+  },
+  "cefixime": {
+   "generic": "cefixime",
+   "set_id": "d6718f02-8eea-4c2f-9aa2-65121d9a6e4c",
+   "effective": "20260728"
+  },
+  "metronidazole": {
+   "generic": "metronidazole",
+   "set_id": "06bd4afb-4a45-294c-e063-6394a90a7ab1",
+   "effective": "20260101"
+  },
+  "theophylline": {
+   "generic": "theophylline",
+   "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+   "effective": "20220401"
+  },
+  "levothyroxine": {
+   "generic": "levothyroxine sodium",
+   "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+   "effective": "20260324"
+  },
+  "omeprazole": {
+   "generic": "omeprazole",
+   "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+   "effective": "20241001"
+  },
+  "esomeprazole": {
+   "generic": "esomeprazole magnesium",
+   "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+   "effective": "20241111"
+  },
+  "pantoprazole": {
+   "generic": "pantoprazole sodium",
+   "set_id": "0696b10c-972b-9dcf-e063-6294a90a1034",
+   "effective": "20251007"
+  },
+  "rabeprazole": {
+   "generic": "rabeprazole sodium",
+   "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+   "effective": "20250721"
+  },
+  "metformin": {
+   "generic": "metformin hydrochloride",
+   "set_id": "056072d8-6228-4914-831d-ee7c0661b742",
+   "effective": "20261009"
+  },
+  "glimepiride": {
+   "generic": "glimepiride",
+   "set_id": "1f102e4c-1954-4f17-8c60-4dad79f25a25",
+   "effective": "20240901"
+  },
+  "sitagliptin": {
+   "generic": "sitagliptin",
+   "set_id": "6a970e80-b753-48fa-9fff-87e7a5044982",
+   "effective": "20250131"
+  },
+  "prednisolone": {
+   "generic": "prednisolone",
+   "set_id": "070f1937-50a5-457f-bef5-4e597014e26d",
+   "effective": "20240216"
+  },
+  "dexamethasone": {
+   "generic": "dexamethasone",
+   "set_id": "05c77a4c-c508-babd-e063-6294a90a450a",
+   "effective": "20240308"
+  },
+  "montelukast": {
+   "generic": "montelukast sodium",
+   "set_id": "04b3faff-1ea1-4d2a-aa31-9d6e742e1759",
+   "effective": "20260305"
+  },
+  "levocetirizine": {
+   "generic": "levocetirizine dihydrochloride",
+   "set_id": "2787aaa2-5209-f7d5-e063-6294a90a7103",
+   "effective": "20241122"
+  },
+  "cetirizine": {
+   "generic": "cetirizine hydrochloride",
+   "set_id": "05324e41-ee3f-0e4b-e063-6294a90a102c",
+   "effective": "20251016"
+  },
+  "fexofenadine": {
+   "generic": "fexofenadine hydrochloride",
+   "set_id": "036f8eaa-7eb9-46f4-b42e-3c8c7e49e450",
+   "effective": "20251023"
+  },
+  "dicyclomine": {
+   "generic": "dicyclomine hydrochloride",
+   "set_id": "1d9acff5-6e8c-58dd-e063-6394a90a38f2",
+   "effective": "20260101"
+  },
+  "ondansetron": {
+   "generic": "ondansetron",
+   "set_id": "1b9c2d9f-62a8-4d26-a041-a598bc59e300",
+   "effective": "20260626"
+  },
+  "fluconazole": {
+   "generic": "fluconazole",
+   "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+   "effective": "20250114"
+  },
+  "cotrimoxazole": {
+   "generic": "sulfamethoxazole and trimethoprim",
+   "set_id": "08500fcb-dbec-4ac2-91c3-189d27907ec0",
+   "effective": "20260717"
+  },
+  "erythromycin": {
+   "generic": "erythromycin",
+   "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+   "effective": "20240320"
+  },
+  "amiodarone": {
+   "generic": "amiodarone hydrochloride",
+   "set_id": "51772745-9ea9-42cd-97e6-7266f41ae3ca",
+   "effective": "20240411"
+  },
+  "digoxin": {
+   "generic": "digoxin",
+   "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+   "effective": "20250901"
+  },
+  "lithium": {
+   "generic": "lithium carbonate",
+   "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+   "effective": "20260603"
+  },
+  "methotrexate": {
+   "generic": "methotrexate",
+   "set_id": "0d63ba29-b692-41b4-87e8-351265c8273f",
+   "effective": "20261027"
+  },
+  "insulin": {
+   "generic": "insulin glargine",
+   "set_id": "0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae",
+   "effective": "20260616"
+  }
+ },
+ "noLabel": [
+  "aceclofenac",
+  "nimesulide",
+  "etoricoxib",
+  "clavulanate",
+  "etofylline",
+  "calcium",
+  "vitd3",
+  "iron",
+  "folic",
+  "antacid",
+  "domperidone",
+  "gliclazide",
+  "vildagliptin",
+  "pheniramine",
+  "caffeine",
+  "propyphenazone",
+  "serratiopeptidase",
+  "alcohol"
+ ],
+ "pairs": {
+  "paracetamol|warfarin": {
+   "labels": [
+    {
+     "of": "paracetamol",
+     "section": "OTC: do not use / ask a pharmacist",
+     "set_id": "00ec6518-b5e3-49d1-a342-139381c3bfd2",
+     "text": "Ask a doctor or pharmacist before use if your child is taking the blood thinning drug warfarin."
+    }
+   ]
+  },
+  "aspirin|ibuprofen": {
+   "labels": [
+    {
+     "of": "ibuprofen",
+     "section": "Contraindications",
+     "set_id": "0170876a-d8cd-4a2d-8397-db2acdf72ffb",
+     "text": "Ibuprofen tablets should not be given to patients who have experienced asthma, urticaria, or allergic-type reactions after taking aspirin or other NSAIDs."
+    },
+    {
+     "of": "ibuprofen",
+     "section": "Drug interactions",
+     "set_id": "0170876a-d8cd-4a2d-8397-db2acdf72ffb",
+     "text": "Aspirin Pharmacodynamic studies have demonstrated interference with the antiplatelet activity of aspirin when ibuprofen 400 mg, given three times daily, is administered with enteric-coated low-dose aspirin."
+    }
+   ]
+  },
+  "ibuprofen|warfarin": {
+   "labels": [
+    {
+     "of": "ibuprofen",
+     "section": "Drug interactions",
+     "set_id": "0170876a-d8cd-4a2d-8397-db2acdf72ffb",
+     "text": "Warfarin-type anticoagulants Several short-term controlled studies failed to show that Ibuprofen tablets significantly affected prothrombin times or a variety of other clotting factors when administered to individuals on coumarin-type anticoagulants."
+    },
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    }
+   ]
+  },
+  "furosemide|ibuprofen": {
+   "labels": [
+    {
+     "of": "ibuprofen",
+     "section": "Drug interactions",
+     "set_id": "0170876a-d8cd-4a2d-8397-db2acdf72ffb",
+     "text": "Diuretics Clinical studies, as well as post marketing observations, have shown that Ibuprofen tablets can reduce the natriuretic effect-of furosemide and thiazides in some patients."
+    }
+   ]
+  },
+  "ibuprofen|lithium": {
+   "labels": [
+    {
+     "of": "ibuprofen",
+     "section": "Drug interactions",
+     "set_id": "0170876a-d8cd-4a2d-8397-db2acdf72ffb",
+     "text": "Lithium Ibuprofen produced an elevation of plasma lithium levels and a reduction in renal lithium clearance in a study of eleven normal volunteers."
+    },
+    {
+     "of": "lithium",
+     "section": "Drug interactions",
+     "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+     "text": "Examples: indomethacin, ibuprofen, naproxen Renin-Angiotensin System Antagonists Clinical Impact: Concomitant use increase steady-state serum lithium concentrations."
+    }
+   ]
+  },
+  "ibuprofen|methotrexate": {
+   "labels": [
+    {
+     "of": "ibuprofen",
+     "section": "Drug interactions",
+     "set_id": "0170876a-d8cd-4a2d-8397-db2acdf72ffb",
+     "text": ") Methotrexate NSAIDs have been reported to competitively inhibit methotrexate accumulation in rabbit kidney slices."
+    }
+   ]
+  },
+  "aspirin|diclofenac": {
+   "labels": [
+    {
+     "of": "diclofenac",
+     "section": "Contraindications",
+     "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+     "text": "9 ) ] History of asthma, urticaria, or other allergic-type reactions after taking aspirin or other NSAIDs."
+    },
+    {
+     "of": "diclofenac",
+     "section": "Drug interactions",
+     "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+     "text": ", aspirin), selective serotonin reuptake inhibitors (SSRIs), and serotonin norepinephrine reuptake inhibitors (SNRIs) for signs of bleeding [see Warnings and precautions ( 5."
+    }
+   ]
+  },
+  "diclofenac|warfarin": {
+   "labels": [
+    {
+     "of": "diclofenac",
+     "section": "Drug interactions",
+     "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+     "text": "Table 3: Clinically Significant Drug Interactions with Diclofenac Drugs That Interfere with Hemostasis Clinical Impact: Diclofenac and anticoagulants such as warfarin have a synergistic effect on bleeding."
+    },
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    }
+   ]
+  },
+  "diclofenac|furosemide": {
+   "labels": [
+    {
+     "of": "diclofenac",
+     "section": "Drug interactions",
+     "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+     "text": ", furosemide) and thiazide diuretics in some patients."
+    }
+   ]
+  },
+  "diclofenac|digoxin": {
+   "labels": [
+    {
+     "of": "diclofenac",
+     "section": "Drug interactions",
+     "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+     "text": "Digoxin Clinical Impact: The concomitant use of diclofenac with digoxin has been reported to increase the serum concentration and prolong the half-life of digoxin."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "diclofenac|lithium": {
+   "labels": [
+    {
+     "of": "diclofenac",
+     "section": "Drug interactions",
+     "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+     "text": "Lithium Clinical Impact: NSAIDs have produced elevations in plasma lithium levels and reductions in renal lithium clearance."
+    }
+   ]
+  },
+  "diclofenac|methotrexate": {
+   "labels": [
+    {
+     "of": "diclofenac",
+     "section": "Drug interactions",
+     "set_id": "0416ce03-c345-9d9e-e063-6294a90ad940",
+     "text": "Methotrexate Clinical Impact: Concomitant use of NSAIDs and methotrexate may increase the risk for methotrexate toxicity (e."
+    }
+   ]
+  },
+  "aspirin|mefenamic": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Contraindications",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": "History of asthma, urticaria, or other allergic-type reactions after taking aspirin or other NSAIDs."
+    },
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": ", aspirin), selective serotonin reuptake inhibitors (SSRIs), and serotonin norepinephrine reuptake inhibitors (SNRIs) for signs of bleeding [see Warnings and Precautions ( 5."
+    }
+   ]
+  },
+  "diclofenac|mefenamic": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": ", diclofenac, indomethacin) should be avoided for a period of two days before, the day of, and two days following administration of pemetrexed."
+    }
+   ]
+  },
+  "mefenamic|warfarin": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": "Table1: Clinically Significant Drug Interactions with Mefenamic Acid Drugs That Interfere with Hemostasis Clinical Impact: Mefenamic acid and anticoagulants such as warfarin have a synergistic effect on bleeding."
+    },
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    }
+   ]
+  },
+  "furosemide|mefenamic": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": ", furosemide) and thiazide diuretics in some patients."
+    }
+   ]
+  },
+  "antacid|mefenamic": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": "Antacid Clinical Impact: Concomitant ingestion of antacids containing magnesium hydroxide has been shown to significantly increase the rate and extent of mefenamic acid absorption [See Clinical Pharmacology ( 12."
+    }
+   ]
+  },
+  "digoxin|mefenamic": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": "Digoxin Clinical Impact: The concomitant use of mefenamic acid with digoxin has been reported to increase the serum concentration and prolong the half-life of digoxin."
+    }
+   ]
+  },
+  "lithium|mefenamic": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": "Lithium Clinical Impact: NSAIDs have produced elevations in plasma lithium levels and reductions in renal lithium clearance."
+    }
+   ]
+  },
+  "mefenamic|methotrexate": {
+   "labels": [
+    {
+     "of": "mefenamic",
+     "section": "Drug interactions",
+     "set_id": "d15733a9-d5fd-4d5f-86ce-e7ed8c706c7f",
+     "text": "Methotrexate Clinical Impact: Concomitant use of NSAIDs and methotrexate may increase the risk for methotrexate toxicity (e."
+    }
+   ]
+  },
+  "aspirin|naproxen": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Contraindications",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": "9 ) ] • History of asthma, urticaria, or other allergic-type reactions after taking aspirin or other NSAIDs."
+    },
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": ", aspirin), selective serotonin reuptake inhibitors (SSRIs), and serotonin norepinephrine reuptake inhibitors (SNRIs) for signs of bleeding [ see Warnings and Precautions ( 5."
+    }
+   ]
+  },
+  "diclofenac|naproxen": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": ", diclofenac, indomethacin) should be avoided for a period of two days before, the day of, and two days following administration of pemetrexed."
+    }
+   ]
+  },
+  "naproxen|warfarin": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": "Table 1: Clinically Significant Drug Interactions with naproxen Drugs That Interfere with Hemostasis Clinical Impact: • Naproxen and anticoagulants such as warfarin have a synergistic effect on bleeding."
+    },
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    }
+   ]
+  },
+  "furosemide|naproxen": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": ", furosemide) and thiazide diuretics in some patients."
+    }
+   ]
+  },
+  "antacid|naproxen": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": "Antacids and Sucralfate Clinical Impact: Concomitant administration of some antacids (magnesium oxide or aluminum hydroxide) and sucralfate can delay the absorption of naproxen."
+    }
+   ]
+  },
+  "digoxin|naproxen": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": "Digoxin Clinical Impact: The concomitant use of naproxen with digoxin has been reported to increase the serum concentration and prolong the half-life of digoxin."
+    }
+   ]
+  },
+  "lithium|naproxen": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": "Lithium Clinical Impact: NSAIDs have produced elevations in plasma lithium levels and reductions in renal lithium clearance ."
+    },
+    {
+     "of": "lithium",
+     "section": "Drug interactions",
+     "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+     "text": "Examples: indomethacin, ibuprofen, naproxen Renin-Angiotensin System Antagonists Clinical Impact: Concomitant use increase steady-state serum lithium concentrations."
+    }
+   ]
+  },
+  "methotrexate|naproxen": {
+   "labels": [
+    {
+     "of": "naproxen",
+     "section": "Drug interactions",
+     "set_id": "000155a8-709c-44e5-a75f-cd890f3a7caf",
+     "text": "Methotrexate Clinical Impact: Concomitant use of NSAIDs and methotrexate may increase the risk for methotrexate toxicity (e."
+    }
+   ]
+  },
+  "clopidogrel|warfarin": {
+   "labels": [
+    {
+     "of": "clopidogrel",
+     "section": "Drug interactions",
+     "set_id": "3aef6fd4-7160-4678-9362-ca76174bfd0e",
+     "text": "3 ) • Nonsteroidal anti-inflammatory drugs (NSAIDs), warfarin, selective serotonin and serotonin norepinephrine reuptake inhibitors (SSRIs, SNRIs): Increases risk of bleeding."
+    },
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    }
+   ]
+  },
+  "clopidogrel|omeprazole": {
+   "labels": [
+    {
+     "of": "clopidogrel",
+     "section": "Drug interactions",
+     "set_id": "3aef6fd4-7160-4678-9362-ca76174bfd0e",
+     "text": "Omeprazole or Esomeprazole Avoid concomitant use of clopidogrel with omeprazole or esomeprazole."
+    },
+    {
+     "of": "omeprazole",
+     "section": "Drug interactions",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": "2 ) • Clopidogrel: Omeprazole decreases exposure to the active metabolite of clopidogrel."
+    }
+   ]
+  },
+  "clopidogrel|esomeprazole": {
+   "labels": [
+    {
+     "of": "clopidogrel",
+     "section": "Drug interactions",
+     "set_id": "3aef6fd4-7160-4678-9362-ca76174bfd0e",
+     "text": "Omeprazole or Esomeprazole Avoid concomitant use of clopidogrel with omeprazole or esomeprazole."
+    },
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": ", clopidogrel, citalopram, cilostazol) Clopidogrel Clinical Impact: Concomitant use of esomeprazole 40 mg resulted in reduced plasma concentrations of the active metabolite of clopidogrel and a reduction in platelet inhibition [see Clinical Pharmacology (12."
+    }
+   ]
+  },
+  "clopidogrel|pantoprazole": {
+   "labels": [
+    {
+     "of": "clopidogrel",
+     "section": "Drug interactions",
+     "set_id": "3aef6fd4-7160-4678-9362-ca76174bfd0e",
+     "text": "Dexlansoprazole, lansoprazole, and pantoprazole had less effect on the antiplatelet activity of clopidogrel than did omeprazole or esomeprazole [ see Warnings and Precautions ( 5."
+    },
+    {
+     "of": "pantoprazole",
+     "section": "Drug interactions",
+     "set_id": "0696b10c-972b-9dcf-e063-6294a90a1034",
+     "text": "Clopidogrel Clinical Impact: Concomitant administration of pantoprazole and clopidogrel in healthy subjects had no clinically important effect on exposure to the active metabolite of clopidogrel or clopidogrel-induced platelet inhibition [see Clinical Pharmac"
+    }
+   ]
+  },
+  "aspirin|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    }
+   ]
+  },
+  "amlodipine|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": "Drug interactions In vitro data indicate that amlodipine has no effect on the human plasma protein binding of digoxin, phenytoin, warfarin, and indomethacin."
+    }
+   ]
+  },
+  "escitalopram|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    },
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": "Use caution when concomitant use with drugs that affect Hemostasis (NSAIDs, Aspirin, Warfarin) ( 7."
+    }
+   ]
+  },
+  "sertraline|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 3: Drugs that Can Increase the Risk of Bleeding Drug Class Specific Drugs Anticoagulants argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin Antiplatelet Agents aspirin, cilostazol, clopidogrel, dipyridamole, prasugrel, ticlopidine Non-st"
+    },
+    {
+     "of": "sertraline",
+     "section": "Drug interactions",
+     "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37",
+     "text": ", warfarin, digitoxin) may cause a shift in plasma concentrations potentially resulting in an adverse effect."
+    }
+   ]
+  },
+  "fluoxetine|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "fluoxetine",
+     "section": "Drug interactions",
+     "set_id": "10293946-5a06-4c21-9f78-941be360b09b",
+     "text": ", NSAIDS, Aspirin, Warfarin) Serotonin release by platelets plays an important role in hemostasis."
+    }
+   ]
+  },
+  "alprazolam|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    }
+   ]
+  },
+  "atorvastatin|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    }
+   ]
+  },
+  "clarithromycin|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Oral Anticoagulants: Warfarin Use With Caution Oral anticoagulants: Spontaneous reports in the postmarketing period suggest that concomitant administration of clarithromycin and oral anticoagulants may potentiate the effects of the oral anticoagulants."
+    }
+   ]
+  },
+  "ciprofloxacin|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "ciprofloxacin",
+     "section": "Drug interactions",
+     "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+     "text": "Monitor prothrombin time and INR frequently during and shortly after co-administration of ciprofloxacin tablets with an oral anti-coagulant (for example, warfarin)."
+    }
+   ]
+  },
+  "metronidazole|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "metronidazole",
+     "section": "Drug interactions",
+     "set_id": "06bd4afb-4a45-294c-e063-6394a90a7ab1",
+     "text": "Warfarin and other Oral Anticoagulants Metronidazole has been reported to potentiate the anticoagulant effect of warfarin and other oral coumarin anticoagulants, resulting in a prolongation of prothrombin time."
+    }
+   ]
+  },
+  "omeprazole|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "omeprazole",
+     "section": "Drug interactions",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": ", diazepam, warfarin, phenytoin, cyclosporine, disulfiram, benzodiazepines): omeprazole can prolong their elimination."
+    }
+   ]
+  },
+  "montelukast|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "montelukast",
+     "section": "Drug interactions",
+     "set_id": "04b3faff-1ea1-4d2a-aa31-9d6e742e1759",
+     "text": "7 DRUG INTERACTIONS No dose adjustment is needed when montelukast sodium is co-administered with theophylline, prednisone, prednisolone, oral contraceptives, terfenadine, digoxin, warfarin, gemfibrozil, itraconazole, thyroid hormones, sedative hypnotics, non-s"
+    }
+   ]
+  },
+  "caffeine|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    }
+   ]
+  },
+  "fluconazole|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": ") Warfarin: There was a significant increase in prothrombin time response (area under the prothrombin time-time curve) following a single dose of warfarin (15 mg) administered to 13 normal male volunteers following oral fluconazole 200 mg administered daily fo"
+    }
+   ]
+  },
+  "erythromycin|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    }
+   ]
+  },
+  "amiodarone|warfarin": {
+   "labels": [
+    {
+     "of": "warfarin",
+     "section": "Drug interactions",
+     "set_id": "0cbce382-9c88-4f58-ae0f-532a841e8f95",
+     "text": "Table 2: Examples of CYP450 Interactions with Warfarin Enzyme Inhibitors Inducers CYP2C9 amiodarone, capecitabine, cotrimoxazole, etravirine, fluconazole, fluvastatin, fluvoxamine, metronidazole, miconazole, oxandrolone, sulfinpyrazone, tigecycline, voriconaz"
+    },
+    {
+     "of": "amiodarone",
+     "section": "Drug interactions",
+     "set_id": "51772745-9ea9-42cd-97e6-7266f41ae3ca",
+     "text": "Anticoagulants: Potentiation of warfarin -type (CYP2C9 and CYP3A substrate) anticoagulant response is almost always seen in patients receiving amiodarone and can result in serious or fatal bleeding."
+    }
+   ]
+  },
+  "digoxin|telmisartan": {
+   "labels": [
+    {
+     "of": "telmisartan",
+     "section": "Drug interactions",
+     "set_id": "509cd338-24db-41d1-a115-9dc999170717",
+     "text": "Digoxin: When telmisartan tablets were co-administered with digoxin, median increases in digoxin peak plasma concentration (49%) and in trough concentration (20%) were observed."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "lithium|telmisartan": {
+   "labels": [
+    {
+     "of": "telmisartan",
+     "section": "Drug interactions",
+     "set_id": "509cd338-24db-41d1-a115-9dc999170717",
+     "text": "Lithium: Reversible increases in serum lithium concentrations and toxicity have been reported during concomitant administration of lithium with angiotensin II receptor antagonists including telmisartan tablets."
+    }
+   ]
+  },
+  "lithium|losartan": {
+   "labels": [
+    {
+     "of": "losartan",
+     "section": "Drug interactions",
+     "set_id": "1dadbe02-289c-4312-9e65-40f3314dcc31",
+     "text": "1 ) • Lithium: Risk of lithium toxicity."
+    }
+   ]
+  },
+  "olmesartan|spironolactone": {
+   "labels": [
+    {
+     "of": "olmesartan",
+     "section": "Drug interactions",
+     "set_id": "1f430fc9-bd4c-4328-a4a2-501ec991029b",
+     "text": ", spironolactone, triamterene, amiloride), potassium supplements, salt substitutes containing potassium or other drugs that may increase potassium levels (e."
+    }
+   ]
+  },
+  "lithium|olmesartan": {
+   "labels": [
+    {
+     "of": "olmesartan",
+     "section": "Drug interactions",
+     "set_id": "1f430fc9-bd4c-4328-a4a2-501ec991029b",
+     "text": "• Lithium: Increases in serum lithium concentrations and lithium toxicity ( 7."
+    }
+   ]
+  },
+  "lithium|ramipril": {
+   "labels": [
+    {
+     "of": "ramipril",
+     "section": "Drug interactions",
+     "set_id": "62f6aa5a-7587-4349-b61d-b2c235749979",
+     "text": "Lithium: Use with caution (7."
+    }
+   ]
+  },
+  "enalapril|spironolactone": {
+   "labels": [
+    {
+     "of": "enalapril",
+     "section": "Drug interactions",
+     "set_id": "5596ba00-4a1c-4503-99db-3a9617ed17c0",
+     "text": ", spironolactone, triamterene, or amiloride), potassium supplements, or potassium-containing salt substitutes may lead to significant increases in serum potassium."
+    }
+   ]
+  },
+  "digoxin|enalapril": {
+   "labels": [
+    {
+     "of": "enalapril",
+     "section": "Drug interactions",
+     "set_id": "5596ba00-4a1c-4503-99db-3a9617ed17c0",
+     "text": "Other Cardiovascular Agents Enalapril maleate tablets have been used concomitantly with beta adrenergic-blocking agents, methyldopa, nitrates, calcium-blocking agents, hydralazine, prazosin and digoxin without evidence of clinically significant adverse intera"
+    }
+   ]
+  },
+  "enalapril|lithium": {
+   "labels": [
+    {
+     "of": "enalapril",
+     "section": "Drug interactions",
+     "set_id": "5596ba00-4a1c-4503-99db-3a9617ed17c0",
+     "text": "Lithium Lithium toxicity has been reported in patients receiving lithium concomitantly with drugs which cause elimination of sodium, including ACE inhibitors."
+    },
+    {
+     "of": "lithium",
+     "section": "Drug interactions",
+     "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+     "text": "Examples: lisinopril, enalapril, captopril, valsartan Serotonergic Drugs Clinical Impact: Concomitant use can precipitate serotonin syndrome."
+    }
+   ]
+  },
+  "amlodipine|sildenafil": {
+   "labels": [
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": "Sildenafil Monitor for hypotension when sildenafil is co-administered with amlodipine [see Clinical Pharmacology (12."
+    },
+    {
+     "of": "sildenafil",
+     "section": "Drug interactions",
+     "set_id": "1883785c-a1a4-48fe-b722-afacf2875ca8",
+     "text": "3 Amlodipine When sildenafil tablets 100 mg was co-administered with amlodipine (5 mg or 10 mg) to hypertensive patients, the mean additional reduction on supine blood pressure was 8 mmHg systolic and 7 mmHg diastolic [see Warnings and Precautions (5."
+    }
+   ]
+  },
+  "amlodipine|atorvastatin": {
+   "labels": [
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": "Co-administered amlodipine does not affect the exposure to atorvastatin, digoxin, ethanol and the warfarin prothrombin response time."
+    }
+   ]
+  },
+  "amlodipine|clarithromycin": {
+   "labels": [
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": ", itraconazole, clarithromycin) may increase the plasma concentrations of amlodipine to a greater extent [see Drug Interactions (7."
+    },
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Amlodipine Diltiazem Amlodipine, Diltiazem: [See Warnings and Precautions ( 5."
+    }
+   ]
+  },
+  "amlodipine|antacid": {
+   "labels": [
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": "Impact of other drugs on amlodipine Co-administered cimetidine, magnesium-and aluminum hydroxide antacids, sildenafil, and grapefruit juice have no impact on the exposure to amlodipine."
+    }
+   ]
+  },
+  "amlodipine|erythromycin": {
+   "labels": [
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": "Erythromycin co-administration in healthy volunteers did not significantly change amlodipine systemic exposure."
+    },
+    {
+     "of": "erythromycin",
+     "section": "Drug interactions",
+     "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+     "text": ", verapamil, amlodipine, diltiazem) (see PRECAUTIONS - Drug Interactions )."
+    }
+   ]
+  },
+  "amlodipine|digoxin": {
+   "labels": [
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": "Drug interactions In vitro data indicate that amlodipine has no effect on the human plasma protein binding of digoxin, phenytoin, warfarin, and indomethacin."
+    }
+   ]
+  },
+  "alcohol|amlodipine": {
+   "labels": [
+    {
+     "of": "amlodipine",
+     "section": "Drug interactions",
+     "set_id": "180ee374-24f2-4b9c-9d54-8815f2b1dc9b",
+     "text": "Co-administered amlodipine does not affect the exposure to atorvastatin, digoxin, ethanol and the warfarin prothrombin response time."
+    }
+   ]
+  },
+  "hydrochlorothiazide|lithium": {
+   "labels": [
+    {
+     "of": "hydrochlorothiazide",
+     "section": "Drug interactions",
+     "set_id": "076017ce-8aad-1336-e063-6394a90a76b5",
+     "text": "Lithium - generally should not be given with diluretics."
+    },
+    {
+     "of": "lithium",
+     "section": "Drug interactions",
+     "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+     "text": "Examples: hydrochlorothiazide, chlorothiazide, furosemide Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations."
+    }
+   ]
+  },
+  "hydrochlorothiazide|insulin": {
+   "labels": [
+    {
+     "of": "hydrochlorothiazide",
+     "section": "Drug interactions",
+     "set_id": "076017ce-8aad-1336-e063-6394a90a76b5",
+     "text": "Antidiabetic drugs - (oral agents and insulin) - dosage adjustment of the antidiabetic drug may be required."
+    }
+   ]
+  },
+  "alcohol|hydrochlorothiazide": {
+   "labels": [
+    {
+     "of": "hydrochlorothiazide",
+     "section": "Drug interactions",
+     "set_id": "076017ce-8aad-1336-e063-6394a90a76b5",
+     "text": "Alcohol, barbiturates or narcotics - potentiation of orthostatic hypotension may occur."
+    }
+   ]
+  },
+  "chlorthalidone|insulin": {
+   "labels": [
+    {
+     "of": "chlorthalidone",
+     "section": "Drug interactions",
+     "set_id": "36ef8d83-45f2-4873-b7cb-1be096d14d18",
+     "text": "Insulin requirements in diabetic patients may be increased, decreased, or unchanged."
+    }
+   ]
+  },
+  "furosemide|lithium": {
+   "labels": [
+    {
+     "of": "furosemide",
+     "section": "Drug interactions",
+     "set_id": "08a44bdd-028d-41af-9d4e-70971b0bcc4e",
+     "text": "1 ) • Lithium : Risk of lithium toxicity ( 7."
+    },
+    {
+     "of": "lithium",
+     "section": "Drug interactions",
+     "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+     "text": "Examples: hydrochlorothiazide, chlorothiazide, furosemide Non-Steroidal Anti-inflammatory Drugs (NSAID) Clinical Impact: NSAID decrease renal blood flow, resulting in decreased renal clearance and increased serum lithium concentrations."
+    }
+   ]
+  },
+  "furosemide|methotrexate": {
+   "labels": [
+    {
+     "of": "furosemide",
+     "section": "Drug interactions",
+     "set_id": "08a44bdd-028d-41af-9d4e-70971b0bcc4e",
+     "text": "Methotrexate and other drugs undergoing renal tubular secretion Furosemide may decrease renal elimination of other drugs that undergo tubular secretion."
+    }
+   ]
+  },
+  "torsemide|warfarin": {
+   "labels": [
+    {
+     "of": "torsemide",
+     "section": "Drug interactions",
+     "set_id": "201e892d-d963-4c6a-b35b-c5780b01f659",
+     "text": "Torsemide may affect the efficacy and safety of sensitive CYP2C9 substrates or of substrates with a narrow therapeutic range, such as warfarin or phenytoin."
+    }
+   ]
+  },
+  "fluconazole|torsemide": {
+   "labels": [
+    {
+     "of": "torsemide",
+     "section": "Drug interactions",
+     "set_id": "201e892d-d963-4c6a-b35b-c5780b01f659",
+     "text": ", amiodarone, fluconazole, miconazole, oxandrolone) can decrease torsemide clearance and increase torsemide plasma concentrations."
+    }
+   ]
+  },
+  "amiodarone|torsemide": {
+   "labels": [
+    {
+     "of": "torsemide",
+     "section": "Drug interactions",
+     "set_id": "201e892d-d963-4c6a-b35b-c5780b01f659",
+     "text": ", amiodarone, fluconazole, miconazole, oxandrolone) can decrease torsemide clearance and increase torsemide plasma concentrations."
+    }
+   ]
+  },
+  "lithium|torsemide": {
+   "labels": [
+    {
+     "of": "torsemide",
+     "section": "Drug interactions",
+     "set_id": "201e892d-d963-4c6a-b35b-c5780b01f659",
+     "text": "4) Lithium: Risk of lithium toxicity (7."
+    }
+   ]
+  },
+  "cotrimoxazole|spironolactone": {
+   "labels": [
+    {
+     "of": "spironolactone",
+     "section": "Drug interactions",
+     "set_id": "122558a0-57bb-4195-9adf-d37b049cbfb5",
+     "text": "Examples of drugs that can increase potassium include: ACE inhibitors angiotensin receptor blockers aldosterone blockers non-steroidal anti-inflammatory drugs (NSAIDs) heparin and low molecular weight heparin trimethoprim 7."
+    }
+   ]
+  },
+  "digoxin|spironolactone": {
+   "labels": [
+    {
+     "of": "spironolactone",
+     "section": "Drug interactions",
+     "set_id": "122558a0-57bb-4195-9adf-d37b049cbfb5",
+     "text": "3 ) Digoxin: Spironolactone oral suspension can interfere with radioimmunologic assays of digoxin exposure ( 7."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "lithium|spironolactone": {
+   "labels": [
+    {
+     "of": "spironolactone",
+     "section": "Drug interactions",
+     "set_id": "122558a0-57bb-4195-9adf-d37b049cbfb5",
+     "text": "1 ) Lithium: Increased risk of lithium toxicity ( 7."
+    }
+   ]
+  },
+  "isosorbide|sildenafil": {
+   "labels": [
+    {
+     "of": "isosorbide",
+     "section": "Contraindications",
+     "set_id": "06839534-85b8-42aa-b0e3-079ed236be44",
+     "text": "Do not use isosorbide mononitrate in patients who are taking certain drugs for erectile dysfunction (phosphodiesterase inhibitors), such as sildenafil, tadalafil, or vardenafil."
+    }
+   ]
+  },
+  "isosorbide|tadalafil": {
+   "labels": [
+    {
+     "of": "isosorbide",
+     "section": "Contraindications",
+     "set_id": "06839534-85b8-42aa-b0e3-079ed236be44",
+     "text": "Do not use isosorbide mononitrate in patients who are taking certain drugs for erectile dysfunction (phosphodiesterase inhibitors), such as sildenafil, tadalafil, or vardenafil."
+    }
+   ]
+  },
+  "alcohol|isosorbide": {
+   "labels": [
+    {
+     "of": "isosorbide",
+     "section": "Drug interactions",
+     "set_id": "06839534-85b8-42aa-b0e3-079ed236be44",
+     "text": "Alcohol, in particular, has been found to exhibit additive effects of this variety."
+    }
+   ]
+  },
+  "nitroglycerin|sildenafil": {
+   "labels": [
+    {
+     "of": "nitroglycerin",
+     "section": "Contraindications",
+     "set_id": "041f127e-5166-4484-bc1a-0a373d1187ae",
+     "text": "4 CONTRAINDICATIONS • Use of phosphodiesterase type 5 (PDE-5) inhibitors, such as avanafil, sildenafil, tadalafil, or vardenafil, or soluble guanylate cyclase (sGC) stimulators."
+    },
+    {
+     "of": "nitroglycerin",
+     "section": "Drug interactions",
+     "set_id": "041f127e-5166-4484-bc1a-0a373d1187ae",
+     "text": "PDE-5-Inhibitors such as avanafil, sildenafil, vardenafil, and tadalafil have been shown to potentiate the hypotensive effects of organic nitrates."
+    }
+   ]
+  },
+  "nitroglycerin|tadalafil": {
+   "labels": [
+    {
+     "of": "nitroglycerin",
+     "section": "Contraindications",
+     "set_id": "041f127e-5166-4484-bc1a-0a373d1187ae",
+     "text": "4 CONTRAINDICATIONS • Use of phosphodiesterase type 5 (PDE-5) inhibitors, such as avanafil, sildenafil, tadalafil, or vardenafil, or soluble guanylate cyclase (sGC) stimulators."
+    },
+    {
+     "of": "nitroglycerin",
+     "section": "Drug interactions",
+     "set_id": "041f127e-5166-4484-bc1a-0a373d1187ae",
+     "text": "PDE-5-Inhibitors such as avanafil, sildenafil, vardenafil, and tadalafil have been shown to potentiate the hypotensive effects of organic nitrates."
+    }
+   ]
+  },
+  "aspirin|nitroglycerin": {
+   "labels": [
+    {
+     "of": "nitroglycerin",
+     "section": "Drug interactions",
+     "set_id": "041f127e-5166-4484-bc1a-0a373d1187ae",
+     "text": "Drug interactions Aspirin: Coadministration of nitroglycerin with high dose aspirin (1000 mg) results in increased exposure to nitroglycerin."
+    }
+   ]
+  },
+  "erythromycin|sildenafil": {
+   "labels": [
+    {
+     "of": "sildenafil",
+     "section": "Drug interactions",
+     "set_id": "1883785c-a1a4-48fe-b722-afacf2875ca8",
+     "text": ", ritonavir, ketoconazole, itraconazole, erythromycin): Increase sildenafil tablets exposure ( 2."
+    },
+    {
+     "of": "erythromycin",
+     "section": "Drug interactions",
+     "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+     "text": "Sildenafil (Viagra) Erythromycin has been reported to increase the systemic exposure (AUC) of sildenafil."
+    }
+   ]
+  },
+  "alcohol|sildenafil": {
+   "labels": [
+    {
+     "of": "sildenafil",
+     "section": "Drug interactions",
+     "set_id": "1883785c-a1a4-48fe-b722-afacf2875ca8",
+     "text": "5 Alcohol In a drug-drug interaction study sildenafil 50 mg given with alcohol 0."
+    }
+   ]
+  },
+  "aspirin|tadalafil": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "3 Potential for Tadalafil Tablets to Affect Other Drugs Aspirin — Tadalafil did not potentiate the increase in bleeding time caused by aspirin."
+    }
+   ]
+  },
+  "tadalafil|warfarin": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "Warfarin) — Tadalafil had no significant effect on exposure (AUC) to S-warfarin or R-warfarin, nor did tadalafil affect changes in prothrombin time induced by warfarin."
+    }
+   ]
+  },
+  "enalapril|tadalafil": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "Clinical pharmacology studies were conducted to assess the effect of tadalafil on the potentiation of the blood-pressure-lowering effects of selected antihypertensive medications (amlodipine, angiotensin II receptor blockers, bendrofluazide, enalapril, and me"
+    }
+   ]
+  },
+  "amlodipine|tadalafil": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "Clinical pharmacology studies were conducted to assess the effect of tadalafil on the potentiation of the blood-pressure-lowering effects of selected antihypertensive medications (amlodipine, angiotensin II receptor blockers, bendrofluazide, enalapril, and me"
+    }
+   ]
+  },
+  "tadalafil|theophylline": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "Theophylline) — Tadalafil had no significant effect on the pharmacokinetics of theophylline."
+    }
+   ]
+  },
+  "antacid|tadalafil": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "Antacids — Simultaneous administration of an antacid (magnesium hydroxide/aluminum hydroxide) and tadalafil reduced the apparent rate of absorption of tadalafil without altering exposure (AUC) to tadalafil."
+    }
+   ]
+  },
+  "erythromycin|tadalafil": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "Although specific interactions have not been studied, other CYP3A4 inhibitors, such as erythromycin, itraconazole, and grapefruit juice, would likely increase tadalafil exposure."
+    }
+   ]
+  },
+  "digoxin|tadalafil": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "Digoxin) — Coadministration of tadalafil (40 mg once per day) for 10 days did not have a significant effect on the steady-state pharmacokinetics of digoxin (0."
+    }
+   ]
+  },
+  "alcohol|tadalafil": {
+   "labels": [
+    {
+     "of": "tadalafil",
+     "section": "Drug interactions",
+     "set_id": "05640a4d-afb7-42ae-a5bb-77dbc8412356",
+     "text": "7 DRUG INTERACTIONS • Tadalafil tablets can potentiate the hypotensive effects of nitrates, alpha-blockers, antihypertensives or alcohol ( 7."
+    }
+   ]
+  },
+  "tramadol|warfarin": {
+   "labels": [
+    {
+     "of": "tramadol",
+     "section": "Drug interactions",
+     "set_id": "004de5a4-80f8-4040-a6ea-be5e99352a36",
+     "text": "Warfarin Clinical Impact: Post-marketing surveillance of tramadol has revealed rare reports of alteration of warfarin effect, including elevation of prothrombin times."
+    }
+   ]
+  },
+  "fluoxetine|tramadol": {
+   "labels": [
+    {
+     "of": "tramadol",
+     "section": "Drug interactions",
+     "set_id": "004de5a4-80f8-4040-a6ea-be5e99352a36",
+     "text": "Examples Quinidine, fluoxetine, paroxetine and bupropion Inhibitors of CYP3A4 Clinical Impact: The concomitant use of tramadol hydrochloride extended-release tablets and CYP3A4 inhibitors can increase the plasma concentration of tramadol and may result in a g"
+    }
+   ]
+  },
+  "erythromycin|tramadol": {
+   "labels": [
+    {
+     "of": "tramadol",
+     "section": "Drug interactions",
+     "set_id": "004de5a4-80f8-4040-a6ea-be5e99352a36",
+     "text": ", erythromycin), azole-antifungal agents (e."
+    }
+   ]
+  },
+  "digoxin|tramadol": {
+   "labels": [
+    {
+     "of": "tramadol",
+     "section": "Drug interactions",
+     "set_id": "004de5a4-80f8-4040-a6ea-be5e99352a36",
+     "text": "Digoxin Clinical Impact: Post-marketing surveillance of tramadol has revealed rare reports of digoxin toxicity."
+    }
+   ]
+  },
+  "alcohol|tramadol": {
+   "labels": [
+    {
+     "of": "tramadol",
+     "section": "Drug interactions",
+     "set_id": "004de5a4-80f8-4040-a6ea-be5e99352a36",
+     "text": "Examples: Rifampin, carbamazepine, phenytoin Benzodiazepines and Other Central Nervous System (CNS) Depressants Clinical Impact: Due to additive pharmacologic effect, the concomitant use of benzodiazepines or other CNS depressants, including alcohol, can incr"
+    }
+   ]
+  },
+  "aspirin|escitalopram": {
+   "labels": [
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": "Use caution when concomitant use with drugs that affect Hemostasis (NSAIDs, Aspirin, Warfarin) ( 7."
+    }
+   ]
+  },
+  "escitalopram|sertraline": {
+   "labels": [
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": ", fluoxetine, fluvoxamine, paroxetine, sertraline, citalopram, escitalopram) is clinically warranted, appropriate observation of the patient is advised."
+    }
+   ]
+  },
+  "escitalopram|fluoxetine": {
+   "labels": [
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": ", fluoxetine, fluvoxamine, paroxetine, sertraline, citalopram, escitalopram) is clinically warranted, appropriate observation of the patient is advised."
+    }
+   ]
+  },
+  "escitalopram|theophylline": {
+   "labels": [
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": "12 Theophylline Combined administration of racemic citalopram (40 mg/day for 21 days) and the CYP1A2 substrate theophylline (single dose of 300 mg) did not affect the pharmacokinetics of theophylline."
+    }
+   ]
+  },
+  "digoxin|escitalopram": {
+   "labels": [
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": "8 Digoxin In subjects who had received 21 days of 40 mg/day racemic citalopram, combined administration of citalopram and digoxin (single dose of 1 mg) did not significantly affect the pharmacokinetics of either citalopram or digoxin."
+    }
+   ]
+  },
+  "escitalopram|lithium": {
+   "labels": [
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": "9 Lithium Coadministration of racemic citalopram (40 mg/day for 10 days) and lithium (30 mmol/day for 5 days) had no significant effect on the pharmacokinetics of citalopram or lithium."
+    }
+   ]
+  },
+  "alcohol|escitalopram": {
+   "labels": [
+    {
+     "of": "escitalopram",
+     "section": "Drug interactions",
+     "set_id": "1df5c652-7bad-4b07-b33b-333071bc2670",
+     "text": "5 Alcohol Although escitalopram oxalate did not potentiate the cognitive and motor effects of alcohol in a clinical trial, as with other psychotropic medications, the use of alcohol by patients taking escitalopram oxalate is not recommended."
+    }
+   ]
+  },
+  "aspirin|sertraline": {
+   "labels": [
+    {
+     "of": "sertraline",
+     "section": "Drug interactions",
+     "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37",
+     "text": "Drugs that Interfere with Hemostasis (Non-selective NSAIDs, Aspirin, Warfarin, etc."
+    }
+   ]
+  },
+  "fluoxetine|sertraline": {
+   "labels": [
+    {
+     "of": "sertraline",
+     "section": "Drug interactions",
+     "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37",
+     "text": ", citalopram, fluoxetine, fluvoxamine, paroxetine, sertraline) is clinically warranted, appropriate observation of the patient is advised."
+    }
+   ]
+  },
+  "digoxin|sertraline": {
+   "labels": [
+    {
+     "of": "sertraline",
+     "section": "Drug interactions",
+     "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37",
+     "text": "Digoxin –In a placebo-controlled trial in normal volunteers, administration of sertraline hydrochloride for 17 days (including 200 mg/day for the last 10 days) did not change serum digoxin levels or digoxin renal clearance."
+    }
+   ]
+  },
+  "lithium|sertraline": {
+   "labels": [
+    {
+     "of": "sertraline",
+     "section": "Drug interactions",
+     "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37",
+     "text": "In a placebo-controlled trial in normal volunteers, the administration of two doses of Sertraline hydrochloride did not significantly alter steady-state lithium levels or the renal clearance of lithium."
+    }
+   ]
+  },
+  "alcohol|sertraline": {
+   "labels": [
+    {
+     "of": "sertraline",
+     "section": "Drug interactions",
+     "set_id": "00179766-980b-44b0-99d3-1fee2bb27e37",
+     "text": "Alcohol –Although Sertraline hydrochloride did not potentiate the cognitive and psychomotor effects of alcohol in experiments with normal subjects, the concomitant use of sertraline hydrochloride and alcohol is not recommended."
+    }
+   ]
+  },
+  "aspirin|fluoxetine": {
+   "labels": [
+    {
+     "of": "fluoxetine",
+     "section": "Drug interactions",
+     "set_id": "10293946-5a06-4c21-9f78-941be360b09b",
+     "text": ", NSAIDS, Aspirin, Warfarin) Serotonin release by platelets plays an important role in hemostasis."
+    }
+   ]
+  },
+  "alprazolam|fluoxetine": {
+   "labels": [
+    {
+     "of": "fluoxetine",
+     "section": "Drug interactions",
+     "set_id": "10293946-5a06-4c21-9f78-941be360b09b",
+     "text": "6) Benzodiazepines: Diazepam—increased t½, alprazolam—further psychomotor performance decrement due to increased levels (7."
+    }
+   ]
+  },
+  "erythromycin|fluoxetine": {
+   "labels": [
+    {
+     "of": "fluoxetine",
+     "section": "Drug interactions",
+     "set_id": "10293946-5a06-4c21-9f78-941be360b09b",
+     "text": ", erythromycin, gatifloxacin, moxifloxacin, sparfloxacin); Class IA antiarrhythmic medications (e."
+    }
+   ]
+  },
+  "amiodarone|fluoxetine": {
+   "labels": [
+    {
+     "of": "fluoxetine",
+     "section": "Drug interactions",
+     "set_id": "10293946-5a06-4c21-9f78-941be360b09b",
+     "text": ", amiodarone, sotalol); and others (e."
+    }
+   ]
+  },
+  "fluoxetine|lithium": {
+   "labels": [
+    {
+     "of": "fluoxetine",
+     "section": "Drug interactions",
+     "set_id": "10293946-5a06-4c21-9f78-941be360b09b",
+     "text": "3 Other Serotonergic Drugs The concomitant use of serotonergic drugs (including other SSRIs, SNRIs, triptans, tricyclic antidepressants, opioids, lithium, buspirone, amphetamines, tryptophan, and St."
+    }
+   ]
+  },
+  "alprazolam|tramadol": {
+   "labels": [
+    {
+     "of": "alprazolam",
+     "section": "Drug interactions",
+     "set_id": "29477df1-68aa-44b3-bf9e-80ecff6ce879",
+     "text": "Examples Morphine, buprenorphine, hydromorphone, oxymorphone, oxycodone, fentanyl, methadone, alfentanil, butorpenol, codeine, dihydrocodeine, meperidine, pentazocine, remifentanil, sufentanil, tapentadol, tramadol."
+    }
+   ]
+  },
+  "alprazolam|clarithromycin": {
+   "labels": [
+    {
+     "of": "alprazolam",
+     "section": "Drug interactions",
+     "set_id": "29477df1-68aa-44b3-bf9e-80ecff6ce879",
+     "text": "Examples Ketoconazole, itraconazole, clarithromycin Moderate or Weak Inhibitors of CYP3A Clinical implication Concomitant use of alprazolam extended-release tablets with CYP3A inhibitors may increase the concentrations of alprazolam extended-release tablets,"
+    },
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Alprazolam Triazolam Triazolam, Alprazolam: Caution and appropriate dose adjustments should be considered when triazolam or alprazolam is co-administered with clarithromycin."
+    }
+   ]
+  },
+  "alprazolam|erythromycin": {
+   "labels": [
+    {
+     "of": "alprazolam",
+     "section": "Drug interactions",
+     "set_id": "29477df1-68aa-44b3-bf9e-80ecff6ce879",
+     "text": "Examples Nefazodone, fluvoxamine, cimetidine, erythromycin CYP3A Inducers Clinical implication Concomitant use of CYP3A inducers can increase alprazolam metabolism and therefore can decease plasma levels of alprazolam [see Clinical Pharmacology ( 12."
+    },
+    {
+     "of": "erythromycin",
+     "section": "Drug interactions",
+     "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+     "text": "Triazolobenzodiazepines (such as triazolam and alprazolam) and related benzodiazepines Erythromycin has been reported to decrease the clearance of triazolam and midazolam and thus, may increase the pharmacologic effect of these benzodiazepines."
+    }
+   ]
+  },
+  "alprazolam|digoxin": {
+   "labels": [
+    {
+     "of": "alprazolam",
+     "section": "Drug interactions",
+     "set_id": "29477df1-68aa-44b3-bf9e-80ecff6ce879",
+     "text": "1 ) Use with Digoxin: Increase the risk of digoxin toxicity."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "alcohol|alprazolam": {
+   "labels": [
+    {
+     "of": "alprazolam",
+     "section": "Drug interactions",
+     "set_id": "29477df1-68aa-44b3-bf9e-80ecff6ce879",
+     "text": "Examples Psychotropic medications, anticonvulsants, antihistaminics, ethanol, and other drugs which themselves produce CNS depression."
+    }
+   ]
+  },
+  "clonazepam|sertraline": {
+   "labels": [
+    {
+     "of": "clonazepam",
+     "section": "Drug interactions",
+     "set_id": "017534e6-49ff-45f3-b88f-2f34cf0cf8fd",
+     "text": "The selective serotonin reuptake inhibitors sertraline (weak CYP3A4 inducer) and fluoxetine (CYP2D6 inhibitor), and the anti-epileptic drug felbamate (CYP2C19 inhibitor and CYP3A4 inducer) do not affect the pharmacokinetics of clonazepam."
+    }
+   ]
+  },
+  "clonazepam|fluoxetine": {
+   "labels": [
+    {
+     "of": "clonazepam",
+     "section": "Drug interactions",
+     "set_id": "017534e6-49ff-45f3-b88f-2f34cf0cf8fd",
+     "text": "The selective serotonin reuptake inhibitors sertraline (weak CYP3A4 inducer) and fluoxetine (CYP2D6 inhibitor), and the anti-epileptic drug felbamate (CYP2C19 inhibitor and CYP3A4 inducer) do not affect the pharmacokinetics of clonazepam."
+    }
+   ]
+  },
+  "clonazepam|fluconazole": {
+   "labels": [
+    {
+     "of": "clonazepam",
+     "section": "Drug interactions",
+     "set_id": "017534e6-49ff-45f3-b88f-2f34cf0cf8fd",
+     "text": ", fluconazole), should be used cautiously in patients receiving clonazepam because they may impair the metabolism of clonazepam leading to exaggerated concentrations and effects."
+    }
+   ]
+  },
+  "alcohol|clonazepam": {
+   "labels": [
+    {
+     "of": "clonazepam",
+     "section": "Drug interactions",
+     "set_id": "017534e6-49ff-45f3-b88f-2f34cf0cf8fd",
+     "text": "Pharmacodynamic Interactions: The CNS-depressant action of the benzodiazepine class of drugs may be potentiated by alcohol, narcotics, barbiturates, nonbarbiturate hypnotics, antianxiety agents, the phenothiazines, thioxanthene and butyrophenone classes of an"
+    }
+   ]
+  },
+  "atorvastatin|clarithromycin": {
+   "labels": [
+    {
+     "of": "atorvastatin",
+     "section": "Drug interactions",
+     "set_id": "01eadde8-37f3-4474-995f-22c1a65adf12",
+     "text": "3 ) Interacting Agents Prescribing Recommendations Cyclosporine, tipranavir plus ritonavir, glecaprevir plus pibrentasvir Avoid atorvastatin Clarithromycin, itraconazole, saquinavir plus ritonavir, darunavir plus ritonavir, fosamprenavir, fosamprenavir plus ri"
+    },
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "4 )] Atorvastatin, Pravastatin, Fluvastatin: [See Warnings and Precautions ( 5."
+    }
+   ]
+  },
+  "atorvastatin|erythromycin": {
+   "labels": [
+    {
+     "of": "atorvastatin",
+     "section": "Drug interactions",
+     "set_id": "01eadde8-37f3-4474-995f-22c1a65adf12",
+     "text": "3 ) Interacting Agents Prescribing Recommendations Cyclosporine, tipranavir plus ritonavir, glecaprevir plus pibrentasvir Avoid atorvastatin Clarithromycin, itraconazole, saquinavir plus ritonavir, darunavir plus ritonavir, fosamprenavir, fosamprenavir plus ri"
+    },
+    {
+     "of": "erythromycin",
+     "section": "Drug interactions",
+     "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+     "text": "These include colchicine toxicity with colchicine; rhabdomyolysis with simvastatin, lovastatin and atorvastatin; and hypotension with calcium channel blockers metabolized by CYP3A4 (e."
+    }
+   ]
+  },
+  "atorvastatin|digoxin": {
+   "labels": [
+    {
+     "of": "atorvastatin",
+     "section": "Drug interactions",
+     "set_id": "01eadde8-37f3-4474-995f-22c1a65adf12",
+     "text": "Digoxin: Patients should be monitored appropriately ( 7."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Captopril 58% 39% Clarithromycin NA 70% Dronedarone NA 150% Gentamicin 129-212% NA Erythromycin 100% NA Itraconazole 80% NA Lapatinib NA 180% Propafenone NA 60-270% Quinidine 100% NA Ranolazine 50% NA Ritonavir NA 86% Telaprevir 50% 85% Tetracycline 100% NA V"
+    }
+   ]
+  },
+  "rosuvastatin|warfarin": {
+   "labels": [
+    {
+     "of": "rosuvastatin",
+     "section": "Drug interactions",
+     "set_id": "0c919fc0-a3d7-4afb-968b-4ef0e447001c",
+     "text": "2 ) Warfarin : Obtain INR prior to starting rosuvastatin tablets."
+    }
+   ]
+  },
+  "antacid|rosuvastatin": {
+   "labels": [
+    {
+     "of": "rosuvastatin",
+     "section": "Drug interactions",
+     "set_id": "0c919fc0-a3d7-4afb-968b-4ef0e447001c",
+     "text": "1 ) Aluminum and Magnesium Hydroxide Combination Antacids : Administer rosuvastatin tablets at least 2 hours before the antacid."
+    }
+   ]
+  },
+  "clarithromycin|erythromycin": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Contraindications",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "1 Hypersensitivity Clarithromycin tablets are contraindicated in patients with a known hypersensitivity to clarithromycin, erythromycin, or any of the macrolide antibacterial drugs [see Warnings and Precautions ( 5."
+    },
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "In postmarketing experience, erythromycin has been reported to decrease the clearance of triazolam and midazolam, and thus, may increase the pharmacologic effect of these benzodiazepines."
+    }
+   ]
+  },
+  "clarithromycin|sildenafil": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Phosphodiesterase inhibitors: Sildenafil Tadalafil Vardenafil Use With Caution Sildenafil, Tadalafil, Vardenafil: Each of these phosphodiesterase inhibitors is primarily metabolized by CYP3A, and CYP3A will be inhibited by concomitant administration of clarit"
+    }
+   ]
+  },
+  "clarithromycin|tadalafil": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Phosphodiesterase inhibitors: Sildenafil Tadalafil Vardenafil Use With Caution Sildenafil, Tadalafil, Vardenafil: Each of these phosphodiesterase inhibitors is primarily metabolized by CYP3A, and CYP3A will be inhibited by concomitant administration of clarit"
+    }
+   ]
+  },
+  "clarithromycin|theophylline": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Xanthine Derivatives: Theophylline Use With Caution Theophylline: Clarithromycin use in patients who are receiving theophylline may be associated with an increase of serum theophylline concentrations [see Pharmacokinetics ( 12."
+    },
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "40% increase Clarithromycin Similar to erythromycin."
+    }
+   ]
+  },
+  "clarithromycin|omeprazole": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Proton Pump Inhibitors: Omeprazole No Dose Adjustment Omeprazole: The mean 24-hour gastric pH value was 5."
+    },
+    {
+     "of": "omeprazole",
+     "section": "Contraindications",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": "For information about contraindications of antibacterial agents (clarithromycin and amoxicillin) indicated in combination with omeprazole, refer to the CONTRAINDICATIONS section of their package inserts."
+    },
+    {
+     "of": "omeprazole",
+     "section": "Drug interactions",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": "6 Combination Therapy with Clarithromycin Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions due to drug interactions [see Warnings and Precautions in prescribing information for clarithromycin]."
+    }
+   ]
+  },
+  "clarithromycin|fluconazole": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Fluconazole No Dose Adjustment Fluconazole: [see Pharmacokinetics ( 12."
+    }
+   ]
+  },
+  "amiodarone|clarithromycin": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Clinically Significant Drug Interactions with Clarithromycin Tablets Drugs That Are Affected By Clarithromycin Tablets Drug(s) with Pharmacokinetics Affected by Clarithromycin Tablets Recommendation Comments Antiarrhythmics: Disopyramide Quinidine Dofetilide"
+    }
+   ]
+  },
+  "clarithromycin|digoxin": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "Digoxin Use With Caution Digoxin: Digoxin is a substrate for P-glycoprotein (Pgp) and clarithromycin is known to inhibit Pgp."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Captopril 58% 39% Clarithromycin NA 70% Dronedarone NA 150% Gentamicin 129-212% NA Erythromycin 100% NA Itraconazole 80% NA Lapatinib NA 180% Propafenone NA 60-270% Quinidine 100% NA Ranolazine 50% NA Ritonavir NA 86% Telaprevir 50% 85% Tetracycline 100% NA V"
+    }
+   ]
+  },
+  "clarithromycin|insulin": {
+   "labels": [
+    {
+     "of": "clarithromycin",
+     "section": "Drug interactions",
+     "set_id": "28f60574-4ecd-441c-aebe-5b1d18033ef6",
+     "text": "2 )] Insulin Insulin: [See Warnings and Precautions ( 5."
+    }
+   ]
+  },
+  "azithromycin|erythromycin": {
+   "labels": [
+    {
+     "of": "azithromycin",
+     "section": "Contraindications",
+     "set_id": "25bc2e78-9d0d-41c6-a55e-a267d4457967",
+     "text": "4 CONTRAINDICATIONS • Patients with known hypersensitivity to azithromycin, erythromycin, any macrolide or ketolide drug."
+    }
+   ]
+  },
+  "azithromycin|warfarin": {
+   "labels": [
+    {
+     "of": "azithromycin",
+     "section": "Drug interactions",
+     "set_id": "25bc2e78-9d0d-41c6-a55e-a267d4457967",
+     "text": "1 ) • Warfarin: Use with azithromycin may increase coagulation times; monitor prothrombin time."
+    }
+   ]
+  },
+  "azithromycin|digoxin": {
+   "labels": [
+    {
+     "of": "azithromycin",
+     "section": "Drug interactions",
+     "set_id": "25bc2e78-9d0d-41c6-a55e-a267d4457967",
+     "text": "3 Potential Drug-Drug Interaction with Macrolides Interactions with digoxin, colchicine or phenytoin have not been reported in clinical trials with azithromycin."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "ciprofloxacin|sildenafil": {
+   "labels": [
+    {
+     "of": "ciprofloxacin",
+     "section": "Drug interactions",
+     "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+     "text": "Sildenafil Use with caution Two-fold increase in exposure Monitor for sildenafil toxicity [see Clinical Pharmacology (12."
+    }
+   ]
+  },
+  "ciprofloxacin|theophylline": {
+   "labels": [
+    {
+     "of": "ciprofloxacin",
+     "section": "Drug interactions",
+     "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+     "text": "2)] Theophylline Avoid Use (Plasma Exposure Likely to be Increased and Prolonged) Concurrent administration of ciprofloxacin tablets with theophylline may result in increased risk of a patient developing central nervous system (CNS) or other adverse reactions."
+    },
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "70% increase Ciprofloxacin Similar to cimetidine."
+    }
+   ]
+  },
+  "ciprofloxacin|iron": {
+   "labels": [
+    {
+     "of": "ciprofloxacin",
+     "section": "Drug interactions",
+     "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+     "text": "Zolpidem Avoid Use Co-administration with ciprofloxacin may increase blood levels of zolpidem, concurrent use is not recommended Drug(s) Affecting Pharmacokinetics of Ciprofloxacin Tablets Antacids, Sucralfate, Multivitamins and Other Products Containing Mult"
+    }
+   ]
+  },
+  "ciprofloxacin|glimepiride": {
+   "labels": [
+    {
+     "of": "ciprofloxacin",
+     "section": "Drug interactions",
+     "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+     "text": "Oral antidiabetic drugs Use with caution Glucose-lowering effect potentiated Hypoglycemia sometimes severe has been reported when ciprofloxacin tablets and oral antidiabetic agents, mainly sulfonylureas (for example, glyburide, glimepiride), were co-administe"
+    }
+   ]
+  },
+  "caffeine|ciprofloxacin": {
+   "labels": [
+    {
+     "of": "ciprofloxacin",
+     "section": "Drug interactions",
+     "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+     "text": "Duloxetine Avoid Use Five-fold increase in duloxetine exposure If unavoidable, monitor for duloxetine toxicity Caffeine/Xanthine Derivatives Use with caution Reduced clearance resulting in elevated levels and prolongation of serum half-life Ciprofloxacin tabl"
+    }
+   ]
+  },
+  "ciprofloxacin|methotrexate": {
+   "labels": [
+    {
+     "of": "ciprofloxacin",
+     "section": "Drug interactions",
+     "set_id": "1bb1d26e-fad0-4338-8948-3f095d5817a6",
+     "text": "Methotrexate Use with caution Inhibition of methotrexate renal tubular transport potentially leading to increased methotrexate plasma levels Potential increase in the risk of methotrexate associated toxic reactions."
+    }
+   ]
+  },
+  "ofloxacin|warfarin": {
+   "labels": [
+    {
+     "of": "ofloxacin",
+     "section": "Drug interactions",
+     "set_id": "07ac850b-a983-fc21-e063-6394a90a21b2",
+     "text": "However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, and enhance the effects of the oral anticoagulant warfarin and its derivatives, and has been as"
+    }
+   ]
+  },
+  "ofloxacin|theophylline": {
+   "labels": [
+    {
+     "of": "ofloxacin",
+     "section": "Drug interactions",
+     "set_id": "07ac850b-a983-fc21-e063-6394a90a21b2",
+     "text": "However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, and enhance the effects of the oral anticoagulant warfarin and its derivatives, and has been as"
+    },
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    }
+   ]
+  },
+  "caffeine|ofloxacin": {
+   "labels": [
+    {
+     "of": "ofloxacin",
+     "section": "Drug interactions",
+     "set_id": "07ac850b-a983-fc21-e063-6394a90a21b2",
+     "text": "However, the systemic administration of some quinolones has been shown to elevate plasma concentrations of theophylline, interfere with the metabolism of caffeine, and enhance the effects of the oral anticoagulant warfarin and its derivatives, and has been as"
+    }
+   ]
+  },
+  "cefixime|warfarin": {
+   "labels": [
+    {
+     "of": "cefixime",
+     "section": "Drug interactions",
+     "set_id": "d6718f02-8eea-4c2f-9aa2-65121d9a6e4c",
+     "text": "1 ) · Increased prothrombin time, with or without clinical bleeding, has been reported when cefixime is administered concomitantly with warfarin and anticoagulants."
+    }
+   ]
+  },
+  "alcohol|metronidazole": {
+   "labels": [
+    {
+     "of": "metronidazole",
+     "section": "Contraindications",
+     "set_id": "06bd4afb-4a45-294c-e063-6394a90a7ab1",
+     "text": "Interaction with Alcohol Use of oral metronidazole is associated with a disulfiram-like reaction to alcohol, including abdominal cramps, nausea, vomiting, headaches, and flushing."
+    }
+   ]
+  },
+  "lithium|metronidazole": {
+   "labels": [
+    {
+     "of": "metronidazole",
+     "section": "Drug interactions",
+     "set_id": "06bd4afb-4a45-294c-e063-6394a90a7ab1",
+     "text": "Lithium In patients stabilized on relatively high doses of lithium, short-term metronidazole therapy has been associated with elevation of serum lithium and, in a few cases, signs of lithium toxicity."
+    },
+    {
+     "of": "lithium",
+     "section": "Drug interactions",
+     "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+     "text": "7 DRUG INTERACTIONS • Diuretics, NSAID, renin-angiotensin system antagonists, or metronidazole may increase lithium serum concentrations."
+    }
+   ]
+  },
+  "azithromycin|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    }
+   ]
+  },
+  "amoxicillin|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    }
+   ]
+  },
+  "metronidazole|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    }
+   ]
+  },
+  "omeprazole|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    },
+    {
+     "of": "omeprazole",
+     "section": "Drug interactions",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": "Although in normal subjects no interaction with theophylline or propranolol was found, there have been clinical reports of interaction with other drugs metabolized via the cytochrome P450 system (e."
+    }
+   ]
+  },
+  "prednisolone|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    }
+   ]
+  },
+  "caffeine|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    }
+   ]
+  },
+  "cotrimoxazole|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "* albuterol, systemic and inhaled mebendazole amoxicillin medroxyprogesterone ampicillin, with or without methylprednisolone sulbactam metronidazole atenolol metoprolol azithromycin nadolol caffeine, dietary ingestion nifedipine cefaclor nizatidine co-trimoxa"
+    }
+   ]
+  },
+  "erythromycin|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": ", cimetidine, erythromycin), the dose of theophylline required to achieve a therapeutic serum theophylline concentration will be smaller."
+    },
+    {
+     "of": "erythromycin",
+     "section": "Drug interactions",
+     "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+     "text": "Drug Interactions Theophylline Erythromycin use in patients who are receiving high doses of theophylline may be associated with an increase in serum theophylline levels and potential theophylline toxicity."
+    }
+   ]
+  },
+  "lithium|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "May lower theophylline seizure threshold Lithium Theophylline increases renal lithium clearance."
+    },
+    {
+     "of": "lithium",
+     "section": "Drug interactions",
+     "set_id": "1a62d5ae-a4a3-4b10-8281-feba134bbe3a",
+     "text": "Examples: acetazolamide, theophylline, sodium bicarbonate Methyldopa, Phenytoin and Carbamazepine Clinical Impact: Concomitant use may increase risk of adverse reactions of these drugs."
+    }
+   ]
+  },
+  "methotrexate|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "Methotrexate (MTX) Decreases theophylline clearance."
+    },
+    {
+     "of": "methotrexate",
+     "section": "Drug interactions",
+     "set_id": "0d63ba29-b692-41b4-87e8-351265c8273f",
+     "text": "2 Effects of Methotrexate on Other Drugs Theophylline Coadministration of methotrexate with theophylline increases theophylline plasma concentrations which may increase the risk of theophylline adverse reactions."
+    }
+   ]
+  },
+  "alcohol|theophylline": {
+   "labels": [
+    {
+     "of": "theophylline",
+     "section": "Drug interactions",
+     "set_id": "25eabefa-518b-4030-9b72-01ac8b3deba9",
+     "text": "Alcohol A single large dose of alcohol (3 mL/kg of whiskey) decreases theophylline clearance for up to 24 hours."
+    }
+   ]
+  },
+  "furosemide|levothyroxine": {
+   "labels": [
+    {
+     "of": "levothyroxine",
+     "section": "Drug interactions",
+     "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+     "text": "Other drugs: Carbamazepine Furosemide (> 80 mg IV) Heparin Hydantoins Non-Steroidal Anti-inflammatory Drugs - Fenamates These drugs may cause protein-binding site displacement."
+    }
+   ]
+  },
+  "levothyroxine|sertraline": {
+   "labels": [
+    {
+     "of": "levothyroxine",
+     "section": "Drug interactions",
+     "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+     "text": "Administration of sertraline in patients stabilized on levothyroxine sodium may result in increased levothyroxine sodium requirements."
+    }
+   ]
+  },
+  "calcium|levothyroxine": {
+   "labels": [
+    {
+     "of": "levothyroxine",
+     "section": "Drug interactions",
+     "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+     "text": ", calcium carbonate, ferrous sulfate, sevelamer, lanthanum) Phosphate binders may bind to levothyroxine."
+    }
+   ]
+  },
+  "iron|levothyroxine": {
+   "labels": [
+    {
+     "of": "levothyroxine",
+     "section": "Drug interactions",
+     "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+     "text": ", calcium carbonate, ferrous sulfate, sevelamer, lanthanum) Phosphate binders may bind to levothyroxine."
+    }
+   ]
+  },
+  "dexamethasone|levothyroxine": {
+   "labels": [
+    {
+     "of": "levothyroxine",
+     "section": "Drug interactions",
+     "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+     "text": ", Dexamethasone ≥ 4 mg/day) Short-term administration of large doses of glucocorticoids may decrease serum T3 concentrations by 30% with minimal change in serum T4 levels."
+    }
+   ]
+  },
+  "amiodarone|levothyroxine": {
+   "labels": [
+    {
+     "of": "levothyroxine",
+     "section": "Drug interactions",
+     "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+     "text": "Other drugs: Amiodarone Amiodarone inhibits peripheral conversion of levothyroxine (T4) to triiodothyronine (T3) and may cause isolated biochemical changes (increase in serum free-T4, and decreased or normal free-T3) in clinically euthyroid patients."
+    }
+   ]
+  },
+  "insulin|levothyroxine": {
+   "labels": [
+    {
+     "of": "levothyroxine",
+     "section": "Drug interactions",
+     "set_id": "008de8fd-150f-4022-8ccb-c8bfa94875c7",
+     "text": "2 Antidiabetic Therapy Addition of levothyroxine sodium therapy in patients with diabetes mellitus may worsen glycemic control and result in increased antidiabetic agent or insulin requirements."
+    }
+   ]
+  },
+  "amoxicillin|omeprazole": {
+   "labels": [
+    {
+     "of": "omeprazole",
+     "section": "Contraindications",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": "For information about contraindications of antibacterial agents (clarithromycin and amoxicillin) indicated in combination with omeprazole, refer to the CONTRAINDICATIONS section of their package inserts."
+    }
+   ]
+  },
+  "iron|omeprazole": {
+   "labels": [
+    {
+     "of": "omeprazole",
+     "section": "Drug interactions",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": ", ketoconazole, iron salts, erlotinib, ampicillin esters, and digoxin)."
+    }
+   ]
+  },
+  "digoxin|omeprazole": {
+   "labels": [
+    {
+     "of": "omeprazole",
+     "section": "Drug interactions",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": ", ketoconazole, iron salts, erlotinib, ampicillin esters, and digoxin)."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "methotrexate|omeprazole": {
+   "labels": [
+    {
+     "of": "omeprazole",
+     "section": "Drug interactions",
+     "set_id": "03ac077f-3873-4087-96d0-89049161dea9",
+     "text": "4 ) • Methotrexate: Omeprazole may increase serum levels of methotrexate ( 7."
+    }
+   ]
+  },
+  "clarithromycin|esomeprazole": {
+   "labels": [
+    {
+     "of": "esomeprazole",
+     "section": "Contraindications",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "• For information about contraindications of amoxicillin and clarithromycin, indicated in combination with Esomeprazole Magnesium Delayed-Release Capsules for H."
+    },
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated."
+    }
+   ]
+  },
+  "amoxicillin|esomeprazole": {
+   "labels": [
+    {
+     "of": "esomeprazole",
+     "section": "Contraindications",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "• For information about contraindications of amoxicillin and clarithromycin, indicated in combination with Esomeprazole Magnesium Delayed-Release Capsules for H."
+    },
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated."
+    }
+   ]
+  },
+  "esomeprazole|warfarin": {
+   "labels": [
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "Warfarin Clinical Impact: Increased INR and prothrombin time in patients receiving PPIs, including esomeprazole, and warfarin concomitantly."
+    }
+   ]
+  },
+  "esomeprazole|iron": {
+   "labels": [
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": ", iron salts, erlotinib, dasatinib, nilotinib, mycophenolate mofetil, ketoconazole/itraconazole) Clinical Impact: Esomeprazole can reduce the absorption of other drugs due to its effect on reducing intragastric acidity."
+    }
+   ]
+  },
+  "esomeprazole|omeprazole": {
+   "labels": [
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "Intervention: Mycophenolate mofetil (MMF): Co-administration of omeprazole, of which esomeprazole is an enantiomer, in healthy subjects and in transplant patients receiving MMF has been reported to reduce the exposure to the active metabolite, mycophenolic ac"
+    }
+   ]
+  },
+  "digoxin|esomeprazole": {
+   "labels": [
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "Digoxin Clinical Impact: Potential for increased exposure of digoxin [see Clinical Pharmacology (12."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "esomeprazole|methotrexate": {
+   "labels": [
+    {
+     "of": "esomeprazole",
+     "section": "Drug interactions",
+     "set_id": "02893318-e394-5a8e-e063-6394a90a885a",
+     "text": "Methotrexate Clinical Impact: Concomitant use of esomeprazole with methotrexate (primarily at high dose) may elevate and prolong serum concentrations of methotrexate and/or its metabolite hydroxymethotrexate, possibly leading to methotrexate toxicities."
+    }
+   ]
+  },
+  "pantoprazole|warfarin": {
+   "labels": [
+    {
+     "of": "pantoprazole",
+     "section": "Drug interactions",
+     "set_id": "0696b10c-972b-9dcf-e063-6294a90a1034",
+     "text": "Warfarin Clinical Impact: Increased INR and prothrombin time in patients receiving PPIs, including pantoprazole, and warfarin concomitantly."
+    }
+   ]
+  },
+  "iron|pantoprazole": {
+   "labels": [
+    {
+     "of": "pantoprazole",
+     "section": "Drug interactions",
+     "set_id": "0696b10c-972b-9dcf-e063-6294a90a1034",
+     "text": ", Iron salts, erlotinib, dasatinib, nilotinib, mycophenolate mofetil, ketoconazole/itraconazole) Clinical Impact: Pantoprazole can reduce the absorption of other drugs due to its effect on reducing intragastric acidity."
+    }
+   ]
+  },
+  "methotrexate|pantoprazole": {
+   "labels": [
+    {
+     "of": "pantoprazole",
+     "section": "Drug interactions",
+     "set_id": "0696b10c-972b-9dcf-e063-6294a90a1034",
+     "text": "Methotrexate Clinical Impact: Concomitant use of PPIs with methotrexate (primarily at high dose) may elevate and prolong serum concentrations of methotrexate and/or its metabolite hydroxymethotrexate, possibly leading to methotrexate toxicities."
+    }
+   ]
+  },
+  "clarithromycin|rabeprazole": {
+   "labels": [
+    {
+     "of": "rabeprazole",
+     "section": "Contraindications",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": "For information about contraindications of antibacterial agents (clarithromycin and amoxicillin) indicated in combination with rabeprazole sodium delayed-release tablets, refer to the Contraindications section of their package inserts."
+    },
+    {
+     "of": "rabeprazole",
+     "section": "Drug interactions",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": "Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated."
+    }
+   ]
+  },
+  "amoxicillin|rabeprazole": {
+   "labels": [
+    {
+     "of": "rabeprazole",
+     "section": "Contraindications",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": "For information about contraindications of antibacterial agents (clarithromycin and amoxicillin) indicated in combination with rabeprazole sodium delayed-release tablets, refer to the Contraindications section of their package inserts."
+    },
+    {
+     "of": "rabeprazole",
+     "section": "Drug interactions",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": "Combination Therapy with Clarithromycin and Amoxicillin Clinical Impact: Concomitant administration of clarithromycin with other drugs can lead to serious adverse reactions, including potentially fatal arrhythmias, and are contraindicated."
+    }
+   ]
+  },
+  "rabeprazole|warfarin": {
+   "labels": [
+    {
+     "of": "rabeprazole",
+     "section": "Drug interactions",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": "Warfarin Clinical Impact: Increased INR and prothrombin time in patients receiving PPIs, including rabeprazole, and warfarin concomitantly."
+    }
+   ]
+  },
+  "iron|rabeprazole": {
+   "labels": [
+    {
+     "of": "rabeprazole",
+     "section": "Drug interactions",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": ", iron salts, erlotinib, dasatinib, nilotinib, mycophenolate mofetil, ketoconazole, itraconazole) Clinical Impact: Rabeprazole can reduce the absorption of other drugs due to its effect on reducing intragastric acidity."
+    }
+   ]
+  },
+  "digoxin|rabeprazole": {
+   "labels": [
+    {
+     "of": "rabeprazole",
+     "section": "Drug interactions",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": "Digoxin Clinical Impact: Potential for increased exposure of digoxin [see Clinical Pharmacology ( 12."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "methotrexate|rabeprazole": {
+   "labels": [
+    {
+     "of": "rabeprazole",
+     "section": "Drug interactions",
+     "set_id": "3a674849-b2f6-5f43-e063-6294a90a9e20",
+     "text": "Methotrexate Clinical Impact: Concomitant use of rabeprazole with methotrexate (primarily at high dose) may elevate and prolong serum levels of methotrexate and/or its metabolite hydroxymethotrexate, possibly leading to methotrexate toxicities."
+    }
+   ]
+  },
+  "insulin|metformin": {
+   "labels": [
+    {
+     "of": "metformin",
+     "section": "Drug interactions",
+     "set_id": "056072d8-6228-4914-831d-ee7c0661b742",
+     "text": "Insulin Secretagogues or Insulin Clinical Impact: Coadministration of metformin hydrochloride tablets and metformin hydrochloride extended-release tabletswith an insulin secretagogue (e."
+    }
+   ]
+  },
+  "alcohol|metformin": {
+   "labels": [
+    {
+     "of": "metformin",
+     "section": "Drug interactions",
+     "set_id": "056072d8-6228-4914-831d-ee7c0661b742",
+     "text": "Alcohol Clinical Impact: Alcohol is known to potentiate the effect of metformin on lactate metabolism."
+    }
+   ]
+  },
+  "fluoxetine|glimepiride": {
+   "labels": [
+    {
+     "of": "glimepiride",
+     "section": "Drug interactions",
+     "set_id": "1f102e4c-1954-4f17-8c60-4dad79f25a25",
+     "text": "The following are examples of medications that may increase the glucose-lowering effect of sulfonylureas including glimepiride, increasing the susceptibility to and/or intensity of hypoglycemia: oral anti-diabetic medications, pramlintide acetate, insulin, an"
+    }
+   ]
+  },
+  "clarithromycin|glimepiride": {
+   "labels": [
+    {
+     "of": "glimepiride",
+     "section": "Drug interactions",
+     "set_id": "1f102e4c-1954-4f17-8c60-4dad79f25a25",
+     "text": "The following are examples of medications that may increase the glucose-lowering effect of sulfonylureas including glimepiride, increasing the susceptibility to and/or intensity of hypoglycemia: oral anti-diabetic medications, pramlintide acetate, insulin, an"
+    }
+   ]
+  },
+  "fluconazole|glimepiride": {
+   "labels": [
+    {
+     "of": "glimepiride",
+     "section": "Drug interactions",
+     "set_id": "1f102e4c-1954-4f17-8c60-4dad79f25a25",
+     "text": "The following are examples of medications that may increase the glucose-lowering effect of sulfonylureas including glimepiride, increasing the susceptibility to and/or intensity of hypoglycemia: oral anti-diabetic medications, pramlintide acetate, insulin, an"
+    }
+   ]
+  },
+  "glimepiride|insulin": {
+   "labels": [
+    {
+     "of": "glimepiride",
+     "section": "Drug interactions",
+     "set_id": "1f102e4c-1954-4f17-8c60-4dad79f25a25",
+     "text": "The following are examples of medications that may increase the glucose-lowering effect of sulfonylureas including glimepiride, increasing the susceptibility to and/or intensity of hypoglycemia: oral anti-diabetic medications, pramlintide acetate, insulin, an"
+    }
+   ]
+  },
+  "alcohol|glimepiride": {
+   "labels": [
+    {
+     "of": "glimepiride",
+     "section": "Drug interactions",
+     "set_id": "1f102e4c-1954-4f17-8c60-4dad79f25a25",
+     "text": "Both acute and chronic alcohol intake may potentiate or weaken the glucose-lowering action of glimepiride in an unpredictable fashion."
+    }
+   ]
+  },
+  "insulin|sitagliptin": {
+   "labels": [
+    {
+     "of": "sitagliptin",
+     "section": "Drug interactions",
+     "set_id": "6a970e80-b753-48fa-9fff-87e7a5044982",
+     "text": "1 Insulin Secretagogues or Insulin Sitagliptin lowers blood glucose in patients with type 2 diabetes mellitus."
+    }
+   ]
+  },
+  "aspirin|dexamethasone": {
+   "labels": [
+    {
+     "of": "dexamethasone",
+     "section": "Drug interactions",
+     "set_id": "05c77a4c-c508-babd-e063-6294a90a450a",
+     "text": "Nonsteroidal Anti-Inflammatory Agents (NSAIDS) : Concomitant use of aspirin (or other nonsteroidal anti- inflammatory agents) and corticosteroids increases the risk of gastrointestinal side effects."
+    }
+   ]
+  },
+  "dexamethasone|warfarin": {
+   "labels": [
+    {
+     "of": "dexamethasone",
+     "section": "Drug interactions",
+     "set_id": "05c77a4c-c508-babd-e063-6294a90a450a",
+     "text": "Anticoagulants, oral : Co-administration of corticosteroids and warfarin usually results in inhibition of response to warfarin, although there have been some conflicting reports."
+    }
+   ]
+  },
+  "clarithromycin|dexamethasone": {
+   "labels": [
+    {
+     "of": "dexamethasone",
+     "section": "Drug interactions",
+     "set_id": "05c77a4c-c508-babd-e063-6294a90a450a",
+     "text": ", itraconazole, clarithromycin, ritonavir, cobicistat-containing products) may lead to increased plasma concentrations of corticosteroids and potentially increase the risk for systemic corticosteroid side effects."
+    }
+   ]
+  },
+  "dexamethasone|erythromycin": {
+   "labels": [
+    {
+     "of": "dexamethasone",
+     "section": "Drug interactions",
+     "set_id": "05c77a4c-c508-babd-e063-6294a90a450a",
+     "text": "CYP 3A4 Inhibitors: Concomitant administration of dexamethasone with erythromycin, a moderate CYP 3A4 inhibitor, has the potential to result in increased plasma concentrations of dexamethasone."
+    }
+   ]
+  },
+  "montelukast|theophylline": {
+   "labels": [
+    {
+     "of": "montelukast",
+     "section": "Drug interactions",
+     "set_id": "04b3faff-1ea1-4d2a-aa31-9d6e742e1759",
+     "text": "7 DRUG INTERACTIONS No dose adjustment is needed when montelukast sodium is co-administered with theophylline, prednisone, prednisolone, oral contraceptives, terfenadine, digoxin, warfarin, gemfibrozil, itraconazole, thyroid hormones, sedative hypnotics, non-s"
+    }
+   ]
+  },
+  "montelukast|prednisolone": {
+   "labels": [
+    {
+     "of": "montelukast",
+     "section": "Drug interactions",
+     "set_id": "04b3faff-1ea1-4d2a-aa31-9d6e742e1759",
+     "text": "7 DRUG INTERACTIONS No dose adjustment is needed when montelukast sodium is co-administered with theophylline, prednisone, prednisolone, oral contraceptives, terfenadine, digoxin, warfarin, gemfibrozil, itraconazole, thyroid hormones, sedative hypnotics, non-s"
+    }
+   ]
+  },
+  "digoxin|montelukast": {
+   "labels": [
+    {
+     "of": "montelukast",
+     "section": "Drug interactions",
+     "set_id": "04b3faff-1ea1-4d2a-aa31-9d6e742e1759",
+     "text": "7 DRUG INTERACTIONS No dose adjustment is needed when montelukast sodium is co-administered with theophylline, prednisone, prednisolone, oral contraceptives, terfenadine, digoxin, warfarin, gemfibrozil, itraconazole, thyroid hormones, sedative hypnotics, non-s"
+    }
+   ]
+  },
+  "cetirizine|levocetirizine": {
+   "labels": [
+    {
+     "of": "levocetirizine",
+     "section": "Contraindications",
+     "set_id": "2787aaa2-5209-f7d5-e063-6294a90a7103",
+     "text": "4 CONTRAINDICATIONS The use of levocetirizine dihydrochloride tablets is contraindicated in: Patients with a known hypersensitivity to levocetirizine or any of the ingredients of levocetirizine dihydrochloride tablets or to cetirizine ( 4."
+    },
+    {
+     "of": "levocetirizine",
+     "section": "Drug interactions",
+     "set_id": "2787aaa2-5209-f7d5-e063-6294a90a7103",
+     "text": "Drug interaction studies have been performed with racemic cetirizine."
+    }
+   ]
+  },
+  "azithromycin|levocetirizine": {
+   "labels": [
+    {
+     "of": "levocetirizine",
+     "section": "Drug interactions",
+     "set_id": "2787aaa2-5209-f7d5-e063-6294a90a7103",
+     "text": "1 Antipyrine, Azithromycin, Cimetidine, Erythromycin, Ketoconazole, Theophylline, and Pseudoephedrine Pharmacokinetic interaction studies performed with racemic cetirizine demonstrated that cetirizine did not interact with antipyrine, pseudoephedrine, erythrom"
+    }
+   ]
+  },
+  "levocetirizine|theophylline": {
+   "labels": [
+    {
+     "of": "levocetirizine",
+     "section": "Drug interactions",
+     "set_id": "2787aaa2-5209-f7d5-e063-6294a90a7103",
+     "text": "1 Antipyrine, Azithromycin, Cimetidine, Erythromycin, Ketoconazole, Theophylline, and Pseudoephedrine Pharmacokinetic interaction studies performed with racemic cetirizine demonstrated that cetirizine did not interact with antipyrine, pseudoephedrine, erythrom"
+    }
+   ]
+  },
+  "erythromycin|levocetirizine": {
+   "labels": [
+    {
+     "of": "levocetirizine",
+     "section": "Drug interactions",
+     "set_id": "2787aaa2-5209-f7d5-e063-6294a90a7103",
+     "text": "1 Antipyrine, Azithromycin, Cimetidine, Erythromycin, Ketoconazole, Theophylline, and Pseudoephedrine Pharmacokinetic interaction studies performed with racemic cetirizine demonstrated that cetirizine did not interact with antipyrine, pseudoephedrine, erythrom"
+    }
+   ]
+  },
+  "dicyclomine|digoxin": {
+   "labels": [
+    {
+     "of": "dicyclomine",
+     "section": "Drug interactions",
+     "set_id": "1d9acff5-6e8c-58dd-e063-6394a90a38f2",
+     "text": "5 Effect on Absorption of Other Drugs Anticholinergic agents may affect gastrointestinal absorption of various drugs by affecting on gastrointestinal motility, such as slowly dissolving dosage forms of digoxin; increased serum digoxin concentration may result."
+    }
+   ]
+  },
+  "ondansetron|tramadol": {
+   "labels": [
+    {
+     "of": "ondansetron",
+     "section": "Drug interactions",
+     "set_id": "1b9c2d9f-62a8-4d26-a041-a598bc59e300",
+     "text": "4 Tramadol Although there are no data on pharmacokinetic drug interactions between ondansetron and tramadol, data from two small trials indicate that concomitant use of ondansetron may result in reduced analgesic activity of tramadol."
+    }
+   ]
+  },
+  "methotrexate|ondansetron": {
+   "labels": [
+    {
+     "of": "ondansetron",
+     "section": "Drug interactions",
+     "set_id": "1b9c2d9f-62a8-4d26-a041-a598bc59e300",
+     "text": "In a crossover trial in 76 pediatric patients, intravenous ondansetron did not increase blood levels of high-dose methotrexate."
+    }
+   ]
+  },
+  "erythromycin|fluconazole": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Contraindications",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Coadministration of other drugs known to prolong the QT interval and which are metabolized via the enzyme CYP3A4 such as erythromycin, pimozide, and quinidine are contraindicated in patients receiving fluconazole."
+    }
+   ]
+  },
+  "fluconazole|ibuprofen": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Similarly, the C max and AUC of the pharmacologically active isomer [S-(+)-ibuprofen] were increased by 15% and 82%, respectively, when fluconazole was coadministered with racemic ibuprofen (400 mg) compared to administration of racemic ibuprofen alone."
+    }
+   ]
+  },
+  "diclofenac|fluconazole": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": ", naproxen, lornoxicam, meloxicam, diclofenac)."
+    }
+   ]
+  },
+  "fluconazole|naproxen": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": ", naproxen, lornoxicam, meloxicam, diclofenac)."
+    }
+   ]
+  },
+  "fluconazole|losartan": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Losartan : Fluconazole inhibits the metabolism of losartan to its active metabolite (E-31 74) which is responsible for most of the angiotensin II-receptor antagonism which occurs during treatment with losartan."
+    }
+   ]
+  },
+  "amlodipine|fluconazole": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Calcium channel blockers : Certain calcium channel antagonists (nifedipine, isradipine, amlodipine, verapamil, and felodipine) are metabolized by CYP3A4."
+    }
+   ]
+  },
+  "fluconazole|hydrochlorothiazide": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Hydrochlorothiazide: Concomitant oral administration of 100 mg fluconazole and 50 mg hydrochlorothiazide for 10 days in 13 normal volunteers resulted in a significant increase in fluconazole AUC and C max compared to fluconazole given alone."
+    }
+   ]
+  },
+  "atorvastatin|fluconazole": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "HMG-CoA reductase inhibitors : The risk of myopathy and rhabdomyolysis increases when fluconazole is coadministered with HMG-CoA reductase inhibitors metabolized through CYP3A4, such as atorvastatin and simvastatin, or through CYP2C9, such as fluvastatin (dec"
+    }
+   ]
+  },
+  "azithromycin|fluconazole": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": ") Azithromycin: An open-label, randomized, three-way crossover study in 18 healthy subjects assessed the effect of a single 800 mg oral dose of fluconazole on the pharmacokinetics of a single 1200 mg oral dose of azithromycin as well as the effects of azithro"
+    }
+   ]
+  },
+  "fluconazole|theophylline": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Theophylline: The pharmacokinetics of theophylline were determined from a single intravenous dose of aminophylline (6 mg/kg) before and after the oral administration of fluconazole 200 mg daily for 14 days in 16 normal male volunteers."
+    }
+   ]
+  },
+  "antacid|fluconazole": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Antacid: Administration of Maalox ® (20 mL) to 14 normal male volunteers immediately prior to a single dose of fluconazole 100 mg had no effect on the absorption or elimination of fluconazole."
+    }
+   ]
+  },
+  "amiodarone|fluconazole": {
+   "labels": [
+    {
+     "of": "fluconazole",
+     "section": "Drug interactions",
+     "set_id": "068623f9-0f87-50bc-e063-6294a90aea00",
+     "text": "Amiodarone : Concomitant administration of fluconazole with amiodarone may increase QT prolongation."
+    }
+   ]
+  },
+  "cotrimoxazole|warfarin": {
+   "labels": [
+    {
+     "of": "cotrimoxazole",
+     "section": "Drug interactions",
+     "set_id": "08500fcb-dbec-4ac2-91c3-189d27907ec0",
+     "text": "Warfarin Monitor prothrombin time and INR It has been reported that sulfamethoxazole and trimethoprim may prolong the prothrombin time in patients who are receiving the anticoagulant warfarin (a CYP2C9 substrate)."
+    }
+   ]
+  },
+  "cotrimoxazole|metformin": {
+   "labels": [
+    {
+     "of": "cotrimoxazole",
+     "section": "Drug interactions",
+     "set_id": "08500fcb-dbec-4ac2-91c3-189d27907ec0",
+     "text": ", metformin)."
+    }
+   ]
+  },
+  "cotrimoxazole|digoxin": {
+   "labels": [
+    {
+     "of": "cotrimoxazole",
+     "section": "Drug interactions",
+     "set_id": "08500fcb-dbec-4ac2-91c3-189d27907ec0",
+     "text": "Digoxin Monitor serum digoxin levels Increased digoxin blood levels can occur with concomitant sulfamethoxazole and trimethoprim therapy, especially in elderly patients."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "cotrimoxazole|methotrexate": {
+   "labels": [
+    {
+     "of": "cotrimoxazole",
+     "section": "Drug interactions",
+     "set_id": "08500fcb-dbec-4ac2-91c3-189d27907ec0",
+     "text": "Methotrexate Avoid concurrent use Sulfonamides can also displace methotrexate from plasma protein binding sites and can compete with the renal transport of methotrexate, thus increasing free methotrexate concentrations."
+    }
+   ]
+  },
+  "erythromycin|prednisolone": {
+   "labels": [
+    {
+     "of": "erythromycin",
+     "section": "Drug interactions",
+     "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+     "text": "There have been spontaneous or published reports of CYP3A based interactions of erythromycin with cyclosporine, carbamazepine, tacrolimus, alfentanil, disopyramide, rifabutin, quinidine, methyl-prednisolone, cilostazol, vinblastine and bromocriptine."
+    }
+   ]
+  },
+  "digoxin|erythromycin": {
+   "labels": [
+    {
+     "of": "erythromycin",
+     "section": "Drug interactions",
+     "set_id": "0277341c-8513-4317-9334-c242f97630c1",
+     "text": "Concomitant administration of erythromycin and digoxin has been reported to result in elevated digoxin serum levels."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Captopril 58% 39% Clarithromycin NA 70% Dronedarone NA 150% Gentamicin 129-212% NA Erythromycin 100% NA Itraconazole 80% NA Lapatinib NA 180% Propafenone NA 60-270% Quinidine 100% NA Ranolazine 50% NA Ritonavir NA 86% Telaprevir 50% 85% Tetracycline 100% NA V"
+    }
+   ]
+  },
+  "amiodarone|clopidogrel": {
+   "labels": [
+    {
+     "of": "amiodarone",
+     "section": "Drug interactions",
+     "set_id": "51772745-9ea9-42cd-97e6-7266f41ae3ca",
+     "text": "Clopidogrel , an inactive thienopyridine prodrug, is metabolized in the liver by CYP3A to an active metabolite."
+    }
+   ]
+  },
+  "amiodarone|digoxin": {
+   "labels": [
+    {
+     "of": "amiodarone",
+     "section": "Drug interactions",
+     "set_id": "51772745-9ea9-42cd-97e6-7266f41ae3ca",
+     "text": "Cardiovasculars: Cardiac glycosides : In patients receiving digoxin therapy, administration of oral amiodarone regularly results in an increase in serum digoxin concentration that may reach toxic levels with resultant clinical toxicity."
+    },
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "2 Pharmacokinetic Drug Interactions Digoxin concentrations increased greater than 50% Digoxin Serum Concentration Increase Digoxin AUC Increase Recommendations Amiodarone 70% NA Measure serum digoxin concentrations before initiating concomitant drugs."
+    }
+   ]
+  },
+  "amiodarone|methotrexate": {
+   "labels": [
+    {
+     "of": "amiodarone",
+     "section": "Drug interactions",
+     "set_id": "51772745-9ea9-42cd-97e6-7266f41ae3ca",
+     "text": "In addition to the interactions noted above, chronic (> 2 weeks) oral amiodarone administration impairs metabolism of phenytoin, dextromethorphan, and methotrexate."
+    }
+   ]
+  },
+  "digoxin|ibuprofen": {
+   "labels": [
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "digoxin|metformin": {
+   "labels": [
+    {
+     "of": "digoxin",
+     "section": "Drug interactions",
+     "set_id": "42d079a7-def1-4220-b71f-db2651966ffe",
+     "text": "Conivaptan 33% 43% Diltiazem 20% NA Indomethacin 40% NA Mirabegron 29% 27% Nefazodone 27% 15% Nifedipine 45% NA Propantheline 24% 24% Quinine NA 33% Rabeprazole 29% 19% Saquinavir 27% 49% Spironolactone 25% NA Telmisartan 20 to 49% NA Tricagrelor 31% 28% Tolv"
+    }
+   ]
+  },
+  "aspirin|methotrexate": {
+   "labels": [
+    {
+     "of": "methotrexate",
+     "section": "Drug interactions",
+     "set_id": "0d63ba29-b692-41b4-87e8-351265c8273f",
+     "text": ", dapsone, pemetrexed, pyrimethamine and sulfonamides) • Aspirin and other nonsteroidal anti-inflammatory drugs Unexpectedly severe and fatal gastrointestinal toxicity can occur with concomitant administration of methotrexate (primarily at high-dose) and nonst"
+    }
+   ]
+  },
+  "folic|methotrexate": {
+   "labels": [
+    {
+     "of": "methotrexate",
+     "section": "Drug interactions",
+     "set_id": "0d63ba29-b692-41b4-87e8-351265c8273f",
+     "text": "Folic Acid Coadministration of methotrexate with folic acid or its derivatives decreases the clinical effectiveness of methotrexate in patients with neoplastic diseases."
+    }
+   ]
+  },
+  "fluoxetine|insulin": {
+   "labels": [
+    {
+     "of": "insulin",
+     "section": "Drug interactions",
+     "set_id": "0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae",
+     "text": "7 DRUG INTERACTIONS Table 6 includes clinically significant drug interactions with BASAGLAR Table 6: Clinically Significant Drug Interactions with BASAGLAR Drugs That May Increase the Risk of Hypoglycemia Drugs: Antidiabetic agents, ACE inhibitors, angiotensin"
+    }
+   ]
+  },
+  "insulin|lithium": {
+   "labels": [
+    {
+     "of": "insulin",
+     "section": "Drug interactions",
+     "set_id": "0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae",
+     "text": "Drugs That May Increase or Decrease the Blood Glucose Lowering Effect of BASAGLAR Drugs: Alcohol, beta-blockers, clonidine, and lithium salts."
+    }
+   ]
+  },
+  "alcohol|insulin": {
+   "labels": [
+    {
+     "of": "insulin",
+     "section": "Drug interactions",
+     "set_id": "0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae",
+     "text": "Drugs That May Increase or Decrease the Blood Glucose Lowering Effect of BASAGLAR Drugs: Alcohol, beta-blockers, clonidine, and lithium salts."
+    }
+   ]
+  }
+ }
+}
