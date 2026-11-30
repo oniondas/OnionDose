@@ -80,3 +80,8 @@ test('deterministic', () => {
   const t = 'Dolo 650 teen baar aur Combiflam';
   assert.deepStrictEqual(D.analyse(t), D.analyse(t));
 });
+
+test('filler words before a brand ("uh Telma 40") do not change which brand is heard', () => {
+  const r = D.analyse('papa takes uh Telma 40 in the morning, umm Dytor 10', 'en');
+  assert.deepStrictEqual(r.items.map(i => i.name).sort(), ['Dytor 10', 'Telma 40']);
+});

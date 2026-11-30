@@ -6,7 +6,7 @@ Voice-first medicine safety for Indian homes. Speak the shelf in Hinglish, Hindi
 
 ![OnionDose finds three paracetamols in Papa's list](docs/img/check.jpg)
 
-`docker compose up` → http://localhost:3000 · 19 tests · 83 brands · 73 salts · 20 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
+`docker compose up` → http://localhost:3000 · 20 tests · 42-list benchmark · 83 brands · 73 salts · 20 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
 
 ## The problem
 
@@ -86,6 +86,31 @@ flowchart TD
   H -- no --> OK["Logged with the time<br/>one tap sends the log to family"]
 ```
 
+## Benchmark
+
+42 dictated medicine lists, each hand-labelled with the brands said and the clash rules a pharmacist would want raised: Hinglish, Devanagari Hindi, Bengali, misspellings ("ecospirin", "combiflem"), noisy talk with fillers and self-corrections, and safe lists that must stay quiet. Run it yourself:
+
+```bash
+npm run bench   # node bench/run.js --md, writes bench/RESULTS.md
+```
+
+| Set | Lists | Brand recall | Brand precision | Brand → salt | Clash recall | Clash precision | Fully right |
+|---|---|---|---|---|---|---|---|
+| hinglish | 18 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 18/18 |
+| hindi | 5 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 5/5 |
+| bengali | 3 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 3/3 |
+| misspelled | 5 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 5/5 |
+| noisy | 3 | 100.0% | 90.0% | 100.0% | 100.0% | 66.7% | 2/3 |
+| safe | 8 | 100.0% | 100.0% | 100.0% | n/a | n/a | 8/8 |
+| **All** | 42 | 100.0% | 99.0% | 100.0% | 100.0% | 96.9% | 41/42 |
+
+- **False alarms on safe lists:** 0 of 8 (no stop or caution warning on a safe list, including everyday words like "pan masala" and "do glass paani").
+- **Speed:** about 1.5 ms per check (median, Node 22, 2,100 runs); 95th percentile under 4 ms.
+- **Cost per check:** ₹0. No API call, no model, no server work beyond serving the page.
+- **What it still gets wrong:** self-corrections. "Telma 40, no no sorry Telma H" is read as both tablets, so it raises a duplicate-salt warning. That errs toward warning, not silence; a correction rule is on the roadmap.
+- **Found by the benchmark and fixed:** a filler before a brand ("uh Telma 40") was heard as a different Telma. Filler words now never start a brand name, with a regression test.
+- **Honest caveat:** the lists and labels were written by the builder from the cited sources, not by an independent pharmacist, and the set is small. It shows the engine does what it claims on realistic dictation; it is not a clinical validation. Pharmacist review is step one of the roadmap.
+
 ## The 20 rules
 
 Written by hand from the linked pages. Every warning in the app shows its rule ID and source.
@@ -134,7 +159,7 @@ Try it: pick a language, tap an example or dictate with Wispr Flow, press **Chec
 ## Tests
 
 ```bash
-npm test   # 19 tests, node:test, no dependencies
+npm test   # 20 tests, node:test, no dependencies
 ```
 
 Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplicate-vs-pair logic, no false alarms on safe lists or everyday words ("pan masala", "do glass paani"), spoken strengths ("Telma 80"), 1-0-1 dosing, misspellings, vague names ("BP ki goli" → asks for the name on the strip), and that every rule has a source and text in all three languages. The Today tests cover reading looks and food words, "which tablet" narrowing (and refusing to guess), the 4-point check refusing a second dose or a held tablet, spoken answers ("haan" is not enough for the strip), danger words in three scripts, and the calendar file.
@@ -150,7 +175,7 @@ Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplic
 
 ## Roadmap
 
-1. **Pharmacist review** of the 20 rules and the top 500 brands (the table is data, `public/data.js`, so this needs no code change).
+1. **Pharmacist review** of the 20 rules, the top 500 brands and a pharmacist-labelled benchmark (the table is data, `public/data.js`, so this needs no code change).
 2. **Family sharing**: the son in Bengaluru sees Papa's taken log live, not only by WhatsApp.
 3. **Photo check** of the strip and the prescription (needs a vision model; opt-in, with a key).
 4. **Chemist-counter and ASHA home-visit mode**: one tablet, many households, the same 20 rules.

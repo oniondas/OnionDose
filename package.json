@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "Say every medicine in the house. OnionDose reads the salt inside each Indian brand and catches dangerous mixes, in Hindi, Bengali or English.",
   "main": "server.js",
-  "scripts": { "start": "node server.js", "test": "node --test test/dose.test.js test/today.test.js" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/dose.test.js test/today.test.js",
+    "bench": "node bench/run.js --md"
+  },
   "license": "MIT",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

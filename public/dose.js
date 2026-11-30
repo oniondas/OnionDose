@@ -71,6 +71,7 @@
 
   // Words that never start a medicine name (avoid "do" = two, "pan" = betel leaf, etc.)
   const STOP = new Set(['do', 'aur', 'and', 'ka', 'ki', 'ke', 'ko', 'se', 'me', 'mein', 'hai', 'hain', 'the', 'a', 'is', 'of', 'to', 'in', 'on', 'at', 'baar', 'bar', 'din', 'goli', 'tablet', 'subah', 'raat', 'shaam',
+    'uh', 'um', 'umm', 'hmm', 'er', 'erm', 'so', 'okay', 'ok', 'acha', 'achha', 'matlab', 'woh', 'wo',
     'और', 'की', 'का', 'के', 'को', 'से', 'में', 'है', 'हैं', 'আর', 'এবং', 'ও', 'কে', 'থেকে']);
 
   function matchAt(tokens, i) {
