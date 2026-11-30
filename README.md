@@ -6,7 +6,7 @@ Voice-first medicine safety for Indian homes. Speak the shelf in Hinglish, Hindi
 
 ![OnionDose finds three paracetamols in Papa's list](docs/img/check.jpg)
 
-`docker compose up` → http://localhost:3000 · 24 tests · 58-list benchmark · 91 brands · 81 salts · 32 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
+`docker compose up` → http://localhost:3000 · 25 tests · 71-list benchmark · 91 brands · 81 salts · 38 sourced rules · built for Scaler × Wispr Flow *India Runs on Voice*, Round 2 (Healthcare access)
 
 ## The problem
 
@@ -20,7 +20,7 @@ OnionDose then:
 
 1. **Hears the brands**: 83 common Indian brands → 73 salts with strengths, matched in Latin, Devanagari and Bengali script, tolerant of misspellings ("ecospirin") and sound-alikes ("ज़ीरोडोल पी" → Zerodol P). It also picks up who the list is for, how often ("teen baar", "1-0-1", "har 6 ghante"), and when ("subah", "raat ko", "khali pet").
 2. **Reveals the salt inside each one**, so you see why it matters.
-3. **Checks them against each other** with 30 hand-written rules (plus DDInter and a "not verified" fail-safe): stacked paracetamol over the 4 g/day limit, the same salt in two brands, two NSAIDs, painkiller + BP tablet (+ water pill: the "triple whammy"), NSAIDs with blood thinners, sildenafil with nitrates, tramadol with antidepressants, sedatives with opioids or alcohol, metronidazole with alcohol, clarithromycin with atorvastatin, omeprazole weakening clopidogrel, thyroid tablet with calcium/iron/antacids, and more.
+3. **Checks them against each other** with 36 hand-written rules (plus DDInter and a "not verified" fail-safe): stacked paracetamol over the 4 g/day limit, the same salt in two brands, two NSAIDs, painkiller + BP tablet (+ water pill: the "triple whammy"), NSAIDs with blood thinners, sildenafil with nitrates, tramadol with antidepressants, sedatives with opioids or alcohol, metronidazole with alcohol, clarithromycin with atorvastatin, omeprazole weakening clopidogrel, thyroid tablet with calcium/iron/antacids, and more.
 4. **Explains every warning** in the user's language with one clear action, **names its source** (NHS medicine pages or the FDA label) and the rule ID that fired.
 5. **Builds a safer day**: thyroid tablet on waking, calcium moved 4 hours away, risky medicines marked *hold: ask the doctor first*.
 6. **Reads it aloud**, sends it to family on WhatsApp, or prints a sheet for the doctor.
@@ -36,7 +36,7 @@ flowchart LR
   B --> C["Normalise<br/>scripts, digits, 1-0-1"]
   C --> D["Find brands<br/>exact → sound skeleton → 1 edit"]
   D --> E["Brand → salt → class<br/>strength, how often, when, looks"]
-  E --> R{"30 clash rules<br/>NHS / FDA sourced"}
+  E --> R{"36 clash rules<br/>NHS / FDA sourced"}
   R --> W["Warnings<br/>one action each, in your language"]
   R --> S["Safer daily schedule<br/>hold: ask the doctor"]
   S --> T["Today screen<br/>for the elder"]
@@ -118,16 +118,16 @@ Built after a real test: "Papa Warfarin 2 mg daily... Metronidazole 400, 3 times
 - **High-risk medicines are never cleared unchecked.** With warfarin, digoxin, lithium, methotrexate, insulin, theophylline or amiodarone, any pair no rule has checked is shown as "Not verified, not cleared. Ask the pharmacist", never "no clashes".
 - **Vague tablets.** "Khoon patla karne wali goli", "BP ki goli", "dard ki goli": OnionDose lists what it could be from the brand table, asks the family to read the strip, and can raise a *possible* clash with the rest of the list. It never clears one.
 - **Dosing talk.** "3 times", "TDS", "daily", "roz" and how-often said in the next clause ("Metronidazole 400, 3 times") are read.
-- **Interaction database, no server.** `tools/build-ddinter.js` downloads [DDInter 2.0](https://ddinter.scbdd.com/) once at build time, keeps only pairs between the 81 salts OnionDose knows (1,328 pairs, 47 KB), and writes `public/ddinter.js`. The phone looks pairs up locally: offline, ₹0, no hosting beyond static files. A pair no OnionDose rule covers but DDInter rates **Major** is shown as "ask first" with DDInter as the source. `tools/audit-ddinter.js` writes [bench/DDINTER_AUDIT.md](bench/DDINTER_AUDIT.md): of 69 Major pairs, OnionDose's own plain-language rules catch 40; the other 29 are caught through DDInter and are the to-do list for new rules. 10 India-only salts (aceclofenac, nimesulide, etoricoxib, domperidone, gliclazide, ...) are not in DDInter and rely on OnionDose's class rules.
+- **Interaction database, no server.** `tools/build-ddinter.js` downloads [DDInter 2.0](https://ddinter.scbdd.com/) once at build time, keeps only pairs between the 81 salts OnionDose knows (1,328 pairs, 47 KB), and writes `public/ddinter.js`. The phone looks pairs up locally: offline, ₹0, no hosting beyond static files. A pair no OnionDose rule covers but DDInter rates **Major** is shown as "ask first" with DDInter as the source. `tools/audit-ddinter.js` writes [bench/DDINTER_AUDIT.md](bench/DDINTER_AUDIT.md): of 69 Major pairs, OnionDose's own plain-language rules now catch 65. The last 4 (amiodarone + dexamethasone, clopidogrel + rabeprazole, fluconazole + glimepiride, theophylline + tramadol) are still caught through DDInter. 10 India-only salts (aceclofenac, nimesulide, etoricoxib, domperidone, gliclazide, ...) are not in DDInter and rely on OnionDose's class rules.
 - **Weekly refresh.** A GitHub Action rebuilds the index, runs the tests and the benchmark, and refuses to commit if any dangerous clash is missed.
-- **FDA label cross-check.** `tools/build-fda.js` reads the US FDA label of 63 of our salts from [openFDA](https://open.fda.gov/) (public domain) at build time: the Contraindications and Drug Interactions sections, and "Do not use" / "Ask a doctor or pharmacist" on over-the-counter labels. It lists every pair of our salts a label names and whether OnionDose warns about it, in [bench/FDA_AUDIT.md](bench/FDA_AUDIT.md). It is an audit, not a runtime source, because a label naming a drug is not always a warning. Four new rules came straight from it, each citing its label: SSRI with aspirin, blood thinners or NSAIDs (bleeding); two drowsy allergy tablets (cetirizine and levocetirizine are the same medicine); clarithromycin, erythromycin or fluconazole raising alprazolam or amlodipine; alcohol with glimepiride or insulin (low sugar). Five benchmark lists test them.
+- **FDA label cross-check.** `tools/build-fda.js` reads the US FDA label of 63 of our salts from [openFDA](https://open.fda.gov/) (public domain) at build time: the Contraindications and Drug Interactions sections, and "Do not use" / "Ask a doctor or pharmacist" on over-the-counter labels. It lists every pair of our salts a label names and whether OnionDose warns about it, in [bench/FDA_AUDIT.md](bench/FDA_AUDIT.md). It is an audit, not a runtime source, because a label naming a drug is not always a warning. Ten new rules came from it and the DDInter audit, each citing its FDA label, including: SSRI with aspirin, blood thinners or NSAIDs (bleeding); two drowsy allergy tablets (cetirizine and levocetirizine are the same medicine); clarithromycin, erythromycin or fluconazole raising alprazolam or amlodipine; alcohol with glimepiride or insulin (low sugar); ciprofloxacin with diabetes medicines or steroids; methotrexate with PPIs; ondansetron with SSRIs or tramadol. Each has a benchmark list.
 - **Licences.** Code: MIT. `public/ddinter.js` is derived from DDInter and is **CC BY-NC-SA 4.0** (non-commercial, attribution, share-alike). A commercial launch would need a licensed source instead.
 - **Still needed for real accuracy:** brand → salt from official Indian lists (CDSCO, Jan Aushadhi) instead of a hand-built table, and a pharmacist reviewing the rules and the benchmark labels. Until then the labels are the builder's, from the cited sources.
 - **On semantic models:** the understanding layer stays deterministic. An in-browser embedding model would add a download of tens of MB, change answers between versions, and could map a description to the wrong drug with confidence; for a safety check every match must be explainable. It is on the roadmap as an opt-in suggester that only proposes candidates for the family to confirm from the strip.
 
 ## Benchmark
 
-58 dictated medicine lists, each hand-labelled with the brands said and the clash rules a pharmacist would want raised: Hinglish, Devanagari Hindi, Bengali, misspellings ("ecospirin", "combiflem"), noisy talk with fillers and self-corrections, and safe lists that must stay quiet. Run it yourself:
+71 dictated medicine lists, each hand-labelled with the brands said and the clash rules a pharmacist would want raised: Hinglish, Devanagari Hindi, Bengali, misspellings ("ecospirin", "combiflem"), noisy talk with fillers and self-corrections, and safe lists that must stay quiet. Run it yourself:
 
 ```bash
 npm run bench   # node bench/run.js --md, writes bench/RESULTS.md
@@ -135,23 +135,23 @@ npm run bench   # node bench/run.js --md, writes bench/RESULTS.md
 
 | Set | Lists | Brand recall | Brand precision | Brand → salt | Clash recall | Clash precision | Fully right |
 |---|---|---|---|---|---|---|---|
-| hinglish | 24 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 24/24 |
+| hinglish | 28 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 28/28 |
 | hindi | 5 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 5/5 |
 | bengali | 3 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 3/3 |
 | misspelled | 5 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 5/5 |
-| noisy | 3 | 100.0% | 90.0% | 100.0% | 100.0% | 66.7% | 2/3 |
-| high-risk | 10 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 10/10 |
-| safe | 8 | 100.0% | 100.0% | 100.0% | n/a | n/a | 8/8 |
-| **All** | 58 | 100.0% | 99.2% | 100.0% | 100.0% | 97.9% | 57/58 |
+| noisy | 6 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 6/6 |
+| high-risk | 12 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 12/12 |
+| safe | 12 | 100.0% | 100.0% | 100.0% | n/a | n/a | 12/12 |
+| **All** | 71 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 71/71 |
 
-- **False alarms on safe lists:** 0 of 8 (no stop or caution warning on a safe list, including everyday words like "pan masala" and "do glass paani").
-- **Speed:** about 2 ms per check (median, Node 22, 2,900 runs); 95th percentile under 7 ms.
+- **False alarms on safe lists:** 0 of 12 (no stop or caution warning on a safe list, including everyday words like "pan masala" and "do glass paani").
+- **Speed:** about 2 ms per check (median, Node 22, 3,550 runs); 95th percentile under 6 ms.
 - **Cost per check:** ₹0. No API call, no model, no server work beyond serving the page.
-- **What it still gets wrong:** self-corrections. "Telma 40, no no sorry Telma H" is read as both tablets, so it raises a duplicate-salt warning. That errs toward warning, not silence; a correction rule is on the roadmap.
+- **Self-corrections:** "Telma 40, no no sorry Telma H" now keeps only Telma H (also "नहीं नहीं", "না না"), while "sorry, bhool gaya, Dolo bhi" still adds Dolo. Three noisy lists test this.
 - **Found by the benchmark and fixed:** a filler before a brand ("uh Telma 40") was heard as a different Telma. Filler words now never start a brand name, with a regression test.
-- **Honest caveat:** the lists and labels were written by the builder from the cited sources, not by an independent pharmacist, and the set is small. It shows the engine does what it claims on realistic dictation; it is not a clinical validation. Pharmacist review is step one of the roadmap.
+- **Honest caveat:** the lists and labels were written by the builder from the cited sources, not by an independent pharmacist, and the rules were written by the same hand, so 100% here means the engine does what the rules say on realistic dictation. It is not a clinical validation. Pharmacist review is step one of the roadmap.
 
-## The 32 rules
+## The 38 rules
 
 Written by hand from the linked pages. Every warning in the app shows its rule ID and source.
 
@@ -180,6 +180,12 @@ Written by hand from the linked pages. Every warning in the app shows its rule I
 | `antihistamine_double` | caution | Two drowsy allergy tablets (cetirizine + levocetirizine are the same medicine) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2787aaa2-5209-f7d5-e063-6294a90a7103) |
 | `cyp3a_raise` | caution | Clarithromycin, erythromycin or fluconazole raising alprazolam or amlodipine | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=29477df1-68aa-44b3-bf9e-80ecff6ce879) |
 | `alcohol_sugar` | caution | Alcohol with glimepiride or insulin (low sugar) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1f102e4c-1954-4f17-8c60-4dad79f25a25) |
+| `quinolone_sugar` | caution | Ciprofloxacin or ofloxacin with glimepiride or insulin (sugar swings) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1bb1d26e-fad0-4338-8948-3f095d5817a6) |
+| `quinolone_steroid` | caution | Ciprofloxacin or ofloxacin with a steroid (torn tendon) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1bb1d26e-fad0-4338-8948-3f095d5817a6) |
+| `methotrexate_raise` | caution | Methotrexate with a PPI or amoxicillin (builds up) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0d63ba29-b692-41b4-87e8-351265c8273f) |
+| `statin_azole` | caution | Fluconazole with atorvastatin (muscle damage) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=01eadde8-37f3-4474-995f-22c1a65adf12) |
+| `ondansetron_serotonin` | caution | Ondansetron with SSRIs, tramadol or lithium (serotonin syndrome) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1b9c2d9f-62a8-4d26-a041-a598bc59e300) |
+| `alcohol_metformin` | caution | Alcohol with metformin (lactic acidosis) | [FDA label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=056072d8-6228-4914-831d-ee7c0661b742) |
 | `ddinter_major` | caution | A pair no rule covers that DDInter rates Major: "ask first" | [DDInter](https://ddinter.scbdd.com/) |
 | `high_risk_unchecked` | caution | A high-risk medicine (warfarin, insulin, digoxin, lithium, ...) with a pair nothing checked: "not verified, ask the pharmacist" | [NHS](https://www.nhs.uk/medicines/) |
 | `clarithro_statin` | stop | Clarithromycin with atorvastatin / simvastatin | [NHS](https://www.nhs.uk/medicines/atorvastatin/) |
@@ -227,10 +233,10 @@ Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplic
 
 ## Roadmap
 
-1. **Pharmacist review** of the 32 rules, the top 500 brands and a pharmacist-labelled benchmark (the table is data, `public/data.js`, so this needs no code change).
+1. **Pharmacist review** of the 38 rules, the top 500 brands and a pharmacist-labelled benchmark (the table is data, `public/data.js`, so this needs no code change).
 2. **Family sharing**: the son in Bengaluru sees Papa's taken log live, not only by WhatsApp.
 3. **Photo check** of the strip and the prescription (needs a vision model; opt-in, with a key).
-4. **Chemist-counter and ASHA home-visit mode**: one tablet, many households, the same 32 rules.
+4. **Chemist-counter and ASHA home-visit mode**: one tablet, many households, the same 38 rules.
 
 ## Demo film
 

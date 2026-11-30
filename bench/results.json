@@ -1,32 +1,20 @@
 {
   "summary": {
-    "cases": 58,
+    "cases": 71,
     "brandRecall": "100.0%",
-    "brandPrecision": "99.2%",
+    "brandPrecision": "100.0%",
     "saltAccuracy": "100.0%",
     "clashRecall": "100.0%",
-    "clashPrecision": "97.9%",
-    "falseAlarmsOnSafeLists": "0/8",
-    "fullyRight": "57/58",
+    "clashPrecision": "100.0%",
+    "falseAlarmsOnSafeLists": "0/12",
+    "fullyRight": "71/71",
     "latencyMs": {
-      "p50": 1.966,
-      "p95": 6.242
+      "p50": 1.734,
+      "p95": 5.466
     },
     "costPerCheckINR": 0,
-    "stopMissed": "0/19",
+    "stopMissed": "0/20",
     "node": "v22.23.5"
   },
-  "misses": [
-    {
-      "id": "nz01",
-      "missedBrands": [],
-      "extraBrands": [
-        "Telma 40"
-      ],
-      "missedRules": [],
-      "extraRules": [
-        "dup_salt"
-      ]
-    }
-  ]
+  "misses": []
 }
