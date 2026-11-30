@@ -6,7 +6,9 @@
 const fs = require('fs');
 const path = require('path');
 const D = require('../public/dose.js');
-const { BRANDS, SALTS } = require('../public/data.js');
+const { BRANDS, SALTS, RULES } = require('../public/data.js');
+const SEV = Object.fromEntries(RULES.map(r => [r.id, r.severity]));
+let stopWant = 0, stopMiss = 0;
 
 const cases = JSON.parse(fs.readFileSync(path.join(__dirname, 'cases.json'), 'utf8'));
 const saltsOf = name => {
@@ -31,6 +33,7 @@ for (const c of cases) {
   const bFN = want.length - bTP;
   let saltOK = 0;
   r.items.filter(i => want.includes(i.name)).forEach(i => { if (i.salts.map(s => s.id).sort().join('+') === saltsOf(i.name)) saltOK++; });
+  wantR.filter(x => SEV[x] === 'stop').forEach(x => { stopWant++; if (!ruleGot.includes(x)) stopMiss++; });
   const rTP = wantR.filter(x => ruleGot.includes(x)).length;
   const rFP = ruleGot.filter(x => !wantR.includes(x) && !allow.includes(x)).length;
   const rFN = wantR.length - rTP;
@@ -65,9 +68,10 @@ const summary = {
   cases: all.cases, brandRecall: P(all.bTP, all.bTP + all.bFN), brandPrecision: P(all.bTP, all.bTP + all.bFP), saltAccuracy: P(all.saltOK, all.saltN),
   clashRecall: P(all.rTP, all.rTP + all.rFN), clashPrecision: P(all.rTP, all.rTP + all.rFP),
   falseAlarmsOnSafeLists: `${all.safeAlarm}/${all.safe}`, fullyRight: `${all.exact}/${all.cases}`,
-  latencyMs: { p50: +pct(0.5).toFixed(3), p95: +pct(0.95).toFixed(3) }, costPerCheckINR: 0, node: process.version
+  latencyMs: { p50: +pct(0.5).toFixed(3), p95: +pct(0.95).toFixed(3) }, costPerCheckINR: 0, stopMissed: stopMiss + '/' + stopWant, node: process.version
 };
 const text = [lines.join('\n'), '',
+  `Dangerous (stop-level) clashes missed: ${stopMiss} of ${stopWant}`,
   `False alarms on safe lists (any stop or caution warning): ${summary.falseAlarmsOnSafeLists}`,
   `Time per check on this machine: median ${summary.latencyMs.p50} ms, 95th percentile ${summary.latencyMs.p95} ms (Node ${process.version}, ${times.length} runs)`,
   'Cost per check: ₹0 (runs in the browser, no API calls)', '',
