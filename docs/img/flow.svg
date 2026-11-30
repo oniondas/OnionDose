@@ -41,7 +41,7 @@
   <!-- engine -->
   <rect x="320" y="80" width="300" height="384" rx="14" class="box"/>
   <text x="340" y="110" class="t">dose.js engine</text>
-  <text x="340" y="130" class="s">deterministic, same words in, same answer out</text>
+  <text x="340" y="130" class="s">deterministic: same words, same answer</text>
   <rect x="340" y="148" width="260" height="56" rx="10" class="soft"/>
   <text x="356" y="172" class="t" style="font-size:14px">1  Normalise</text>
   <text x="356" y="192" class="s">scripts, digits, "1-0-1", "har 6 ghante"</text>
