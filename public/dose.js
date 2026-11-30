@@ -188,7 +188,7 @@
     n.split(/\s*,\s*|\n+/).map(s => s.trim()).filter(Boolean).forEach((cl, ci) => {
       cl.split(/\s+(?:aur|and|phir|then|और|फिर|আর|এবং|তারপর)\s+/).map(s => s.trim()).filter(Boolean).forEach(sg => { segs.push(sg); clauseOf.push(cl); });
     });
-    const items = [], unresolved = [];
+    const items = [], unresolved = [], itemSeg = [];
     let person = null;
     for (const [label, words] of PEOPLE) if (has(n, words)) { person = label; break; }
     let alcohol = false;
@@ -202,7 +202,7 @@
         let strength = null;
         const nxt = tokens[i + m.w];
         if (nxt && /^\d+(\.\d+)?$/.test(nxt) && +nxt > 0 && +nxt < 2000) strength = +nxt;
-        found.push({ m, strength, said: tokens.slice(i, i + m.w + (strength ? 1 : 0)).join(' ') });
+        found.push({ m, strength, pos: i, said: tokens.slice(i, i + m.w + (strength ? 1 : 0)).join(' ') });
         i += m.w + (strength ? 1 : 0);
       }
       const cl = clauseOf[si];
@@ -212,9 +212,16 @@
       let slots = segmentSlots(seg).length ? segmentSlots(seg) : segmentSlots(cl);
       if (!slots.length && tail) slots = segmentSlots(tail);
       const pills = pillsPerDose(seg), prn = has(seg, PRN_WORDS) || has(cl, PRN_WORDS);
+      // Self-corrections: "Telma 40, no no sorry Telma H" means Telma H only. A correction word before a medicine
+      // cancels the medicine said just before it (in this segment, or the last one from the segment before).
+      for (let j = found.length - 1; j > 0; j--) if (corrected(tokens, found[j - 1].pos + 1, found[j].pos) && !ADDING.test(tokens.slice(found[j - 1].pos + 1, found[j].pos).join(' '))) found.splice(j - 1, 1);
+      if (found.length && corrected(tokens, 0, found[0].pos) && items.length && itemSeg[itemSeg.length - 1] >= si - 2 && !ADDING.test(seg)) {
+        const gone = items.pop(); itemSeg.pop();
+        if (!slots.length && gone.slots.length) slots = gone.slots.slice();
+      }
       for (const f of found) {
         if (f.m.l.item.type === 'salt' && f.m.l.item.ref === 'alcohol') { alcohol = true; continue; }
-        items.push(Object.assign(makeItem(f, { freq, slots, pills, prn, seg: si }), { looks: looksOf(seg) }));
+        items.push(Object.assign(makeItem(f, { freq, slots, pills, prn }), { looks: looksOf(seg) })); itemSeg.push(si);
       }
       if (!found.length) for (const [kind, words] of VAGUE) if (has(seg, words)) unresolved.push({ kind, said: seg, candidates: candidates(kind).slice(0, 6) });
     });
@@ -228,6 +235,9 @@
     return { items: merged, unresolved, person, alcohol, normalised: n };
   }
 
+  const CORRECTION = /(^| )(sorry|i mean|i meant|no no|nahi nahi|nahin nahin|नहीं नहीं|नहीं सॉरी|सॉरी|না না|সরি|ভুল বললাম)( |$)/;
+  const ADDING = /(^| )(bhool|bhul|bhoola|forgot|also|bhi|भूल|भी|ভুলে|ও)( |$)/;
+  function corrected(tokens, from, to) { return from < to && CORRECTION.test(tokens.slice(from, to).join(' ')); }
   function medIn(seg) { const t = seg.split(' '); for (let i = 0; i < t.length; i++) if (matchAt(t, i)) return true; return false; }
 
   function makeItem(f, ctx) {

@@ -56,5 +56,8 @@
   {"id": "fd02", "cat": "hinglish", "lang": "en", "text": "Bhai Montair LC raat ko, aur chheenk ke liye Cetzine bhi le leta hai", "brands": ["Montair LC", "Cetzine"], "rules": ["antihistamine_double"], "allow": [], "note": "levocetirizine is the active half of cetirizine"},
   {"id": "fd03", "cat": "hinglish", "lang": "en", "text": "Dadi ko Alprax 0.25 raat ko, aur ab Claribid 500 do baar diya hai", "brands": ["Alprax 0.25", "Claribid 500"], "rules": ["cyp3a_raise"], "allow": [], "note": "FDA alprazolam label: clarithromycin raises levels"},
   {"id": "fd04", "cat": "hinglish", "lang": "en", "text": "Chacha Amaryl 1 subah lete hain aur shaam ko daaru bhi", "brands": ["Amaryl 1"], "rules": ["alcohol_sugar"], "allow": [], "note": "FDA glimepiride label: alcohol"},
-  {"id": "fd05", "cat": "hinglish", "lang": "en", "text": "Papa Amlong 5 roz, aur fungal ke liye Forcan 150", "brands": ["Amlong 5", "Forcan 150"], "rules": ["cyp3a_raise"], "allow": [], "note": "FDA fluconazole label: amlodipine is CYP3A4"}
+  {"id": "fd05", "cat": "hinglish", "lang": "en", "text": "Papa Amlong 5 roz, aur fungal ke liye Forcan 150", "brands": ["Amlong 5", "Forcan 150"], "rules": ["cyp3a_raise"], "allow": [], "note": "FDA fluconazole label: amlodipine is CYP3A4"},
+  {"id": "nz04", "cat": "noisy", "lang": "hi", "text": "मम्मी Telma 40 सुबह लेती हैं, नहीं नहीं Telma H, और रात को Dolo 650", "brands": ["Telma H", "Dolo 650"], "rules": [], "allow": [], "note": "Hindi self-correction"},
+  {"id": "nz05", "cat": "noisy", "lang": "en", "text": "Papa Glycomet 500 do baar, sorry bhool gaya, Amlong 5 bhi subah", "brands": ["Glycomet 500", "Amlong 5"], "rules": [], "allow": [], "note": "'sorry, forgot' adds a medicine, it does not correct one"},
+  {"id": "nz06", "cat": "noisy", "lang": "bn", "text": "বাবা Brufen 400 খান, না না Dolo 650, দিনে তিনবার", "brands": ["Dolo 650"], "rules": [], "allow": [], "note": "Bengali self-correction"}
 ]

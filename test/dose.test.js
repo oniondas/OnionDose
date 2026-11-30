@@ -110,3 +110,11 @@ test('a described tablet lists candidates to confirm and can only raise a possib
   const f = r.findings.find(x => x.rule === 'nsaid_bleed');
   assert.ok(f && f.possible && f.severity === 'caution' && /^Possible: /.test(f.text));
 });
+
+test('spoken self-corrections replace the medicine, "sorry, forgot" adds one', () => {
+  const names = t => D.analyse(t, 'en').items.map(i => i.name);
+  assert.deepStrictEqual(names('papa takes Telma 40 in the morning, no no sorry Telma H, and Dytor 10'), ['Telma H', 'Dytor 10']);
+  assert.deepStrictEqual(D.analyse('मम्मी Telma 40 सुबह, नहीं नहीं Telma H', 'hi').items.map(i => i.name + ':' + i.slots), ['Telma H:morning']);
+  assert.deepStrictEqual(names('Dolo 650 sorry Crocin 650 raat ko'), ['Crocin 650']);
+  assert.deepStrictEqual(names('Telma 40, sorry bhool gaya, Dolo 650 bhi'), ['Telma 40', 'Dolo 650']);
+});
