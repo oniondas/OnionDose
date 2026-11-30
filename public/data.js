@@ -273,6 +273,10 @@
       action: { en: 'Ask the doctor for a different antibiotic or a dose check.', hi: 'डॉक्टर से दूसरी एंटीबायोटिक या डोज़ जाँच के लिए पूछिए।', bn: 'ডাক্তারকে অন্য অ্যান্টিবায়োটিক বা ডোজ পরীক্ষার কথা জিজ্ঞেস করুন।' },
       source: { title: 'FDA label, Cipro (ciprofloxacin), boxed interaction with theophylline', url: DM('ciprofloxacin') } },
 
+    { id: 'warfarin_boost', severity: 'stop', when: [['anticoagulant', 'nitroimidazole'], ['anticoagulant', 'macrolide_3a4']],
+      text: { en: '{b} makes warfarin ({a}) much stronger, so the blood can become too thin and bleed.', hi: '{b} वारफेरिन ({a}) का असर बहुत बढ़ा देता है, खून ज़्यादा पतला होकर बह सकता है।', bn: '{b} ওয়ারফারিনের ({a}) প্রভাব অনেক বাড়িয়ে দেয়, রক্ত বেশি পাতলা হয়ে রক্তপাত হতে পারে।' },
+      action: { en: 'Do not start it without telling the doctor about warfarin. The dose or the antibiotic is usually changed, and INR is checked.', hi: 'वारफेरिन के बारे में डॉक्टर को बताए बिना इसे शुरू न करें। अक्सर खुराक या एंटीबायोटिक बदली जाती है और INR जाँचा जाता है।', bn: 'ওয়ারফারিনের কথা ডাক্তারকে না জানিয়ে এটা শুরু করবেন না। সাধারণত ডোজ বা অ্যান্টিবায়োটিক বদলানো হয় আর INR দেখা হয়।' },
+      source: { title: 'NHS: Warfarin, medicines that do not mix well (antibiotics such as metronidazole, clarithromycin); FDA Flagyl label (oral anticoagulants)', url: 'https://www.nhs.uk/medicines/warfarin/' } },
     { id: 'clarithro_statin', severity: 'stop', when: [['macrolide_3a4', 'statin_3a4']],
       text: { en: 'Clarithromycin with {b} can cause serious muscle damage.',
         hi: 'क्लैरिथ्रोमाइसिन के साथ {b} से मांसपेशियों को गंभीर नुकसान हो सकता है।',

@@ -135,7 +135,7 @@ npm run bench   # node bench/run.js --md, writes bench/RESULTS.md
 - **Found by the benchmark and fixed:** a filler before a brand ("uh Telma 40") was heard as a different Telma. Filler words now never start a brand name, with a regression test.
 - **Honest caveat:** the lists and labels were written by the builder from the cited sources, not by an independent pharmacist, and the set is small. It shows the engine does what it claims on realistic dictation; it is not a clinical validation. Pharmacist review is step one of the roadmap.
 
-## The 20 rules
+## The 21 rules
 
 Written by hand from the linked pages. Every warning in the app shows its rule ID and source.
 
@@ -199,10 +199,10 @@ Covers Hinglish, Devanagari and Bengali dictation, every stop-level rule, duplic
 
 ## Roadmap
 
-1. **Pharmacist review** of the 20 rules, the top 500 brands and a pharmacist-labelled benchmark (the table is data, `public/data.js`, so this needs no code change).
+1. **Pharmacist review** of the 21 rules, the top 500 brands and a pharmacist-labelled benchmark (the table is data, `public/data.js`, so this needs no code change).
 2. **Family sharing**: the son in Bengaluru sees Papa's taken log live, not only by WhatsApp.
 3. **Photo check** of the strip and the prescription (needs a vision model; opt-in, with a key).
-4. **Chemist-counter and ASHA home-visit mode**: one tablet, many households, the same 20 rules.
+4. **Chemist-counter and ASHA home-visit mode**: one tablet, many households, the same 21 rules.
 
 ## Demo film
 

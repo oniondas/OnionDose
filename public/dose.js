@@ -102,7 +102,7 @@
   ];
   const FREQ_WORDS = [
     [4, ['char baar', 'chaar baar', '4 baar', 'four times', 'चार बार', 'চারবার', 'চার বার', 'har 6 ghante', 'every 6 hours', 'हर 6 घंटे', 'qid']],
-    [3, ['teen baar', 'tin baar', '3 baar', 'three times', 'thrice', 'तीन बार', 'তিনবার', 'তিন বার', 'har 8 ghante', 'every 8 hours', 'हर 8 घंटे', 'tds', 'tid']],
+    [3, ['teen baar', 'tin baar', '3 baar', '3 times', '3 time', 'teen times', 'तीन टाइम', '3 टाइम', 'three times', 'thrice', 'तीन बार', 'তিনবার', 'তিন বার', 'har 8 ghante', 'every 8 hours', 'हर 8 घंटे', 'tds', 'tid']],
     [2, ['do baar', '2 baar', 'twice', 'two times', 'दो बार', 'দুবার', 'দু বার', 'দুই বার', 'subah shaam', 'subah aur shaam', 'subah aur raat', 'सुबह शाम', 'सुबह और शाम', 'सुबह और रात', 'morning and night', 'morning and evening', 'সকাল বিকেল', 'সকালে আর রাতে', 'bd', 'bid']],
     [1, ['ek baar', 'once', 'एक बार', 'একবার', 'od', 'roz ek']]
   ];

@@ -9,8 +9,8 @@
     "falseAlarmsOnSafeLists": "0/8",
     "fullyRight": "41/42",
     "latencyMs": {
-      "p50": 1.459,
-      "p95": 3.858
+      "p50": 1.594,
+      "p95": 4.154
     },
     "costPerCheckINR": 0,
     "node": "v22.23.5"

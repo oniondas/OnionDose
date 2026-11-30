@@ -85,3 +85,8 @@ test('filler words before a brand ("uh Telma 40") do not change which brand is h
   const r = D.analyse('papa takes uh Telma 40 in the morning, umm Dytor 10', 'en');
   assert.deepStrictEqual(r.items.map(i => i.name).sort(), ['Dytor 10', 'Telma 40']);
 });
+
+test('warfarin with metronidazole is a stop', () => {
+  const r = D.analyse('पापा Warfarin 2 mg tablet daily लेते हैं। Doctor ने Metronidazole 400, 3 times करके prescribe किया है।', 'hi');
+  assert.ok(r.findings.some(f => f.rule === 'warfarin_boost' && f.severity === 'stop'));
+});
