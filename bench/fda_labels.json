@@ -1,6 +1,6 @@
 {
  "source": "US FDA drug labels via openFDA (api.fda.gov), public domain",
- "built": "2026-11-30",
+ "built": "2026-12-07",
  "labels": {
   "paracetamol": {
    "generic": "acetaminophen",
@@ -234,8 +234,8 @@
   },
   "sitagliptin": {
    "generic": "sitagliptin",
-   "set_id": "6a970e80-b753-48fa-9fff-87e7a5044982",
-   "effective": "20250131"
+   "set_id": "58e23b30-451c-f451-e063-6394a90a35a7",
+   "effective": "20261001"
   },
   "prednisolone": {
    "generic": "prednisolone",
@@ -259,8 +259,8 @@
   },
   "cetirizine": {
    "generic": "cetirizine hydrochloride",
-   "set_id": "05324e41-ee3f-0e4b-e063-6294a90a102c",
-   "effective": "20251016"
+   "set_id": "0b116de8-55c5-44dc-b0b6-f5a919e39a65",
+   "effective": "20191001"
   },
   "fexofenadine": {
    "generic": "fexofenadine hydrochloride",
@@ -2712,8 +2712,8 @@
     {
      "of": "sitagliptin",
      "section": "Drug interactions",
-     "set_id": "6a970e80-b753-48fa-9fff-87e7a5044982",
-     "text": "1 Insulin Secretagogues or Insulin Sitagliptin lowers blood glucose in patients with type 2 diabetes mellitus."
+     "set_id": "58e23b30-451c-f451-e063-6394a90a35a7",
+     "text": "1 Insulin Secretagogues or Insulin Coadministration of sitagliptin tablets with an insulin secretagogue (e."
     }
    ]
   },

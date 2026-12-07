@@ -9,12 +9,12 @@
     "falseAlarmsOnSafeLists": "0/12",
     "fullyRight": "71/71",
     "latencyMs": {
-      "p50": 1.734,
-      "p95": 5.466
+      "p50": 1.721,
+      "p95": 5.294
     },
     "costPerCheckINR": 0,
     "stopMissed": "0/20",
-    "node": "v22.23.5"
+    "node": "v20.20.2"
   },
   "misses": []
 }
