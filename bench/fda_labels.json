@@ -1,6 +1,6 @@
 {
  "source": "US FDA drug labels via openFDA (api.fda.gov), public domain",
- "built": "2026-12-07",
+ "built": "2026-12-14",
  "labels": {
   "paracetamol": {
    "generic": "acetaminophen",
@@ -84,8 +84,8 @@
   },
   "furosemide": {
    "generic": "furosemide",
-   "set_id": "08a44bdd-028d-41af-9d4e-70971b0bcc4e",
-   "effective": "20260109"
+   "set_id": "0dd28e18-2e15-45eb-9a61-a9de7bd7d64e",
+   "effective": "20240823"
   },
   "torsemide": {
    "generic": "torsemide",
@@ -154,8 +154,8 @@
   },
   "rosuvastatin": {
    "generic": "rosuvastatin calcium",
-   "set_id": "0c919fc0-a3d7-4afb-968b-4ef0e447001c",
-   "effective": "20260921"
+   "set_id": "033d8c8f-bbe9-96b5-fd53-cb0ef929857a",
+   "effective": "20260717"
   },
   "clarithromycin": {
    "generic": "clarithromycin",
@@ -1216,8 +1216,8 @@
     {
      "of": "furosemide",
      "section": "Drug interactions",
-     "set_id": "08a44bdd-028d-41af-9d4e-70971b0bcc4e",
-     "text": "1 ) • Lithium : Risk of lithium toxicity ( 7."
+     "set_id": "0dd28e18-2e15-45eb-9a61-a9de7bd7d64e",
+     "text": "Lithium generally should not be given with diuretics because they reduce lithium’s renal clearance and add a high risk of lithium toxicity."
     },
     {
      "of": "lithium",
@@ -1232,8 +1232,8 @@
     {
      "of": "furosemide",
      "section": "Drug interactions",
-     "set_id": "08a44bdd-028d-41af-9d4e-70971b0bcc4e",
-     "text": "Methotrexate and other drugs undergoing renal tubular secretion Furosemide may decrease renal elimination of other drugs that undergo tubular secretion."
+     "set_id": "0dd28e18-2e15-45eb-9a61-a9de7bd7d64e",
+     "text": "Methotrexate and other drugs that, like Furosemide tablets, undergo significant renal tubular secretion may reduce the effect of Furosemide tablets."
     }
    ]
   },
@@ -1882,8 +1882,8 @@
     {
      "of": "rosuvastatin",
      "section": "Drug interactions",
-     "set_id": "0c919fc0-a3d7-4afb-968b-4ef0e447001c",
-     "text": "2 ) Warfarin : Obtain INR prior to starting rosuvastatin tablets."
+     "set_id": "033d8c8f-bbe9-96b5-fd53-cb0ef929857a",
+     "text": "2 ) Warfarin: Obtain INR prior to starting rosuvastatin."
     }
    ]
   },
@@ -1892,8 +1892,8 @@
     {
      "of": "rosuvastatin",
      "section": "Drug interactions",
-     "set_id": "0c919fc0-a3d7-4afb-968b-4ef0e447001c",
-     "text": "1 ) Aluminum and Magnesium Hydroxide Combination Antacids : Administer rosuvastatin tablets at least 2 hours before the antacid."
+     "set_id": "033d8c8f-bbe9-96b5-fd53-cb0ef929857a",
+     "text": "1 ) Aluminum and Magnesium Hydroxide Combination Antacids : Administer rosuvastatin at least 2 hours before the antacid."
     }
    ]
   },
